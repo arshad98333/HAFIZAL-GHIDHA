@@ -20,7 +20,7 @@ function lookup(dict: Dict, key: string): string {
   const parts = key.split(".");
   let cur: unknown = dict;
   for (const p of parts) {
-    if (cur && typeof cur === "object" && p in (cur as object)) {
+    if (cur && typeof cur === "object" && p in cur) {
       cur = (cur as Record<string, unknown>)[p];
     } else {
       return key;
@@ -31,7 +31,7 @@ function lookup(dict: Dict, key: string): string {
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
-    const saved = localStorage.getItem("lang") as Lang | null;
+    const saved = localStorage.getItem("lang");
     return saved === "ar" ? "ar" : "en";
   });
 
@@ -47,7 +47,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = dir;
   }, [lang, dir]);
 
-  const value = useMemo(
+  const value = useMemo<I18nContextValue>(
     () => ({
       lang,
       setLang,

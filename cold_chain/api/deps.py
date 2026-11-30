@@ -17,7 +17,7 @@ def settings_dep() -> Settings:
     try:
         return get_settings()
     except Exception as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(status_code=503, detail="Service configuration is unavailable.") from exc
 
 
 async def logbook_dep(

@@ -1,13 +1,6 @@
-"""Curriculum planner.
+"""Allocate curriculum waves from coverage, accuracy, and staleness.
 
-Loop engineering: the plan for wave N is a pure function of CURRICULUM.md plus the
-logs from waves 1..N-1. Nothing else. Same logs in, same plan out.
-
-The deterministic scorer below produces the allocation. The Azure judge model
-(the same gpt-5.4-mini deployment used for rendering) is called only to write
-the rationale and the escalations -- prose a human reads before approving. It
-cannot change the numbers.
-"""
+An optional Azure call annotates the plan without changing its allocation."""
 
 from __future__ import annotations
 
@@ -65,28 +58,29 @@ def _staleness(cov: dict[str, Any], cell: str, wave: int) -> float:
     return min(wave - last, 4) / 4.0 if last else 1.0
 
 
-async def score_cells(wave: int, book: Logbook, settings: Settings | None = None) -> dict[str, float]:
-    """Deficit score per cell. Section 4 of CURRICULUM.md. Exposed standalone
-    for tests and for the escalation report; ``build_plan`` recomputes the
-    same scores inline to avoid a second round trip to MongoDB."""
-    settings = settings or get_settings()
-    cov = await book.load_coverage()
-    f1 = await _latest_cell_f1(book)
-    focus = WAVE_FOCUS.get(wave, {})
-    allowed_faults = focus.get("faults")
+def _score_cells(wave: int, cov: dict[str, Any], f1: dict[str, float], cell_target: int) -> dict[str, float]:
+    allowed_faults = WAVE_FOCUS.get(wave, {}).get("faults")
 
     scores: dict[str, float] = {}
     for cell in cat.all_cells():
-        product, fault = cell.split("|")
+        _, fault = cell.split("|")
         if allowed_faults and fault not in allowed_faults:
             continue
         kept = cov["cells"].get(cell, {}).get("kept", 0)
-        if kept >= settings.cell_target * OVERSHOOT_TOLERANCE:
+        if kept >= cell_target * OVERSHOOT_TOLERANCE:
             continue
-        count_gap = max(0.0, (settings.cell_target - kept) / settings.cell_target)
+        count_gap = max(0.0, (cell_target - kept) / cell_target)
         cell_f1 = f1.get(cell, 0.5)
         scores[cell] = W_COUNT * count_gap + W_F1 * (1.0 - cell_f1) + W_STALE * _staleness(cov, cell, wave)
     return scores
+
+
+async def score_cells(wave: int, book: Logbook, settings: Settings | None = None) -> dict[str, float]:
+    """Score coverage, accuracy, and staleness deficits per curriculum cell."""
+    settings = settings or get_settings()
+    cov = await book.load_coverage()
+    f1 = await _latest_cell_f1(book)
+    return _score_cells(wave, cov, f1, settings.cell_target)
 
 
 def _balanced_split(total: int, keys: list[str]) -> dict[str, int]:
@@ -103,19 +97,7 @@ async def build_plan(wave: int, book: Logbook, settings: Settings | None = None)
     cov = await book.load_coverage()
     f1 = await _latest_cell_f1(book)
     focus = WAVE_FOCUS.get(wave, {})
-    allowed_faults = focus.get("faults")
-
-    scores: dict[str, float] = {}
-    for cell in cat.all_cells():
-        product, fault = cell.split("|")
-        if allowed_faults and fault not in allowed_faults:
-            continue
-        kept = cov["cells"].get(cell, {}).get("kept", 0)
-        if kept >= cell_target * OVERSHOOT_TOLERANCE:
-            continue
-        count_gap = max(0.0, (cell_target - kept) / cell_target)
-        cell_f1 = f1.get(cell, 0.5)
-        scores[cell] = W_COUNT * count_gap + W_F1 * (1.0 - cell_f1) + W_STALE * _staleness(cov, cell, wave)
+    scores = _score_cells(wave, cov, f1, cell_target)
 
     if not scores:
         raise RuntimeError(f"wave {wave}: no eligible cells -- corpus may be complete")

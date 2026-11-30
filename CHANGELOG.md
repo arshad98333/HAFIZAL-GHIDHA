@@ -8,6 +8,15 @@ All notable changes to this project are documented here. Format follows
 
 ### Added
 
+- Public rule/artifact goldens, a 5,760-case simulation benchmark, bilingual retrieval probes, and desktop/mobile browser journeys with versioned evidence and GitHub Actions artifact publishing. See `docs/EVALUATION.md` for the failing Arabic retrieval release gate and unmeasured capabilities.
+
+### Fixed
+
+- Invalid sampling intervals and negative production ages now abstain; non-finite temperatures count as missing sensor evidence (rules version 1.1.1).
+- Ask PDF export now accepts unspecified product and jurisdiction selections.
+
+### Added previously
+
 - Production guidebook foundation: `docs/scope.md`, `docs/architecture.md`, Makefile, lockfile, ports/fakes, maker-checker phase gates.
 - `docker-compose.yml` for local MongoDB integration tests.
 - CLI `health` and `ready` commands for Container Apps Job probes.

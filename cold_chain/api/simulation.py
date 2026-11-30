@@ -41,7 +41,7 @@ def _template_artifact(
 
     if artifact_type == "chat_message":
         return (
-            f"QA note ({jurisdiction}): {state.product} pallet — readings mostly {low}–{peak}°C, "
+            f"QA note ({jurisdiction}): {state.product} pallet with readings mostly {low}–{peak}°C, "
             f"15-min intervals. Ambient ~{ambient}°C, {days} days since production."
         )
 
@@ -112,7 +112,7 @@ def run_simulation(req: SimulateRequest) -> SimulateResponse:
         SimulateStep(
             id="render",
             title="Build render prompt (LLM would run here)",
-            detail="The disposition is stripped from the prompt — the renderer never sees the label.",
+            detail="The prompt excludes the disposition, so the renderer never sees the label.",
             status="done",
         ),
         SimulateStep(

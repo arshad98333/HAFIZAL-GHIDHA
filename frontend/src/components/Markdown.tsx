@@ -18,7 +18,7 @@ export function Markdown({ text, className = "" }: { text: string; className?: s
           h1: ({ children }) => <h3 className="mb-2 mt-3 text-sm font-bold text-gcc-navy first:mt-0">{children}</h3>,
           h2: ({ children }) => <h3 className="mb-2 mt-3 text-sm font-bold text-gcc-navy first:mt-0">{children}</h3>,
           h3: ({ children }) => (
-            <h4 className="mb-1.5 mt-3 text-xs font-bold uppercase tracking-wide text-gcc-navy/80 first:mt-0">
+            <h4 className="mb-1.5 mt-3 text-xs font-bold text-gcc-navy/80 first:mt-0">
               {children}
             </h4>
           ),

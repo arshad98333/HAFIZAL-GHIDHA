@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "status": "engineering_reference_pending_food_safety_expert_review",
+  "basis": "Configured GSO temperature bands and pipeline duration defaults; not a legal certification.",
+  "products": {
+    "finfish_seafood": {"min_c": 0, "max_c": 4, "hold_min": 60, "reject_min": 180, "shelf_days": 5},
+    "table_eggs": {"min_c": 0, "max_c": 5, "hold_min": 240, "reject_min": 720, "shelf_days": 28},
+    "chilled_dairy": {"min_c": 0, "max_c": 5, "hold_min": 90, "reject_min": 240, "shelf_days": 10},
+    "frozen_goods": {"min_c": null, "max_c": -18, "hold_min": 30, "reject_min": 120, "shelf_days": 180}
+  }
+}

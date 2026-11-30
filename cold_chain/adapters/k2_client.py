@@ -1,36 +1,16 @@
-"""K2-Think-v2 client (MBZUAI, ``api.k2think.ai``) -- a plain bearer-token,
-OpenAI-compatible ``chat/completions`` endpoint. Structurally the same shape
-as ``StudentClient`` in ``clients.py`` (optional, off if unconfigured), not
-the AAD-token ``AzureClient`` -- K2 is a separate, simpler external provider
-used only by the compliance Q&A chat (``cold_chain/domain/compliance_qa.py``,
-``/compliance/ask``). It is not part of the training pipeline's rendering,
-screening, or judging path -- see ``TESTING_REPORT_azure_review_migration.md``
-for why K2 was removed from that path previously; this is a new, separate
-use of the same provider.
+"""Optional K2 client for Ask and LiveOps, using OpenAI-compatible SSE.
 
-Streaming is SSE (``data: {...}\\n\\n`` frames, terminated by
-``data: [DONE]``), parsed by hand via httpx's ``aiter_lines()`` rather than a
-new dependency -- the wire format is exactly what OpenAI-compatible chat
-endpoints emit.
-
-**Singleton, not per-request.** K2's account tier has a low requests-per-
-minute ceiling relative to Azure's. If a fresh ``K2Client`` (and therefore a
-fresh ``asyncio.Semaphore`` and a fresh httpx connection pool) were built per
-request -- which is what a naive FastAPI ``Depends`` generator does -- the
-concurrency cap would only apply *within* one request's own 4 chained
-step-calls, not *across* concurrent users. Two people asking questions at
-once would each get their own semaphore and both could burst past the real
-account-wide RPM ceiling simultaneously. ``get_k2_client`` returns one
-process-wide instance instead, so the semaphore and the retry/backoff below
-actually gate the traffic K2 sees.
-"""
+A process-wide client shares its connection pool and concurrency limit
+across requests. Retries are limited to failures before any content is sent."""
 
 from __future__ import annotations
 
 import asyncio
 import json
 import random
+import time
 from collections.abc import AsyncIterator
+from contextlib import aclosing
 from types import TracebackType
 from typing import Literal, TypedDict
 
@@ -66,6 +46,8 @@ K2StreamEvent = K2Delta | K2RateLimited
 _MAX_CONNECT_ATTEMPTS = 5
 _BACKOFF_BASE_S = 2.0
 _BACKOFF_MAX_S = 30.0
+_STREAM_TIMEOUT_S = 180.0
+_MAX_OUTPUT_CHARS = 20_000
 
 
 class K2Error(RuntimeError):
@@ -128,20 +110,30 @@ class K2Client:
         *,
         temperature: float = 0.2,
     ) -> AsyncIterator[K2StreamEvent]:
-        """Yields ``K2StreamEvent``s: ``{"type": "delta", "text": ...}`` for
-        each incremental chunk of K2's answer, and ``{"type":
-        "rate_limited", "attempt": ..., "wait_s": ..., "reason": ...}``
-        whenever a 429/5xx/connection failure triggers a backoff-and-retry
-        *before any content has been yielded* -- callers (the
-        ``/compliance/ask`` route) turn the latter into a ``rate_limited``
-        SSE event so the UI shows *why* it's waiting instead of going silent,
-        which matters on K2's low-RPM tier where a multi-second wait is
-        routine, not a failure.
+        deadline = time.monotonic() + _STREAM_TIMEOUT_S
+        async with aclosing(self._stream_chat(messages, temperature=temperature)) as stream:
+            while True:
+                try:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError
+                    event = await asyncio.wait_for(anext(stream), timeout=remaining)
+                except StopAsyncIteration:
+                    return
+                except TimeoutError as exc:
+                    raise K2Error("Model provider response timed out.") from exc
+                yield event
 
-        Raises ``K2Error`` if the client is disabled, every retry is
-        exhausted, or the endpoint fails after streaming has already begun
-        (not retried, to avoid duplicating partial output already shown).
-        """
+    async def _stream_chat(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float,
+    ) -> AsyncIterator[K2StreamEvent]:
+        """Yield text deltas and retry notices from the K2 stream.
+
+        Retry connection failures, 429s, and 5xx responses before the first
+        text delta. Once content is emitted, raise K2Error instead of replaying it."""
         if not self._enabled or self._client is None:
             raise K2Error("K2 is not configured (K2_API_KEY unset)")
 
@@ -150,6 +142,7 @@ class K2Client:
             "messages": messages,
             "stream": True,
             "temperature": temperature,
+            "max_tokens": 2048,
         }
 
         async with self._sem:
@@ -157,12 +150,13 @@ class K2Client:
             while True:
                 attempt += 1
                 started_yielding = False
+                has_content = False
+                output_chars = 0
                 try:
                     async with self._client.stream("POST", "/chat/completions", json=payload) as resp:
                         if resp.status_code == 429 or resp.status_code >= 500:
                             wait_s = _retry_after_seconds(resp, attempt)
-                            body = await resp.aread()
-                            reason = f"HTTP {resp.status_code}: {body.decode(errors='replace')[:200]}"
+                            reason = f"Upstream HTTP {resp.status_code}"
                             if attempt >= _MAX_CONNECT_ATTEMPTS:
                                 raise K2Error(f"K2 rate-limited/unavailable after {attempt} attempts: {reason}")
                             log.warning(
@@ -173,10 +167,7 @@ class K2Client:
                             await asyncio.sleep(wait_s)
                             continue
                         if resp.status_code >= 400:
-                            body = await resp.aread()
-                            raise K2Error(
-                                f"K2 request failed ({resp.status_code}): {body.decode(errors='replace')[:500]}"
-                            )
+                            raise K2Error(f"Model provider request failed (HTTP {resp.status_code}).")
 
                         async for line in resp.aiter_lines():
                             line = line.strip()
@@ -184,33 +175,55 @@ class K2Client:
                                 continue
                             data = line[len("data:") :].strip()
                             if data == "[DONE]":
+                                if not has_content:
+                                    raise K2Error("Model provider returned an empty response.")
                                 return
                             try:
                                 chunk = json.loads(data)
-                            except json.JSONDecodeError:
-                                log.warning(
-                                    "K2 stream: unparseable chunk",
-                                    extra={"extra_fields": {"raw": data[:200]}},
-                                )
-                                continue
-                            choices = chunk.get("choices") or []
+                            except json.JSONDecodeError as exc:
+                                raise K2Error("Model provider returned malformed stream data.") from exc
+                            if not isinstance(chunk, dict) or "error" in chunk:
+                                raise K2Error("Model provider returned malformed stream data.")
+                            choices = chunk.get("choices", [])
+                            if not isinstance(choices, list):
+                                raise K2Error("Model provider returned malformed stream data.")
                             if not choices:
                                 continue
-                            delta = choices[0].get("delta") or {}
+                            choice = choices[0]
+                            if not isinstance(choice, dict):
+                                raise K2Error("Model provider returned malformed stream data.")
+                            finish = choice.get("finish_reason")
+                            if finish is not None and finish != "stop":
+                                raise K2Error("Model provider did not complete the answer.")
+                            delta = choice.get("delta") or {}
+                            if not isinstance(delta, dict):
+                                raise K2Error("Model provider returned malformed stream data.")
                             text = delta.get("content")
+                            if text is not None and not isinstance(text, str):
+                                raise K2Error("Model provider returned malformed stream data.")
                             if text:
+                                output_chars += len(text)
+                                if output_chars > _MAX_OUTPUT_CHARS:
+                                    raise K2Error("Model provider response exceeded the output limit.")
+                                has_content = has_content or bool(text.strip())
                                 started_yielding = True
                                 yield K2Delta(type="delta", text=text)
-                        return
+                            if finish == "stop":
+                                if not has_content:
+                                    raise K2Error("Model provider returned an empty response.")
+                                return
+                        raise K2Error("Model provider stream ended before completion.")
                 except httpx.HTTPError as exc:
                     if started_yielding or attempt >= _MAX_CONNECT_ATTEMPTS:
-                        raise K2Error(f"K2 connection failed: {exc}") from exc
+                        raise K2Error("Model provider connection failed.") from exc
                     wait_s = _retry_after_seconds_from_exc(attempt)
                     log.warning(
                         "K2 connection error, retrying",
                         extra={"extra_fields": {"attempt": attempt, "wait_s": wait_s, "error": str(exc)}},
                     )
-                    yield K2RateLimited(type="rate_limited", attempt=attempt, wait_s=wait_s, reason=str(exc))
+                    yield K2RateLimited(
+                        type="rate_limited", attempt=attempt, wait_s=wait_s, reason="Provider connection failed"
+                    )
                     await asyncio.sleep(wait_s)
                     continue
 

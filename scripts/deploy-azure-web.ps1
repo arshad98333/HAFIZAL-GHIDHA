@@ -59,6 +59,25 @@ function Test-Command([string]$Name) {
     return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
 
+# Runs any native command (npm, npx, az, docker, ...) without letting a
+# stderr line or non-zero exit code throw regardless of PowerShell version
+# quirks (same reasoning as deploy.ps1's Invoke-Git) -- forces
+# $ErrorActionPreference to "Continue" for the one call, restores it after,
+# and captures the real combined output in $script:LastNativeOutput so
+# callers can show it on failure instead of guessing blind.
+function Invoke-Native {
+    param(
+        [Parameter(Mandatory)][string]$Exe,
+        [Parameter(Mandatory)][string[]]$Arguments
+    )
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    $output = & $Exe @Arguments 2>&1
+    $ErrorActionPreference = $prevEap
+    $script:LastNativeOutput = ($output | Out-String).Trim()
+    return $LASTEXITCODE
+}
+
 function Resolve-PlaceholderValue([string]$Value, [string]$Fallback) {
     if (-not $Value) { return $Fallback }
     if ($Value -match '^\s*<[^>]+>\s*$') { return $Fallback }
@@ -311,17 +330,31 @@ if (-not $SkipFrontend) {
     $deployToken = az staticwebapp secrets list --name $StaticWebAppName --resource-group $ResourceGroup --query "properties.apiKey" -o tsv
 
     Push-Location (Join-Path $Root "frontend")
-    $env:VITE_API_BASE_URL = $apiUrl
-    npm ci 2>$null
-    if ($LASTEXITCODE -ne 0) { npm install }
-    if ($LASTEXITCODE -ne 0) { throw 'npm install failed' }
-    npm run build
-    if ($LASTEXITCODE -ne 0) { throw 'npm run build failed' }
-    Pop-Location
+    try {
+        $env:VITE_API_BASE_URL = $apiUrl
+
+        # npm ci does a clean (near rm -rf) reinstall of node_modules, which
+        # is the single most common source of Windows EPERM errors here --
+        # antivirus, OneDrive/cloud-sync, or a leftover Vite dev server
+        # (run-frontend.ps1) can hold a file in node_modules open for a
+        # moment during that delete/rename. npm install (no clean-slate
+        # delete) is used directly instead, since a broken node_modules from
+        # a half-finished npm ci that then falls back to npm install is worse
+        # than just installing incrementally in the first place.
+        $exit = Invoke-Native -Exe npm -Arguments @("install")
+        if ($exit -ne 0) {
+            Write-Error "npm install failed:`n$script:LastNativeOutput`n`nIf this says EPERM/EBUSY: close any other terminal running .un-frontend.ps1 or 'npm run dev' in this folder (a running dev server locks files in node_modules on Windows), then re-run .\deploy.ps1. Antivirus or OneDrive syncing this folder can cause the same error."
+        }
+
+        $exit = Invoke-Native -Exe npm -Arguments @("run", "build")
+        if ($exit -ne 0) { Write-Error "npm run build failed:`n$script:LastNativeOutput" }
+    } finally {
+        Pop-Location
+    }
 
     Write-Host "Deploying frontend to Static Web App: https://$swaHost"
-    npx --yes @azure/static-web-apps-cli deploy frontend/dist --deployment-token $deployToken --env production
-    if ($LASTEXITCODE -ne 0) { throw 'Static Web App deploy failed' }
+    $exit = Invoke-Native -Exe npx -Arguments @("--yes", "@azure/static-web-apps-cli", "deploy", "frontend/dist", "--deployment-token", $deployToken, "--env", "production")
+    if ($exit -ne 0) { Write-Error "Static Web App deploy failed:`n$script:LastNativeOutput" }
 }
 
 Write-Host ''

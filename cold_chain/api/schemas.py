@@ -6,7 +6,28 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from cold_chain.domain import catalog
+
+
+class ScenarioInput(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False, str_max_length=4000)
+
+    @field_validator("product", "fault_mode", "jurisdiction", "artifact_type", check_fields=False)
+    @classmethod
+    def known_category(cls, value: str | None, info) -> str | None:
+        if value is None:
+            return value
+        allowed = {
+            "product": catalog.PRODUCTS,
+            "fault_mode": catalog.FAULT_MODES,
+            "jurisdiction": catalog.JURISDICTIONS,
+            "artifact_type": catalog.ARTIFACTS,
+        }
+        if value not in allowed[info.field_name]:
+            raise ValueError(f"Unsupported {info.field_name}")
+        return value
 
 
 class HealthResponse(BaseModel):
@@ -27,6 +48,8 @@ class JobStatus(StrEnum):
     running = "running"
     succeeded = "succeeded"
     failed = "failed"
+    halted = "halted"
+    cancelled = "cancelled"
 
 
 class JobResponse(BaseModel):
@@ -49,8 +72,8 @@ class JobSubmitResponse(BaseModel):
 
 
 class GenerateRequest(BaseModel):
-    max_records: int | None = None
-    rate_per_minute: int | None = None
+    max_records: int | None = Field(None, ge=1, le=100_000)
+    rate_per_minute: int | None = Field(None, ge=1, le=1000)
 
 
 class TrainRequest(BaseModel):
@@ -58,8 +81,8 @@ class TrainRequest(BaseModel):
 
 
 class GateBRequest(BaseModel):
-    results_path: str | None = None
-    notes: str | None = None
+    results_path: None = None
+    notes: str | None = Field(None, max_length=4000)
 
 
 class WaveAuditResponse(BaseModel):
@@ -88,7 +111,7 @@ class RecordsCount(BaseModel):
     by_outcome: dict[str, int]
 
 
-class SimulateRequest(BaseModel):
+class SimulateRequest(ScenarioInput):
     product: str = "finfish_seafood"
     fault_mode: str = "door_open"
     jurisdiction: str = "AE"
@@ -133,7 +156,7 @@ class SimulateResponse(BaseModel):
     spec_clause: str
 
 
-class AskRequest(BaseModel):
+class AskRequest(ScenarioInput):
     question: str = Field(..., min_length=3, max_length=4000)
     jurisdiction: str | None = None
     product: str | None = None
@@ -167,7 +190,7 @@ class LiveOpsScenarioResponse(BaseModel):
     generated_at: float
 
 
-class LiveOpsNarrateRequest(BaseModel):
+class LiveOpsNarrateRequest(ScenarioInput):
     scenario_id: str
     source: str
     truck_id: str
@@ -176,10 +199,10 @@ class LiveOpsNarrateRequest(BaseModel):
     fault_mode: str
     artifact_type: str
     seed: int
-    readings_c: list[float]
-    interval_min: int
+    readings_c: list[float] = Field(max_length=10_000)
+    interval_min: int = Field(ge=1, le=1440)
     ambient_c: float | None = None
-    days_since_production: int | None = None
+    days_since_production: int | None = Field(None, ge=0, le=36_500)
     sensor_fault: bool = False
     peak_season: bool = False
     disposition: str
@@ -197,12 +220,13 @@ class LiveOpsNarrateRequest(BaseModel):
 
 
 class DecisionTraceStepIn(BaseModel):
+    model_config = ConfigDict(str_max_length=50_000)
     id: str = ""
     title: str
     output: str
 
 
-class DecisionTraceExportRequest(BaseModel):
+class DecisionTraceExportRequest(ScenarioInput):
     """Generic payload the shared PDF template renders -- both the Ask page
     and the LiveOps page build one of these client-side from the same
     turn/narration data they already render on screen, so the exported PDF
@@ -213,6 +237,6 @@ class DecisionTraceExportRequest(BaseModel):
     jurisdiction: str | None = None
     product: str | None = None
     meta_lines: list[str] = Field(default_factory=list, max_length=20)
-    steps: list[DecisionTraceStepIn]
-    final_answer: str
+    steps: list[DecisionTraceStepIn] = Field(max_length=10)
+    final_answer: str = Field(max_length=50_000)
     citation_eval: dict[str, Any] | None = None

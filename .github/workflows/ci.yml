@@ -92,6 +92,7 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         run: |
-          npm install
-          npm run lint
+          npm ci
+          npm run typecheck
           npm run build
+          npm audit --omit=dev --audit-level=high

@@ -1,34 +1,7 @@
-"""Compliance Q&A chat -- ``POST /compliance/ask``.
+"""Stream an advisory compliance answer and record its audit log.
 
-Streams a 4-step reasoning chain (Intent Extraction & Law Anchoring →
-Constraint & Variable Mapping → Strategic Counterfactual Analysis → Final
-Recommendation Synthesis) over Server-Sent Events, each step a real,
-independently-run K2-Think-v2 call grounded against this repo's own
-guardrail pack and law citations -- see
-``cold_chain/domain/compliance_qa.py`` for why the grounding step exists and
-what it refuses to let the model do.
-
-Every exchange is written to the ``qa_log`` Mongo collection
-(``Logbook.write_qa_log``) once it finishes (success or failure) -- this is
-audit trail, not a cache; nothing here reads it back for a later question.
-
-Two extra SSE event types beyond the 4 reasoning steps:
-
-- ``rate_limited`` -- K2's account tier has a low RPM ceiling (confirmed by
-  request); a 429/backoff mid-chain is routine there, not a failure, so it's
-  surfaced to the UI as "waiting", not silence or an error.
-- ``eval`` -- after the final synthesis step, every rule ID the model cited
-  is cross-checked against what was actually retrieved
-  (``compliance_qa.evaluate_citations``) and reported before ``final``, so
-  the UI can flag an answer that cites something outside the loaded
-  guardrail pack.
-
-SSE framing is hand-rolled (``event: <name>\\ndata: <json>\\n\\n``) rather than
-via a dependency -- FastAPI's ``StreamingResponse`` with
-``media_type="text/event-stream"`` is sufficient for this wire format and the
-project already avoids adding dependencies where the standard library plus
-what's already installed (httpx, FastAPI) covers it.
-"""
+SSE events include step output, retry notices, and citation-ID checks.
+Audit persistence is attempted after the final answer is sent."""
 
 from __future__ import annotations
 
@@ -120,6 +93,11 @@ async def _run_chain(
 
     final_answer = prior_outputs.get(qa.STEP_SYNTHESIS, "")
     citation_eval = qa.evaluate_citations(final_answer, ctx) if final_answer else None
+    if not final_answer and overall_status == "succeeded":
+        overall_status = "failed"
+        error_message = "Model provider returned no answer."
+    elif citation_eval is not None and not citation_eval.all_verified:
+        overall_status = "needs_review"
     if citation_eval is not None:
         yield _sse("eval", citation_eval.to_dict())
 

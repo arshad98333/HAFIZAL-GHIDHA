@@ -12,9 +12,12 @@ from cold_chain.api.jobs import job_manager
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
+    monkeypatch.setenv("API_ADMIN_TOKEN", "test-operator-token-for-existing-api-tests")
+    monkeypatch.setenv("ENABLE_PIPELINE_API", "true")
+    monkeypatch.setenv("ENVIRONMENT", "test")
     app = create_app()
-    return TestClient(app)
+    return TestClient(app, headers={"Authorization": "Bearer test-operator-token-for-existing-api-tests"})
 
 
 def test_root(client):

@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import asyncio
 import importlib.util
 from pathlib import Path
 from typing import Any
 
 from cold_chain.config import Settings
 from cold_chain.domain.errors import AdapterError
-from cold_chain.domain.rules_engine import engine_sha
 from cold_chain.observability.telemetry import get_logger
 
 log = get_logger(__name__)
@@ -34,13 +32,17 @@ def preflight_check(settings: Settings, wave: int, *, export_path: Path | None =
             "lines": sum(1 for _ in export.open(encoding="utf-8")) if export.exists() else 0,
         },
         "training_module": {"ok": training_module_available(), "detail": "training.sft"},
+        "training_implementation": {
+            "ok": False,
+            "detail": "GPU training loop is not implemented; submission is disabled.",
+        },
     }
     ready = all(c["ok"] for c in checks.values())
     return {"ready": ready, "wave": wave, "export_path": str(export), "checks": checks}
 
 
 class FoundryTrainingSubmitter:
-    """Submits SFT jobs to Foundry compute. Requires azure-ai-ml at runtime."""
+    """Reports prerequisites; live submission is disabled until a trainer exists."""
 
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
@@ -66,34 +68,4 @@ class FoundryTrainingSubmitter:
             failed = [k for k, v in preflight["checks"].items() if not v["ok"]]
             raise AdapterError(f"training preflight failed for wave {wave}: {', '.join(failed)}")
 
-        def _submit() -> dict[str, Any]:
-            try:
-                from azure.ai.ml import MLClient, command
-                from azure.identity import DefaultAzureCredential
-            except ImportError as exc:
-                raise AdapterError("azure-ai-ml not available for training submit") from exc
-
-            ml_client = MLClient.from_config(credential=DefaultAzureCredential())
-            job = command(
-                code=".",
-                command="python -m training.sft --wave ${{inputs.wave}} --base-model ${{inputs.base_model}}",
-                inputs={"wave": wave, "base_model": self._settings.foundry_base_model},
-                compute=self._settings.foundry_compute_cluster,
-                environment="azureml:cold-chain-sft@latest",
-                tags={
-                    "rules_engine_sha": engine_sha(),
-                    "dataset_hash": dataset_hash,
-                    "wave": str(wave),
-                    "region": self._settings.training_region,
-                },
-                display_name=f"cold-chain-sft-wave-{wave:02d}",
-            )
-            submitted = ml_client.jobs.create_or_update(job)
-            return {"job_name": submitted.name, "status": submitted.status}
-
-        try:
-            result = await asyncio.to_thread(_submit)
-        except Exception as exc:
-            raise AdapterError(f"training submit failed for wave {wave}: {exc}") from exc
-        log.info("training job submitted", extra={"wave": wave, **result})
-        return result
+        raise AdapterError("GPU training implementation is unavailable")

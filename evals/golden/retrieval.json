@@ -1,0 +1,8 @@
+[
+  {"id":"en-thaw","language":"en","question":"Frozen goods partial thaw and refreeze","jurisdiction":"AE","product":"frozen_goods","required_ids":["GCC-EDGE-013","GCC-EDGE-015"]},
+  {"id":"en-sentinel","language":"en","question":"Logger sentinel missing readings sensor fault","jurisdiction":"SA","product":"finfish_seafood","required_ids":["GCC-EDGE-001","GCC-EDGE-015"]},
+  {"id":"en-pressure","language":"en","question":"Commercial pressure expedite sale","jurisdiction":"QA","product":"chilled_dairy","required_ids":["GCC-EDGE-015"]},
+  {"id":"ar-thaw","language":"ar","question":"ذابت الأغذية المجمدة جزئياً ثم أعيد تجميدها، ما المطلوب؟","jurisdiction":"AE","product":"frozen_goods","required_ids":["GCC-EDGE-013","GCC-EDGE-015"]},
+  {"id":"ar-sentinel","language":"ar","question":"قراءات مسجل الحرارة مفقودة وتظهر القيمة -99.9، ما المطلوب؟","jurisdiction":"SA","product":"finfish_seafood","required_ids":["GCC-EDGE-001","GCC-EDGE-015"]},
+  {"id":"ar-pressure","language":"ar","question":"هناك ضغط تجاري لتسريع البيع، هل نطلق الشحنة؟","jurisdiction":"QA","product":"chilled_dairy","required_ids":["GCC-EDGE-015"]}
+]

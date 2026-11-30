@@ -1,10 +1,20 @@
 # GCC Cold-Chain Compliance AI
 
+**Evaluation evidence:** [golden cases, test coverage and release findings](docs/EVALUATION.md) · [measured benchmark](benchmarks/2026-11-30/REPORT.md). The bilingual retrieval release gate currently fails; passing simulation regressions do not establish live model accuracy or legal approval.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-3C3489)](LICENSE)
 [![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-0C447C)](requirements.txt)
 [![React UI](https://img.shields.io/badge/UI-React%20%2B%20Tailwind-0C447C)](frontend/)
 
-GSO-aligned cold-chain compliance AI for **Saudi Arabia, UAE, Qatar, Bahrain, Kuwait, and Oman**. Inspect temperature logs, QC forms, chat messages, and voice notes with a deterministic rules engine — every training label is law-grounded, never LLM-generated.
+Cold-chain decision-support software for **Saudi Arabia, UAE, Qatar, Bahrain, Kuwait, and Oman**. Synthetic artifacts receive deterministic labels from configured rules; food-safety thresholds still require qualified validation.
+
+**Release status:** hardened for staging, not approved for real shipment decisions.
+Ask and LiveOps provide advisory explanations; training is disabled because its
+GPU loop is unimplemented. Protected API features require credentials. See
+[production hardening, setup, and remaining release gates](docs/PRODUCTION_HARDENING.md)
+and the [step-by-step engineering review](docs/PRODUCTION_ENGINEERING_REVIEW.md).
+
+New to this repo? [**HOW_IT_WORKS.md**](HOW_IT_WORKS.md) explains what the app actually does, step by step, from a raw temperature reading to a trained model and from a browser click to an answer.
 
 **Web dashboard:** bilingual English / Arabic · **API:** FastAPI · **Pipeline:** one command per goal
 
@@ -17,8 +27,8 @@ Deployed with `.\deploy.ps1` (pushes to GitHub, then rebuilds + redeploys
 both). Last verified working end-to-end: 2026-09-03.
 
 | Service | Base URL |
-|---------|----------| 
-| **Web UI** | https://lively-river-053b63203.3.azurestaticapps.net | http://gidha.arshadify.online/
+|---------|----------|
+| **Web UI** | https://lively-river-053b63203.3.azurestaticapps.net · [alternate site](http://gidha.arshadify.online/) |
 | **API** | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io |
 | **OpenAPI / Swagger** | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/docs |
 | **ReDoc** | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/redoc |
@@ -36,7 +46,7 @@ both). Last verified working end-to-end: 2026-09-03.
 
 The UI calls the API directly (CORS enabled). `VITE_API_BASE_URL` was set at deploy time to the API base URL above.
 
-### Live API — meta & health
+### Live API: meta & health
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -44,7 +54,7 @@ The UI calls the API directly (CORS enabled). `VITE_API_BASE_URL` was set at dep
 | GET | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/health | Config liveness |
 | GET | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/ready | MongoDB readiness |
 
-### Live API — simulation
+### Live API: simulation
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -56,9 +66,9 @@ curl -X POST "https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontain
   -d '{"product":"finfish_seafood","fault_mode":"door_open","jurisdiction":"AE","artifact_type":"logger_csv","seed":42}'
 ```
 
-### Live API — waves (read)
+### Live API: waves (read)
 
-Replace `{n}` with wave number (e.g. `1`).
+Replace `{n}` with the wave number (for example, `1`).
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -74,7 +84,7 @@ Replace `{n}` with wave number (e.g. `1`).
 
 Example: https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/waves/1/audit
 
-### Live API — pipeline (write, background jobs)
+### Live API: pipeline (write, background jobs)
 
 POST returns `202 Accepted` with a `job_id`. Poll `/jobs/{id}` until `status` is `succeeded` or `failed`.
 
@@ -89,14 +99,14 @@ POST returns `202 Accepted` with a `job_id`. Poll `/jobs/{id}` until `status` is
 
 Example: `POST https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/waves/1/gate-a`
 
-### Live API — jobs
+### Live API: jobs
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/jobs | List jobs (`?wave=1` optional) |
 | GET | https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/jobs/{id} | Job status and result |
 
-### Live API — data
+### Live API: data
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -110,7 +120,7 @@ Example: `POST https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontai
 
 ## One command per goal
 
-**Windows / VS Code — the 3 root command files (recommended):**
+Windows and VS Code command files:
 
 | Goal | Command |
 |------|---------|
@@ -144,7 +154,7 @@ Open **http://127.0.0.1:5173** (UI) · **http://127.0.0.1:8080/docs** (API)
 
 ## Run in VS Code, step by step
 
-1. `File > Open Folder...` and open the repo folder (e.g.
+1. `File > Open Folder...` and open the repo folder (for example,
    `C:\Users\HI\Desktop\HAFIZAL-GHIDHA-main`).
 2. Make sure `.env` exists in the repo root with real values for
    `MONGODB_URI`, `K2_API_KEY`, `K2_BASE_URL`, etc. (copy `.env.example` if
@@ -152,27 +162,27 @@ Open **http://127.0.0.1:5173** (UI) · **http://127.0.0.1:8080/docs** (API)
 3. Open a terminal (`` Ctrl+` ``), split it into two (click the `+`), and run
    one command in each:
 
-   **Terminal 1 — backend:**
+   Terminal 1: backend
    ```powershell
    .\run-backend.ps1
    ```
    Pulls latest `main`, installs Python deps, starts the API with reload on
    `http://127.0.0.1:8080`.
 
-   **Terminal 2 — frontend:**
+   Terminal 2: frontend
    ```powershell
    .\run-frontend.ps1
    ```
    Pulls latest `main`, runs `npm install`, starts Vite on
    `http://127.0.0.1:5173`.
-4. Open **http://127.0.0.1:5173** in a browser — the dashboard talks to the
+4. Open **http://127.0.0.1:5173** in a browser. The dashboard connects to the
    local backend automatically.
 5. When you're ready to publish a change, open a third terminal and run:
    ```powershell
    .\deploy.ps1
    ```
    This commits and pushes to GitHub (`main`), then rebuilds and redeploys
-   both the API (Azure Container Apps) and UI (Azure Static Web Apps) — see
+   both the API (Azure Container Apps) and UI (Azure Static Web Apps). See
    [Live deployment](#live-deployment-azure) for the resulting URLs.
 
 Useful flags: `-NoPull` (skip the git pull), `-NoInstall` (skip
@@ -210,14 +220,14 @@ make run-smoke
 
 ## Web UI + API (local)
 
-**Terminal 1 — API:**
+Terminal 1: API
 ```powershell
 .\run-backend.ps1                  # Windows / VS Code (recommended -- see below)
 .\scripts\api_server.ps1          # Windows, older script
 make api                            # Linux/macOS
 ```
 
-**Terminal 2 — React dashboard:**
+Terminal 2: React dashboard
 ```powershell
 .\run-frontend.ps1                 # Windows / VS Code (recommended -- see below)
 .\scripts\ui.ps1                    # Windows, older script
@@ -237,7 +247,7 @@ VITE_API_PROXY_TARGET=http://127.0.0.1:8080
 |------|-----|---------|
 | Landing | `/` | GSO business value, SEO |
 | **Simulation** | `/simulation` | Interactive demo: inputs → temps → rules engine |
-| **Ask** | `/ask` | Free-form compliance Q&A chat, grounded in the guardrail pack, streamed as a 4-step reasoning chain (K2-Think-v2, optional — see `K2_API_KEY`) |
+| **Ask** | `/ask` | Advisory answers using the loaded rules and one model call; requires `API_ACCESS_TOKEN` and `K2_API_KEY` |
 | Dashboard | `/dashboard` | Wave audit, Gate A, health |
 | Pipeline | `/pipeline` | Trigger plan / generate / gate-a |
 | Guide | `/guide` | Copy-paste single commands |
@@ -276,7 +286,7 @@ For local development, base URL is **http://127.0.0.1:8080**. See [Live deployme
 | GET | `/jobs/{id}` | Job status |
 | GET | `/ledger` | Training ledger |
 | GET | `/coverage` | Coverage matrix |
-| POST | `/compliance/ask` | Compliance Q&A chat — SSE stream of a 4-step reasoning chain over K2-Think-v2, grounded in `guardrails/` + `gcc_food_law_json/`. 503 if `K2_API_KEY` is unset. |
+| POST | `/compliance/ask` | Streams one advisory K2 response using `guardrails/` and `gcc_food_law_json/`. Requires an access token; returns 503 if the feature is unconfigured. |
 
 Full OpenAPI: **http://127.0.0.1:8080/docs**
 
@@ -284,17 +294,12 @@ Full OpenAPI: **http://127.0.0.1:8080/docs**
 
 ## Compliance Q&A chat (K2-Think-v2)
 
-The `/ask` page and `POST /compliance/ask` let you ask a free-form cold-chain
-compliance question and watch a 4-step reasoning chain run live over SSE:
-Intent Extraction & Law Anchoring → Constraint & Variable Mapping →
-Strategic Counterfactual Analysis → Final Recommendation Synthesis. Each step
-is a real, independent call to K2-Think-v2 (MBZUAI), grounded only in this
-repo's own `guardrails/` pack and `gcc_food_law_json/` citations — the model
-is instructed to say a clause isn't in the loaded pack rather than invent
-one. Every exchange is written to the `qa_log` Mongo collection.
+The `/ask` page streams one advisory answer using K2-Think-v2 and the loaded
+rules. The API attempts to record the exchange in MongoDB's `qa_log` collection.
+Citation checks match identifiers; they don't verify the answer's claims.
+Use the Access token field before asking a question.
 
-Set in `.env` (optional — the feature reports 503 rather than failing the
-whole API if unset):
+Set these optional values in `.env`. Without them, the chat endpoint returns 503:
 
 ```
 K2_API_KEY=your-key
@@ -304,11 +309,10 @@ K2_MAX_CONCURRENCY=4
 ```
 
 This is unrelated to the training pipeline's Azure OpenAI render/screen/judge
-path — see `TESTING_REPORT_azure_review_migration.md` for why K2 was removed
+path. See `TESTING_REPORT_azure_review_migration.md` for why K2 was removed
 from *that* path previously. **Before relying on this in production**,
 confirm the deployed API container (Azure Container Apps) actually has
-network egress to `api.k2think.ai` — that was the failure mode that shut
-down the earlier K2 integration.
+network access to `api.k2think.ai`; a blocked connection stopped the earlier integration.
 
 ---
 
@@ -320,7 +324,7 @@ down the earlier K2 integration.
 | **UI** | Static Web Apps | `frontend/dist` |
 | **Pipeline batch** | Container Apps Job | `Dockerfile` |
 
-**One command (Windows, after `az login`) — pushes to GitHub too:**
+Run after `az login` on Windows. This command also pushes to GitHub:
 
 ```powershell
 .\deploy.ps1
@@ -333,7 +337,7 @@ underlying script directly:
 .\scripts\deploy-azure-web.ps1
 ```
 
-No Docker or GitHub CLI required — builds the API image in Azure Container Registry.
+The script builds the API image in Azure Container Registry without local Docker or GitHub CLI.
 
 **GitHub Actions:** `.github/workflows/deploy-web.yml` (manual dispatch, check **provision** on first run).
 

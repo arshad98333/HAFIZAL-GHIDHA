@@ -15,12 +15,7 @@ import { PageExplainer } from "../components/PageExplainer";
 const JURISDICTIONS = ["AE", "SA", "QA", "BH", "KW", "OM"] as const;
 const PRODUCTS = ["finfish_seafood", "table_eggs", "chilled_dairy", "frozen_goods"] as const;
 
-const STEP_ORDER = [
-  "intent_extraction",
-  "constraint_mapping",
-  "counterfactual_analysis",
-  "final_synthesis",
-] as const;
+const STEP_ORDER = ["final_synthesis"] as const;
 type StepId = (typeof STEP_ORDER)[number];
 type StepStatus = "pending" | "active" | "done" | "error";
 
@@ -75,7 +70,7 @@ function StepIcon({ status }: { status: StepStatus }) {
 
 const stepCircleClass: Record<StepStatus, string> = {
   pending: "bg-slate-100 text-slate-400 border border-slate-300",
-  active: "bg-gcc-gold text-white border border-gcc-gold shadow-[0_0_0_4px_rgba(196,163,90,0.2)]",
+  active: "bg-gcc-gold text-white border border-gcc-gold",
   done: "bg-emerald-600 text-white border border-emerald-600",
   error: "bg-red-600 text-white border border-red-600",
 };
@@ -92,9 +87,6 @@ export function AskPage() {
   usePageMeta(t("ask.seoTitle"), t("ask.seoDesc"));
 
   const stepTitles = {
-    intent_extraction: t("ask.steps.intent_extraction"),
-    constraint_mapping: t("ask.steps.constraint_mapping"),
-    counterfactual_analysis: t("ask.steps.counterfactual_analysis"),
     final_synthesis: t("ask.steps.final_synthesis"),
   } as Record<StepId, string>;
 
@@ -205,10 +197,6 @@ export function AskPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
       <div className="max-w-2xl">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gcc-navy/15 bg-gcc-sand px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gcc-navy">
-          <span className="h-1.5 w-1.5 rounded-full bg-gcc-gold" />
-          {t("landing.jurisdictions")}
-        </div>
         <h1 className="text-3xl font-bold tracking-tight text-gcc-navy sm:text-4xl">{t("ask.title")}</h1>
         <p className="mt-3 leading-relaxed text-slate-600">{t("ask.subtitle")}</p>
       </div>
@@ -220,7 +208,7 @@ export function AskPage() {
           <label className="block text-sm">
             <span className="font-medium text-slate-700">{t("ask.jurisdiction")}</span>
             <select
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+              className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
               value={jurisdiction}
               onChange={(e) => setJurisdiction(e.target.value)}
             >
@@ -235,7 +223,7 @@ export function AskPage() {
           <label className="block text-sm">
             <span className="font-medium text-slate-700">{t("ask.product")}</span>
             <select
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+              className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
               value={product}
               onChange={(e) => setProduct(e.target.value)}
             >
@@ -253,7 +241,7 @@ export function AskPage() {
           <textarea
             ref={textareaRef}
             dir="auto"
-            className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+            className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
             rows={3}
             placeholder={t("ask.placeholder")}
             value={question}
@@ -284,7 +272,7 @@ export function AskPage() {
 
       <div className="mt-10 space-y-6">
         {turns.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center text-sm text-slate-500">
+          <div className="rounded-md border border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center text-sm text-slate-500">
             {t("ask.empty")}
           </div>
         )}
@@ -326,8 +314,8 @@ function ChatTurnCard({
       const blob = await exportDecisionTracePdf({
         kind: "ask",
         title: turn.question,
-        jurisdiction: turn.context?.jurisdiction ?? turn.jurisdiction ?? null,
-        product: turn.context?.product ?? turn.product ?? null,
+        jurisdiction: turn.context?.jurisdiction || turn.jurisdiction || null,
+        product: turn.context?.product || turn.product || null,
         meta_lines: turn.context
           ? [`Retrieved rule IDs: ${turn.context.matched_rule_ids.join(", ") || "none"}`]
           : [],
@@ -344,7 +332,7 @@ function ChatTurnCard({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-md border border-slate-200/80 bg-white shadow-sm">
       {/* question */}
       <div className="border-b border-slate-100 bg-slate-50/70 px-5 py-4 sm:px-6">
         <p dir="auto" className="font-medium leading-relaxed text-slate-800">
@@ -378,7 +366,7 @@ function ChatTurnCard({
 
         {turn.rateLimitNotice && (
           <div className="mb-4 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
-            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-amber-500" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-amber-500" />
             {t("ask.rateLimited")} · {t("ask.retryAttempt")} {turn.rateLimitNotice.attempt} ·{" "}
             {Math.ceil(turn.rateLimitNotice.waitS)}s
           </div>
@@ -418,9 +406,9 @@ function ChatTurnCard({
         </div>
 
         {turn.expandedStep && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-700">
+          <div className="mt-4 rounded-md border border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-700">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gcc-navy/70">
+              <p className="text-xs font-semibold text-gcc-navy/70">
                 {turn.steps[turn.expandedStep].title}
               </p>
               <button
@@ -441,10 +429,10 @@ function ChatTurnCard({
           </div>
         )}
 
-        {!turn.expandedStep && !turn.final && (turn.steps.intent_extraction.status !== "pending") && (
+        {!turn.expandedStep && !turn.final && (turn.steps.final_synthesis.status !== "pending") && (
           <button
             type="button"
-            onClick={() => toggle(turn.steps.final_synthesis.status !== "pending" ? "final_synthesis" : STEP_ORDER.find((s) => turn.steps[s].status === "active") ?? "intent_extraction")}
+            onClick={() => toggle(turn.steps.final_synthesis.status !== "pending" ? "final_synthesis" : STEP_ORDER.find((s) => turn.steps[s].status === "active") ?? "final_synthesis")}
             className="mt-3 text-xs font-medium text-gcc-navy/70 hover:text-gcc-navy hover:underline"
           >
             {t("ask.showReasoning")}
@@ -453,9 +441,9 @@ function ChatTurnCard({
 
         {/* final answer */}
         {turn.final && (
-          <div className="mt-5 rounded-xl border border-gcc-navy/15 bg-gradient-to-b from-gcc-sand/40 to-white p-4 sm:p-5">
+          <div className="mt-5 rounded-md border border-gcc-navy/15 bg-gcc-sand/30 p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gcc-navy">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-gcc-navy">
                 <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5">
                   <path
                     d="M10 2l1.9 4.6 5 .4-3.8 3.3 1.2 4.9L10 12.8 5.7 15.2l1.2-4.9L3.1 7l5-.4L10 2z"

@@ -17,6 +17,8 @@ import json
 import sys
 from pathlib import Path
 
+from cold_chain.domain.dataset import is_holdout
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -35,27 +37,25 @@ def main() -> int:
         return 1
 
     records = [json.loads(line) for line in export.read_text(encoding="utf-8").splitlines() if line.strip()]
-    holdout = [r for r in records if int(r.get("state_id", "0").encode().hex()[:8], 16) % 100 < 5]
+    if not records or any(not r.get("state_id") or r.get("outcome") != "kept" for r in records):
+        print("error: training requires non-empty, kept records with state_id", file=sys.stderr)
+        return 1
+    training_records = [r for r in records if not is_holdout(r["state_id"])]
     config = {
         "wave": args.wave,
         "base_model": args.base_model,
         "export_path": str(export),
         "n_records": len(records),
-        "n_holdout_excluded": len(holdout),
-        "n_train": len(records) - len(holdout),
+        "n_holdout_excluded": len(records) - len(training_records),
+        "n_train": len(training_records),
         "dry_run": args.dry_run,
     }
     print(json.dumps(config, indent=2))
     if args.dry_run:
         print("dry-run: training inputs validated", file=sys.stderr)
         return 0
-    print(
-        "Training loop runs on Foundry compute (azureml:cold-chain-sft@latest). "
-        "Submit via: python -m cold_chain.runner train --wave",
-        args.wave,
-        file=sys.stderr,
-    )
-    return 0
+    print("error: GPU training loop is not implemented; no model was trained", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

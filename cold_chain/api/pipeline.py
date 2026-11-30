@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
+import asyncio
 from pathlib import Path
 from typing import Any
 
@@ -43,19 +42,18 @@ def health_payload() -> dict[str, Any]:
         }
     except ValidationError as exc:
         return {"status": "error", "error": missing_required_env_message(exc)}
-    except Exception as exc:
-        return {"status": "error", "error": str(exc)}
+    except Exception:
+        return {"status": "error", "error": "Service configuration is unavailable."}
 
 
 async def ready_payload() -> dict[str, Any]:
-    settings = get_settings()
-    configure_logging(settings.log_level)
     try:
+        settings = get_settings()
         async with lb.Logbook(settings, "ready-check") as book:
             await book.load_coverage()
         return {"status": "ready", "mongodb_db": settings.mongodb_db_name}
-    except Exception as exc:
-        return {"status": "not_ready", "error": str(exc)}
+    except Exception:
+        return {"status": "not_ready", "error": "Storage is unavailable."}
 
 
 async def _with_sink(settings: Settings, wave: int, fn) -> dict[str, Any]:
@@ -72,7 +70,7 @@ async def _with_sink(settings: Settings, wave: int, fn) -> dict[str, Any]:
             sink_task.cancel()
             try:
                 await sink_task
-            except Exception:
+            except asyncio.CancelledError:
                 pass
 
 
@@ -128,10 +126,7 @@ async def run_gate_a(wave: int) -> dict[str, Any]:
             result = await stage_gate_a(wave, plan, book, azure, settings)
         return {"wave": wave, **result}
 
-    payload = await _with_sink(settings, wave, _fn)
-    if payload.get("halted"):
-        return payload
-    return payload
+    return await _with_sink(settings, wave, _fn)
 
 
 async def run_preflight(wave: int) -> dict[str, Any]:
@@ -150,10 +145,8 @@ async def run_train(wave: int, *, dry_run: bool = False) -> dict[str, Any]:
         gate_a = await book.read_json(wave, "gate_a.json")
         if not dry_run and (not gate_a or not gate_a.get("passed")):
             raise WaveHalted(f"Gate A has not passed for wave {wave}")
-        dataset_hash = hashlib.sha256(
-            json.dumps((gate_a or {}).get("metrics", {}), sort_keys=True).encode()
-        ).hexdigest()[:12]
-        result = await stage_train(wave, settings, book, dataset_hash, dry_run=dry_run)
+
+        result = await stage_train(wave, settings, book, dry_run=dry_run)
         return {"wave": wave, **result}
 
     return await _with_sink(settings, wave, _fn)
