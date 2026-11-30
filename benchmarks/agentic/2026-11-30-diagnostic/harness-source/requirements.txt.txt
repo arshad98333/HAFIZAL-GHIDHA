@@ -1,0 +1,3 @@
+# Additional dependency for the pinned public HotpotQA parquet snapshot.
+# Install requirements-dev.txt first.
+pyarrow==26.0.1

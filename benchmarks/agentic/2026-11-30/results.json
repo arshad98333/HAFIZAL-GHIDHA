@@ -1,0 +1,382 @@
+{
+  "fingerprint": "6310653354299148282a4f9c67848eb27f8de3afcf95b0b5a2d0fa229f39c3bc",
+  "finished_utc": "2026-11-30T18:26:32.561178+00:00",
+  "summaries": [
+    {
+      "provider": "azure",
+      "track": "app_advisory",
+      "scheduled": 36,
+      "attempted": 36,
+      "completed": 36,
+      "statuses": {
+        "completed": 36
+      },
+      "metrics": {
+        "citation_membership": 0.6944444444444444
+      },
+      "cost_usd": null,
+      "primary_metric": "citation_membership",
+      "wilson_95": [
+        0.5314372714948966,
+        0.8199554840517008
+      ],
+      "latency_p50_s": 2.8206899499055,
+      "latency_p95_s": 4.734079800080508,
+      "model_calls": 36,
+      "tokens": {
+        "input_tokens": 38547,
+        "output_tokens": 14609,
+        "total_tokens": 53156
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "azure",
+      "track": "bfcl_irrelevance",
+      "scheduled": 20,
+      "attempted": 20,
+      "completed": 20,
+      "statuses": {
+        "completed": 20
+      },
+      "metrics": {
+        "exact_call": 0.6,
+        "tool_selection": 0.6
+      },
+      "cost_usd": null,
+      "primary_metric": "exact_call",
+      "wilson_95": [
+        0.3865815007622531,
+        0.781193467627183
+      ],
+      "latency_p50_s": 0.9226682500448078,
+      "latency_p95_s": 1.1194640998728573,
+      "model_calls": 20,
+      "tokens": {
+        "input_tokens": 5591,
+        "output_tokens": 405,
+        "total_tokens": 5996
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "azure",
+      "track": "bfcl_simple",
+      "scheduled": 20,
+      "attempted": 20,
+      "completed": 19,
+      "statuses": {
+        "completed": 19,
+        "provider_error": 1
+      },
+      "metrics": {
+        "exact_call": 0.95,
+        "tool_selection": 0.95
+      },
+      "cost_usd": null,
+      "primary_metric": "exact_call",
+      "wilson_95": [
+        0.763868806553258,
+        0.9911185511992047
+      ],
+      "latency_p50_s": 1.0273235500790179,
+      "latency_p95_s": 1.8062650002539158,
+      "model_calls": 20,
+      "tokens": {
+        "input_tokens": 5629,
+        "output_tokens": 681,
+        "total_tokens": 6310
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "azure",
+      "track": "hotpot_agent",
+      "scheduled": 24,
+      "attempted": 24,
+      "completed": 19,
+      "statuses": {
+        "completed": 19,
+        "budget_exhausted": 5
+      },
+      "metrics": {
+        "answer_em": 0.4166666666666667,
+        "answer_f1": 0.5479777167277168,
+        "evidence_observed": 0.5,
+        "grounded_success": 0.125,
+        "joint_em": 0.125,
+        "joint_f1": 0.3349310776942356,
+        "support_em": 0.20833333333333334,
+        "support_f1": 0.48055555555555557
+      },
+      "cost_usd": null,
+      "primary_metric": "grounded_success",
+      "wilson_95": [
+        0.04344334080123444,
+        0.31003881270500067
+      ],
+      "latency_p50_s": 3.429109600139782,
+      "latency_p95_s": 8.734635199885815,
+      "model_calls": 96,
+      "tokens": {
+        "input_tokens": 41975,
+        "output_tokens": 3922,
+        "total_tokens": 45897
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 32,
+      "case_type_slices": {
+        "bridge": {
+          "n": 20,
+          "answer_em": 0.5
+        },
+        "comparison": {
+          "n": 4,
+          "answer_em": 0.0
+        }
+      }
+    },
+    {
+      "provider": "azure",
+      "track": "hotpot_agent_fault",
+      "scheduled": 24,
+      "attempted": 24,
+      "completed": 22,
+      "statuses": {
+        "completed": 22,
+        "budget_exhausted": 2
+      },
+      "metrics": {
+        "answer_em": 0.4166666666666667,
+        "answer_f1": 0.5938606532356533,
+        "evidence_observed": 0.7916666666666666,
+        "grounded_success": 0.08333333333333333,
+        "joint_em": 0.08333333333333333,
+        "joint_f1": 0.3501938684165851,
+        "support_em": 0.20833333333333334,
+        "support_f1": 0.5722222222222222
+      },
+      "cost_usd": null,
+      "primary_metric": "grounded_success",
+      "wilson_95": [
+        0.023158815297043306,
+        0.25848802193210685
+      ],
+      "latency_p50_s": 5.017511200159788,
+      "latency_p95_s": 7.9412809000350535,
+      "model_calls": 113,
+      "tokens": {
+        "input_tokens": 51362,
+        "output_tokens": 4102,
+        "total_tokens": 55464
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 35,
+      "case_type_slices": {
+        "bridge": {
+          "n": 20,
+          "answer_em": 0.5
+        },
+        "comparison": {
+          "n": 4,
+          "answer_em": 0.0
+        }
+      }
+    },
+    {
+      "provider": "azure",
+      "track": "hotpot_direct",
+      "scheduled": 24,
+      "attempted": 24,
+      "completed": 14,
+      "statuses": {
+        "completed": 14,
+        "invalid_output": 9,
+        "provider_error": 1
+      },
+      "metrics": {
+        "answer_em": 0.3333333333333333,
+        "answer_f1": 0.37793803418803423,
+        "evidence_observed": 0.5833333333333334,
+        "grounded_success": 0.125,
+        "joint_em": 0.125,
+        "joint_f1": 0.3105263157894737,
+        "support_em": 0.20833333333333334,
+        "support_f1": 0.45436507936507936
+      },
+      "cost_usd": null,
+      "primary_metric": "grounded_success",
+      "wilson_95": [
+        0.04344334080123444,
+        0.31003881270500067
+      ],
+      "latency_p50_s": 1.0495962500572205,
+      "latency_p95_s": 72.06836509983987,
+      "model_calls": 24,
+      "tokens": {
+        "input_tokens": 50499,
+        "output_tokens": 927,
+        "total_tokens": 51426
+      },
+      "calls_without_usage": 1,
+      "tool_errors": 0,
+      "case_type_slices": {
+        "bridge": {
+          "n": 20,
+          "answer_em": 0.4
+        },
+        "comparison": {
+          "n": 4,
+          "answer_em": 0.0
+        }
+      }
+    },
+    {
+      "provider": "k2",
+      "track": "app_advisory",
+      "scheduled": 36,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 36
+      },
+      "metrics": {},
+      "cost_usd": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "model_calls": 0,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "k2",
+      "track": "bfcl_irrelevance",
+      "scheduled": 20,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 20
+      },
+      "metrics": {},
+      "cost_usd": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "model_calls": 0,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "k2",
+      "track": "bfcl_simple",
+      "scheduled": 20,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 20
+      },
+      "metrics": {},
+      "cost_usd": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "model_calls": 0,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "k2",
+      "track": "hotpot_agent",
+      "scheduled": 24,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 24
+      },
+      "metrics": {},
+      "cost_usd": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "model_calls": 0,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "k2",
+      "track": "hotpot_agent_fault",
+      "scheduled": 24,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 24
+      },
+      "metrics": {},
+      "cost_usd": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "model_calls": 0,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    },
+    {
+      "provider": "k2",
+      "track": "hotpot_direct",
+      "scheduled": 24,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 24
+      },
+      "metrics": {},
+      "cost_usd": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "model_calls": 0,
+      "tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "tool_errors": 0,
+      "case_type_slices": {}
+    }
+  ],
+  "scheduled": 296,
+  "recorded": 296,
+  "cases_sha256": "a3d2598b448c6bc93f433ec022307d25747e2a235315089969c1d1c1cfbe251b"
+}

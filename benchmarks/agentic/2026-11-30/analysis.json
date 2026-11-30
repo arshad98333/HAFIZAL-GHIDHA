@@ -1,0 +1,205 @@
+{
+  "paired_agent_fault_cases": [
+    {
+      "id": "5a74cfc75542996c70cfadfe",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a74d4f355429974ef308c79",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 0
+    },
+    {
+      "id": "5a7a47be5542994f819ef1b2",
+      "normal_success": 1.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a80caac554299260e20a161",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "budget_exhausted",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a83335f5542996488c2e3ec",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a85597c5542997175ce1fba",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a8671e95542994775f60763",
+      "normal_success": 1.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5a8be7735542997f31a41df2",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "budget_exhausted",
+      "fault_status": "budget_exhausted",
+      "injected_faults": 0
+    },
+    {
+      "id": "5a8fa20555429918e830d298",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ab3bb7b55429969a97a8198",
+      "normal_success": 0.0,
+      "fault_success": 1.0,
+      "normal_status": "budget_exhausted",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ab840e255429934fafe6d3b",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 0
+    },
+    {
+      "id": "5ab859a955429934fafe6d7b",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5abaf3195542996cc5e49f2c",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "budget_exhausted",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5abec9b25542997ec76fd366",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 0
+    },
+    {
+      "id": "5ac164da55429964131be1bf",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "budget_exhausted",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ac19ba355429963665198b7",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5adc8977554299438c868de2",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5adfdd1c55429906c02daa74",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ae199305542997b2ef7d20e",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ae3f82a5542996836b02c01",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ae5b971554299546bf82f3a",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    },
+    {
+      "id": "5ae5fb55554299546bf82ff6",
+      "normal_success": 0.0,
+      "fault_success": 0.0,
+      "normal_status": "completed",
+      "fault_status": "budget_exhausted",
+      "injected_faults": 0
+    },
+    {
+      "id": "5ae73c00554299572ea5478a",
+      "normal_success": 1.0,
+      "fault_success": 1.0,
+      "normal_status": "completed",
+      "fault_status": "completed",
+      "injected_faults": 1
+    }
+  ],
+  "paired_outcomes": {
+    "0->0": 20,
+    "1->0": 2,
+    "0->1": 1,
+    "1->1": 1
+  },
+  "measured_tokens_main_tracks": 218249,
+  "unknown_usage_calls": 1,
+  "cost_usd": null
+}

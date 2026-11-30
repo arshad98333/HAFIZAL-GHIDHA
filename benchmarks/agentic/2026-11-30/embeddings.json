@@ -1,0 +1,1387 @@
+{
+  "model": "text-embedding-3-large",
+  "endpoint": "https://uae-ai-fde.services.ai.azure.com/openai/v1/embeddings",
+  "seed": "hafizal-public-v1",
+  "selected_ids": [
+    "5a8fa20555429918e830d298",
+    "5a8be7735542997f31a41df2",
+    "5adc8977554299438c868de2",
+    "5abaf3195542996cc5e49f2c",
+    "5ab840e255429934fafe6d3b",
+    "5ab859a955429934fafe6d7b",
+    "5ae199305542997b2ef7d20e",
+    "5adfdd1c55429906c02daa74",
+    "5a8b20335542996c9b8d5fb3",
+    "5ae73c00554299572ea5478a",
+    "5a8671e95542994775f60763",
+    "5a7a47be5542994f819ef1b2",
+    "5a74cfc75542996c70cfadfe",
+    "5ac164da55429964131be1bf",
+    "5a83335f5542996488c2e3ec",
+    "5ac19ba355429963665198b7",
+    "5a80caac554299260e20a161",
+    "5ae5b971554299546bf82f3a",
+    "5ae3f82a5542996836b02c01",
+    "5a74d4f355429974ef308c79",
+    "5ae5fb55554299546bf82ff6",
+    "5abec9b25542997ec76fd366",
+    "5a85597c5542997175ce1fba",
+    "5ab3bb7b55429969a97a8198"
+  ],
+  "source_snapshot": {
+    "cold_chain/domain/__init__.py": "8f1c29453ed835bb845baf478f38329a9b3c54bd28a928c98667d819f546f6d2",
+    "cold_chain/domain/catalog.py": "65d440a78bd95d365c0d3982bd1f9b7398965fec408f1b3b08ecbaf10348b101",
+    "cold_chain/domain/compliance_qa.py": "f2081d6247dfdfa0e598fea2e203389cd69b992f470c510e5817a95f14e35321",
+    "cold_chain/domain/curriculum.py": "962f6fdf433f3aec7e8b3dca3815d169d13a3e4d23246608501bab193f698429",
+    "cold_chain/domain/dataset.py": "4f6fdbc25aa8d2738969dd27dfc9ba32949c8c069b3b82591e2fc5c381049c6d",
+    "cold_chain/domain/errors.py": "209ad16fcca68e2a4a2142412976cf189da9836126474ae85db2effba5495905",
+    "cold_chain/domain/gates.py": "e5208ec2609644df39844e40a1b946e6aae7d1b527b58803b4fc0631d5cfbcf5",
+    "cold_chain/domain/guardrails.py": "7a8fb633ba9674ac0bedab0a8fd3b4a4b5b27461fa9bb2830930b60cdf94b898",
+    "cold_chain/domain/knowledge_base.py": "6cd83b3008ff0e0d1abb212bf3a05ab09434130d0aa8771a1b87c34b1fc1cb82",
+    "cold_chain/domain/kpi.py": "d0f7c67dd2d488e9f8019c1e66a6013a721259d22c5e0776d8b3814ec931c24d",
+    "cold_chain/domain/liveops.py": "eac237d7737a7f96abcc564786487e0ab1e75296032dcab7d0814f13435db513",
+    "cold_chain/domain/rules_engine.py": "59ea1cb78ea3d67931c2f1c60a725e0f7a601c0d7686a8a00cff54f671e1a694",
+    "cold_chain/domain/simulate.py": "931866be4e906903d429b813731c010fd01b85d5279f33b8e7917404fbce3cb9",
+    "evals/agentic/__init__.py": "f1ddde8acf62a08e4b65a08c12c4f8fdef83e75a85685800ae4bf7fd5d255846",
+    "evals/agentic/datasets.lock.json": "79b23a2f120ef970208b05c17132b92ea7d8df8aa22d2fb2eb9a48709b5c5c47",
+    "evals/agentic/datasets.py": "cc97ee9fcb28c006e6e7a6a4fe7b3b2370a599426a91d43a3c880e3854eb05e1",
+    "evals/agentic/embeddings.py": "56e27a46af8d298b2985ca2532e5ce8809dd35f933d504a3ebbe7d7f4dfbe9ea",
+    "evals/agentic/harness.py": "616695f552867f4f7a644564378d189078c00a7d800c56e5cc3f24200613ffc5",
+    "evals/agentic/providers.py": "cbbe4aeba7cc27d7f9e7f1facb9383fd2a55950e450d3cb1cbae067ec407b4ee",
+    "evals/agentic/requirements.txt": "88d8b9574b2f3f772026042696ad805b05d708d70e7d90512b1c732c2cf66a7f",
+    "evals/agentic/run.py": "3e418d563de12ef9cd6cf43de2f73ff70400491a83991eeb53f9dbacfade09c6",
+    "evals/agentic/scoring.py": "da7d317f7e0a67731957f20c8c3bf21ab26ff569051dac25fbae61f0e565e61a",
+    "evals/golden/advisory_challenges.json": "9ecbe274c77b3a79014717a599fc4f3c622e342913329f40b0bfd3a9ebbae8cf",
+    "gcc_food_law_json/00_schema.json": "c00a93207da4c33b078e9afe0b3290f7c426aa90984ac510d8d45e40d8d9e6f2",
+    "gcc_food_law_json/01_uae_food_law.json": "3c0290cf2c130f9b98f1db4e16340c2a30340ab8a9df2f2ce8629ec29e9f56db",
+    "gcc_food_law_json/02_saudi_arabia_food_law.json": "31c1498e4b981d1f3a35e4df4740c0ea7b63b0756d1977c54fa613fe733d92aa",
+    "gcc_food_law_json/03_qatar_food_law.json": "a6a395a2a0254ce4e7fe630a8ad4564bb0338647bc44959f13e09c30d7c9e04e",
+    "gcc_food_law_json/04_kuwait_food_law.json": "941803bb6f419c839e192c15bdd3a9399966acd360e08dd8a6966f7c85aa7a3c",
+    "gcc_food_law_json/05_oman_food_law.json": "f0c75305c4632ba0a9a67f4abf46616b927eb5c47c0121dbe42e3f572756a14a",
+    "gcc_food_law_json/06_bahrain_food_law.json": "2059e3147d7af72cd5af80e847675bc0e2e0d3e6087030ee9beaede97f84f9a5",
+    "guardrails/00_gcc_base_guardrails.json": "c5a2e5e8e6d19b7b6a88b41d03e3d8a8c53133f91167308fd2fcc0e4d9d94f0e",
+    "guardrails/01_uae_cold_chain_guardrails.json": "0bdfb6ef734ee0466d453523f974d79aa83cc32eeabc881f8c3a8023d6c225c9",
+    "guardrails/02_saudi_arabia_cold_chain_guardrails.json": "eee16747779342b384d1e3d032de12e439f5f5693935c9eb015dee04ecd27ba9",
+    "guardrails/03_qatar_cold_chain_guardrails.json": "26aeab67f0d48ce5eb89dd4a99aee27620608b8d85ce0629fb1002bbae0d3845",
+    "guardrails/04_kuwait_cold_chain_guardrails.json": "6e225b0121b378dfb3245b0a09ea9178640ddbd10f43dbac5d793d5f02742424",
+    "guardrails/05_oman_cold_chain_guardrails.json": "d6fea89c6dadf15be6208858835889cd8273c64c12978d01f6709ebdcc25abc1",
+    "guardrails/06_bahrain_cold_chain_guardrails.json": "2404ac29104732dc1a16520e72bf6af4e8c2c302bd2161b2f2d2361fa407d163"
+  },
+  "datasets_lock_sha256": "f23c6e913c1adbf9415a3d54069175c582cbf9814a555e1b931300288bd2cd49",
+  "finished_utc": "2026-11-30T18:21:14.600415+00:00",
+  "elapsed_s": 7.419526000041515,
+  "scheduled": 24,
+  "completed": 24,
+  "error": null,
+  "metrics": {
+    "support_recall_at_2": 0.6666666666666666,
+    "support_recall_at_5": 0.875,
+    "all_support_at_2": 0.4166666666666667,
+    "reciprocal_rank": 0.8125
+  },
+  "requests": [
+    {
+      "offset": 0,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 4721,
+        "total_tokens": 4721
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 1.3743480001576245
+    },
+    {
+      "offset": 32,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 4734,
+        "total_tokens": 4734
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.6639335001818836
+    },
+    {
+      "offset": 64,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 4529,
+        "total_tokens": 4529
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.6581620997749269
+    },
+    {
+      "offset": 96,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 2904,
+        "total_tokens": 2904
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.6714659999124706
+    },
+    {
+      "offset": 128,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3778,
+        "total_tokens": 3778
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.4970871997065842
+    },
+    {
+      "offset": 160,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 4300,
+        "total_tokens": 4300
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.5490172002464533
+    },
+    {
+      "offset": 192,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 4379,
+        "total_tokens": 4379
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.5558650000020862
+    },
+    {
+      "offset": 224,
+      "count": 32,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3809,
+        "total_tokens": 3809
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 1.299747799988836
+    },
+    {
+      "offset": 256,
+      "count": 8,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1062,
+        "total_tokens": 1062
+      },
+      "response_model": "text-embedding-3-large",
+      "latency_s": 0.342584399972111
+    }
+  ],
+  "cases": [
+    {
+      "id": "5a8fa20555429918e830d298",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Samuel Bowers",
+          "cosine": 0.5831503746004925
+        },
+        {
+          "title": "White Knights of the Ku Klux Klan",
+          "cosine": 0.5652133605461004
+        },
+        {
+          "title": "Leaders of the Ku Klux Klan",
+          "cosine": 0.45137451085493113
+        },
+        {
+          "title": "European-American Unity and Rights Organization",
+          "cosine": 0.382355832453435
+        },
+        {
+          "title": "Democratic Federation of Burma",
+          "cosine": 0.21109768562549514
+        },
+        {
+          "title": "Westside High School (Jacksonville)",
+          "cosine": 0.200289135602392
+        },
+        {
+          "title": "Forrest School (Chapel Hill, Tennessee)",
+          "cosine": 0.16331818417989663
+        },
+        {
+          "title": "Madatharuvi case",
+          "cosine": 0.13242914570234154
+        },
+        {
+          "title": "Alliance for Open Media",
+          "cosine": 0.10736381513170126
+        },
+        {
+          "title": "Raya (app)",
+          "cosine": 0.04705693592627801
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5a8be7735542997f31a41df2",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Derrick Hamilton",
+          "cosine": 0.6212650356129021
+        },
+        {
+          "title": "Derrick Hamilton (basketball)",
+          "cosine": 0.5913125246967348
+        },
+        {
+          "title": "Tyler Hamilton",
+          "cosine": 0.36949854681029604
+        },
+        {
+          "title": "Derrick Walton",
+          "cosine": 0.3411111435486574
+        },
+        {
+          "title": "Bobby Hamilton Racing",
+          "cosine": 0.3391546176138464
+        },
+        {
+          "title": "Houston Rockets all-time roster",
+          "cosine": 0.31993367827466923
+        },
+        {
+          "title": "Zak Irvin",
+          "cosine": 0.31058089446080495
+        },
+        {
+          "title": "San Francisco 49ers",
+          "cosine": 0.27705040515169493
+        },
+        {
+          "title": "Alabama Crimson Tide football",
+          "cosine": 0.205831344042004
+        },
+        {
+          "title": "Mexican Pets",
+          "cosine": 0.11259808610140666
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 0.5,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5adc8977554299438c868de2",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Fulla",
+          "cosine": 0.5320540398407956
+        },
+        {
+          "title": "Hlín",
+          "cosine": 0.4897220283631145
+        },
+        {
+          "title": "Sága and Sökkvabekkr",
+          "cosine": 0.47169770435636194
+        },
+        {
+          "title": "Fensalir",
+          "cosine": 0.45566238397469316
+        },
+        {
+          "title": "Eir",
+          "cosine": 0.44194793609239336
+        },
+        {
+          "title": "Nanna (Norse deity)",
+          "cosine": 0.4301966687895656
+        },
+        {
+          "title": "Gná and Hófvarpnir",
+          "cosine": 0.42748055710323424
+        },
+        {
+          "title": "Frigg gas field",
+          "cosine": 0.42671796166188436
+        },
+        {
+          "title": "Norse mythology",
+          "cosine": 0.422811103647057
+        },
+        {
+          "title": "Marzanna",
+          "cosine": 0.2987321492047829
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 0.5,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "5abaf3195542996cc5e49f2c",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Falkland Islands at the 2010 Commonwealth Games",
+          "cosine": 0.7033845022418881
+        },
+        {
+          "title": "Falkland Islands at the 2014 Commonwealth Games",
+          "cosine": 0.673558780539812
+        },
+        {
+          "title": "Falkland Islands official football team",
+          "cosine": 0.5883251163500517
+        },
+        {
+          "title": "2010 Commonwealth Games medal table",
+          "cosine": 0.4727125772820657
+        },
+        {
+          "title": "2010 Commonwealth Games",
+          "cosine": 0.4400435092738602
+        },
+        {
+          "title": "Gerald Reive",
+          "cosine": 0.4351992006089752
+        },
+        {
+          "title": "George Paice (bowls)",
+          "cosine": 0.421594389853026
+        },
+        {
+          "title": "Archery at the Commonwealth Games",
+          "cosine": 0.3981100658886517
+        },
+        {
+          "title": "KTV Ltd.",
+          "cosine": 0.34683056110415317
+        },
+        {
+          "title": "Samoa",
+          "cosine": 0.28801579692093054
+        }
+      ],
+      "support_recall_at_2": 0.0,
+      "support_recall_at_5": 0.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.16666666666666666
+    },
+    {
+      "id": "5ab840e255429934fafe6d3b",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "New Jewel Movement",
+          "cosine": 0.6501313724904921
+        },
+        {
+          "title": "Maurice Bishop",
+          "cosine": 0.6314521259226216
+        },
+        {
+          "title": "Hudson Austin",
+          "cosine": 0.6249926390662026
+        },
+        {
+          "title": "Invasion of Grenada",
+          "cosine": 0.5717270927532961
+        },
+        {
+          "title": "Bernard Coard",
+          "cosine": 0.5563249395328267
+        },
+        {
+          "title": "Caribbean Peace Force",
+          "cosine": 0.4826430850459539
+        },
+        {
+          "title": "Herbert Blaize",
+          "cosine": 0.4756928227647831
+        },
+        {
+          "title": "Keith Mitchell",
+          "cosine": 0.4660905384834208
+        },
+        {
+          "title": "Chrysler Thomas",
+          "cosine": 0.4028783899065478
+        },
+        {
+          "title": "Mukti (organisation)",
+          "cosine": 0.23744523523866673
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "5ab859a955429934fafe6d7b",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Back to Mono (1958–1969)",
+          "cosine": 0.5607698001342862
+        },
+        {
+          "title": "To Know Him Is to Love Him",
+          "cosine": 0.4681513681247038
+        },
+        {
+          "title": "Mono Masters",
+          "cosine": 0.38361445705354674
+        },
+        {
+          "title": "Trash Box",
+          "cosine": 0.3614031674696273
+        },
+        {
+          "title": "Nashville Rebel (box set)",
+          "cosine": 0.349036192963425
+        },
+        {
+          "title": "The Doors: Vinyl Box Set",
+          "cosine": 0.30213762085391305
+        },
+        {
+          "title": "Led Zeppelin Boxed Set 2",
+          "cosine": 0.27806226146212043
+        },
+        {
+          "title": "Live in Japan (John Coltrane album)",
+          "cosine": 0.27043571051509685
+        },
+        {
+          "title": "Radiohead Box Set",
+          "cosine": 0.2583670623526321
+        },
+        {
+          "title": "Chrome, Smoke &amp; BBQ",
+          "cosine": 0.2369265845362628
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ae199305542997b2ef7d20e",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Comic Book Girl 19",
+          "cosine": 0.47194326338266496
+        },
+        {
+          "title": "Comic book convention",
+          "cosine": 0.3197967604892912
+        },
+        {
+          "title": "Metropolis Collectibles",
+          "cosine": 0.3151913049640602
+        },
+        {
+          "title": "Savannah College of Art and Design",
+          "cosine": 0.31397879414909696
+        },
+        {
+          "title": "Microcosm: Portrait of a Central European City",
+          "cosine": 0.29486439869371556
+        },
+        {
+          "title": "Thomas Sieverts",
+          "cosine": 0.20982265502468014
+        },
+        {
+          "title": "The Architecture of the City",
+          "cosine": 0.1973218796127707
+        },
+        {
+          "title": "Sheena, Queen of the Jungle",
+          "cosine": 0.17952852620169837
+        },
+        {
+          "title": "Bratslav",
+          "cosine": 0.16147344432569127
+        },
+        {
+          "title": "Parks and open spaces in Birmingham",
+          "cosine": 0.0865952287160295
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5adfdd1c55429906c02daa74",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Marianas Trench (band)",
+          "cosine": 0.6032033058612324
+        },
+        {
+          "title": "Tse Tse Fly (band)",
+          "cosine": 0.576050387009928
+        },
+        {
+          "title": "Marianas Trench discography",
+          "cosine": 0.5220318312833084
+        },
+        {
+          "title": "Face the Music (EP)",
+          "cosine": 0.4206762651733658
+        },
+        {
+          "title": "Never Say Die Tour (Marianas Trench tour)",
+          "cosine": 0.41838215275482404
+        },
+        {
+          "title": "Something Old / Something New",
+          "cosine": 0.40240037942317863
+        },
+        {
+          "title": "Astoria (Marianas Trench album)",
+          "cosine": 0.3840090117939025
+        },
+        {
+          "title": "Mariana Trench",
+          "cosine": 0.3216306493208774
+        },
+        {
+          "title": "Once Just",
+          "cosine": 0.2877288054530489
+        },
+        {
+          "title": "Mochi (Cheyenne)",
+          "cosine": 0.12431640157247541
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5a8b20335542996c9b8d5fb3",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "1992–93 Charlotte Hornets season",
+          "cosine": 0.5436588239999401
+        },
+        {
+          "title": "2014–15 Charlotte Hornets season",
+          "cosine": 0.5419922195236776
+        },
+        {
+          "title": "Muggsy Bogues",
+          "cosine": 0.54168573999009
+        },
+        {
+          "title": "Charlotte Hornets all-time roster",
+          "cosine": 0.5161053675398775
+        },
+        {
+          "title": "Charlotte Hornets",
+          "cosine": 0.4929119489060077
+        },
+        {
+          "title": "List of Charlotte Hornets seasons",
+          "cosine": 0.4799018999453707
+        },
+        {
+          "title": "Charlotte Hornets draft history",
+          "cosine": 0.4586441200484602
+        },
+        {
+          "title": "2003 WNBA season",
+          "cosine": 0.4423766500715368
+        },
+        {
+          "title": "Ayana Walker",
+          "cosine": 0.4121508090134834
+        },
+        {
+          "title": "List of Texas Tech Lady Raiders in the WNBA Draft",
+          "cosine": 0.35335594227892153
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ae73c00554299572ea5478a",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Martin Wilhelm Kutta",
+          "cosine": 0.6975336483679826
+        },
+        {
+          "title": "Runge–Kutta methods",
+          "cosine": 0.6508341601471724
+        },
+        {
+          "title": "Carl David Tolmé Runge",
+          "cosine": 0.610546467404062
+        },
+        {
+          "title": "Runge–Kutta–Fehlberg method",
+          "cosine": 0.5286150170618767
+        },
+        {
+          "title": "Kutta condition",
+          "cosine": 0.4648549978816887
+        },
+        {
+          "title": "Segregated Runge-Kutta methods",
+          "cosine": 0.4101945269513214
+        },
+        {
+          "title": "Wolfgang Hackbusch",
+          "cosine": 0.40479466333235814
+        },
+        {
+          "title": "Frank Natterer",
+          "cosine": 0.36600722833112487
+        },
+        {
+          "title": "Kutta–Joukowski theorem",
+          "cosine": 0.32540663258547275
+        },
+        {
+          "title": "Trefftz method",
+          "cosine": 0.2916675879115099
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "5a8671e95542994775f60763",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "The Six Arms Saga",
+          "cosine": 0.5572640050886515
+        },
+        {
+          "title": "Stan Lee",
+          "cosine": 0.3839671566226703
+        },
+        {
+          "title": "James Oseland",
+          "cosine": 0.2765989539996172
+        },
+        {
+          "title": "Hip Hop Weekly",
+          "cosine": 0.22968559142180048
+        },
+        {
+          "title": "Hani Shukrallah",
+          "cosine": 0.2093653587571696
+        },
+        {
+          "title": "Janine Gibson",
+          "cosine": 0.20419171310418488
+        },
+        {
+          "title": "Carine Roitfeld",
+          "cosine": 0.2029052720609391
+        },
+        {
+          "title": "Nick Gillespie",
+          "cosine": 0.2015902746685932
+        },
+        {
+          "title": "Jan de Leeuw",
+          "cosine": 0.1317540338397064
+        },
+        {
+          "title": "Parvulastra vivipara",
+          "cosine": 0.08068474025341622
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5a7a47be5542994f819ef1b2",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Aspen Institute",
+          "cosine": 0.5288913812472135
+        },
+        {
+          "title": "Bucharest",
+          "cosine": 0.5121435338856777
+        },
+        {
+          "title": "Aspen Institute Wye River Conference Centers",
+          "cosine": 0.418547250529576
+        },
+        {
+          "title": "Mircea Geoană",
+          "cosine": 0.3633977138182315
+        },
+        {
+          "title": "José M. de Areilza",
+          "cosine": 0.28135102638644377
+        },
+        {
+          "title": "Mercedes Bass",
+          "cosine": 0.2037614745968617
+        },
+        {
+          "title": "Walla Walla Community College",
+          "cosine": 0.18794201016641476
+        },
+        {
+          "title": "Indian River State College",
+          "cosine": 0.18635244638806578
+        },
+        {
+          "title": "Francis Keppel",
+          "cosine": 0.0914377164170447
+        },
+        {
+          "title": "Kevin Martin (FCC)",
+          "cosine": 0.03200183306892963
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5a74cfc75542996c70cfadfe",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "2016 Oklahoma Sooners football team",
+          "cosine": 0.6855380255730441
+        },
+        {
+          "title": "2016 Auburn Tigers football team",
+          "cosine": 0.5728164658520062
+        },
+        {
+          "title": "2016 Auburn Tigers softball team",
+          "cosine": 0.46964618074613923
+        },
+        {
+          "title": "2011 Auburn Tigers football team",
+          "cosine": 0.4609105867563957
+        },
+        {
+          "title": "1993 Auburn Tigers football team",
+          "cosine": 0.4498099328668036
+        },
+        {
+          "title": "2005 Auburn Tigers football team",
+          "cosine": 0.44729674664419466
+        },
+        {
+          "title": "1976 Auburn Tigers football team",
+          "cosine": 0.4295305327557284
+        },
+        {
+          "title": "1899 Auburn Tigers football team",
+          "cosine": 0.42872048804717877
+        },
+        {
+          "title": "1902 Auburn Tigers football team",
+          "cosine": 0.41053691217316113
+        },
+        {
+          "title": "List of Auburn Tigers starting quarterbacks",
+          "cosine": 0.2886901292342501
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ac164da55429964131be1bf",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Linhai",
+          "cosine": 0.6105489299727914
+        },
+        {
+          "title": "Gongqingcheng",
+          "cosine": 0.5027797241836597
+        },
+        {
+          "title": "Roman Catholic Diocese of Linhai",
+          "cosine": 0.4296336071919403
+        },
+        {
+          "title": "Gongqingcheng Railway Station",
+          "cosine": 0.41932983557171444
+        },
+        {
+          "title": "Xiangyang",
+          "cosine": 0.3396980951005685
+        },
+        {
+          "title": "Zhangshu",
+          "cosine": 0.3091752265282148
+        },
+        {
+          "title": "China National Tea Museum",
+          "cosine": 0.30012566801988777
+        },
+        {
+          "title": "Wuju",
+          "cosine": 0.2583324103795979
+        },
+        {
+          "title": "Democracy Wall",
+          "cosine": 0.16732084264029695
+        },
+        {
+          "title": "Humboldt Bay National Wildlife Refuge",
+          "cosine": 0.12062693292572928
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5a83335f5542996488c2e3ec",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Philip K. Dick",
+          "cosine": 0.6820020951144117
+        },
+        {
+          "title": "Philip K. Dick Award",
+          "cosine": 0.6008970806174905
+        },
+        {
+          "title": "Allen Drury",
+          "cosine": 0.5824991488228786
+        },
+        {
+          "title": "The Best of Philip K. Dick",
+          "cosine": 0.5061885542388538
+        },
+        {
+          "title": "The Philip K. Dick Reader",
+          "cosine": 0.5043886349072493
+        },
+        {
+          "title": "Robots, Androids, and Mechanical Oddities",
+          "cosine": 0.49343332559145714
+        },
+        {
+          "title": "Allen Drury's University series",
+          "cosine": 0.4759589710056008
+        },
+        {
+          "title": "Adjustment Team",
+          "cosine": 0.45906773247489163
+        },
+        {
+          "title": "Second Variety (1991 collection)",
+          "cosine": 0.4143897611370855
+        },
+        {
+          "title": "The Father-Thing (collection)",
+          "cosine": 0.38524510451754385
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ac19ba355429963665198b7",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "David Angell",
+          "cosine": 0.6933784615156355
+        },
+        {
+          "title": "American Airlines Flight 11",
+          "cosine": 0.5358402430528267
+        },
+        {
+          "title": "David Angell Humanitarian Award",
+          "cosine": 0.5071624358860161
+        },
+        {
+          "title": "American Airlines Flight 587",
+          "cosine": 0.42247633272869956
+        },
+        {
+          "title": "Madeline Amy Sweeney",
+          "cosine": 0.4075831423756521
+        },
+        {
+          "title": "Betty Ong",
+          "cosine": 0.39768567342049305
+        },
+        {
+          "title": "Impending Death",
+          "cosine": 0.3636884100856329
+        },
+        {
+          "title": "Amer Kamfar",
+          "cosine": 0.3557634750342742
+        },
+        {
+          "title": "Berry Berenson",
+          "cosine": 0.32193974424765487
+        },
+        {
+          "title": "Hamburg cell",
+          "cosine": 0.3011011566619958
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5a80caac554299260e20a161",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Prince (musician)",
+          "cosine": 0.4761680237827087
+        },
+        {
+          "title": "Patty Jenkins",
+          "cosine": 0.41736840804231345
+        },
+        {
+          "title": "Rock and Roll Hall of Fame",
+          "cosine": 0.3350259991173508
+        },
+        {
+          "title": "Rock &amp; Roll Hall of Fame Covers EP",
+          "cosine": 0.32314371927889163
+        },
+        {
+          "title": "Music of Ohio",
+          "cosine": 0.3180781394253628
+        },
+        {
+          "title": "The Midnighters",
+          "cosine": 0.2852987749041695
+        },
+        {
+          "title": "Wonder Woman (2017 film)",
+          "cosine": 0.2625747326179234
+        },
+        {
+          "title": "Doc Pomus",
+          "cosine": 0.26100722124841935
+        },
+        {
+          "title": "Music of Iowa",
+          "cosine": 0.21981958221409356
+        },
+        {
+          "title": "My Generation",
+          "cosine": 0.18980745788925169
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ae5b971554299546bf82f3a",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Matt Herr",
+          "cosine": 0.5723217381905166
+        },
+        {
+          "title": "Christian and Emma Herr Farm",
+          "cosine": 0.40228316772309664
+        },
+        {
+          "title": "Hans Herr House",
+          "cosine": 0.3706463152632793
+        },
+        {
+          "title": "Northeast Lancaster Township Historic District",
+          "cosine": 0.2950646874386932
+        },
+        {
+          "title": "James C. Carpenter",
+          "cosine": 0.279270025497993
+        },
+        {
+          "title": "Annville Historic District",
+          "cosine": 0.26448860445858746
+        },
+        {
+          "title": "Weber–Weaver Farm",
+          "cosine": 0.2572027834257673
+        },
+        {
+          "title": "Gettysburg Spring Railroad",
+          "cosine": 0.18915692708856652
+        },
+        {
+          "title": "Alpine, New Jersey",
+          "cosine": 0.1781771373430341
+        },
+        {
+          "title": "Mark Nelson (actor)",
+          "cosine": 0.17549493591071
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 0.5,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ae3f82a5542996836b02c01",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Sagarika Ghose",
+          "cosine": 0.684731676593362
+        },
+        {
+          "title": "CNN-IBN Indian of the Year",
+          "cosine": 0.6684165715667381
+        },
+        {
+          "title": "Rajdeep Sardesai",
+          "cosine": 0.5310124577923442
+        },
+        {
+          "title": "Sanjeeb Mukherjee",
+          "cosine": 0.45988309392618076
+        },
+        {
+          "title": "Karma Paljor",
+          "cosine": 0.4547402431439276
+        },
+        {
+          "title": "Cheryl Cosim",
+          "cosine": 0.32412981640363386
+        },
+        {
+          "title": "Antonio Mora",
+          "cosine": 0.3207873500395189
+        },
+        {
+          "title": "Lester Holt",
+          "cosine": 0.26564952663592883
+        },
+        {
+          "title": "Robbie Timmons",
+          "cosine": 0.2617072214053594
+        },
+        {
+          "title": "Dick Nourse",
+          "cosine": 0.2367451190934274
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "5a74d4f355429974ef308c79",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Assassination of James A. Garfield",
+          "cosine": 0.6733282537949092
+        },
+        {
+          "title": "James A. Garfield",
+          "cosine": 0.5852130690829409
+        },
+        {
+          "title": "Edward Anthony Spitzka",
+          "cosine": 0.44141454286744536
+        },
+        {
+          "title": "Assassination of John F. Kennedy",
+          "cosine": 0.39606413515368655
+        },
+        {
+          "title": "Timeline of the presidency of John F. Kennedy",
+          "cosine": 0.24381516454947982
+        },
+        {
+          "title": "Juan Bautista Sacasa",
+          "cosine": 0.2288912276357298
+        },
+        {
+          "title": "SS-100-X",
+          "cosine": 0.20822853252929938
+        },
+        {
+          "title": "John F. Kennedy presidential campaign, 1960",
+          "cosine": 0.17751437704481537
+        },
+        {
+          "title": "Yad Kennedy",
+          "cosine": 0.17598280427967353
+        },
+        {
+          "title": "Myles Brand",
+          "cosine": 0.14700261179358978
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "5ae5fb55554299546bf82ff6",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Centennial Olympic Stadium",
+          "cosine": 0.8063566239746791
+        },
+        {
+          "title": "Turner Field",
+          "cosine": 0.7124129288895904
+        },
+        {
+          "title": "1996 Summer Olympics",
+          "cosine": 0.5776930842511027
+        },
+        {
+          "title": "Australia at the 1976 Summer Paralympics",
+          "cosine": 0.2879826359573236
+        },
+        {
+          "title": "Paralympic Games",
+          "cosine": 0.26900224233120607
+        },
+        {
+          "title": "List of Paralympic Games host cities",
+          "cosine": 0.2594883906608483
+        },
+        {
+          "title": "Terry Leibel",
+          "cosine": 0.23144182981155442
+        },
+        {
+          "title": "Birgit Kober",
+          "cosine": 0.1900099289782669
+        },
+        {
+          "title": "Chinese Taipei at the Paralympics",
+          "cosine": 0.18784120617587866
+        },
+        {
+          "title": "Hannah Russell",
+          "cosine": 0.15278063527391428
+        }
+      ],
+      "support_recall_at_2": 1.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 1,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5abec9b25542997ec76fd366",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Ostrogothic Ravenna",
+          "cosine": 0.6237071497921003
+        },
+        {
+          "title": "Ravenna",
+          "cosine": 0.5584004053548781
+        },
+        {
+          "title": "Ornella Fiorentini",
+          "cosine": 0.5286233338038524
+        },
+        {
+          "title": "Ostrogothic Kingdom",
+          "cosine": 0.5126234923733265
+        },
+        {
+          "title": "Ostrogothic Papacy",
+          "cosine": 0.43251100727422376
+        },
+        {
+          "title": "Gothic War (535–554)",
+          "cosine": 0.4024212071455643
+        },
+        {
+          "title": "Elemund",
+          "cosine": 0.3349608577086189
+        },
+        {
+          "title": "Council of Orange (529)",
+          "cosine": 0.28537492139942006
+        },
+        {
+          "title": "List of Frankish synods",
+          "cosine": 0.26178298450399246
+        },
+        {
+          "title": "Bleschames",
+          "cosine": 0.2077911259688171
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "5a85597c5542997175ce1fba",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Hostage for a Day",
+          "cosine": 0.5567100429699241
+        },
+        {
+          "title": "Mikkeli hostage crisis",
+          "cosine": 0.35887617048708653
+        },
+        {
+          "title": "Hostages Convention",
+          "cosine": 0.29877151169663346
+        },
+        {
+          "title": "Mapenduma hostage crisis",
+          "cosine": 0.2917443116112042
+        },
+        {
+          "title": "Tom Terriss",
+          "cosine": 0.28456000982625573
+        },
+        {
+          "title": "All Costs Paid",
+          "cosine": 0.2667696194098398
+        },
+        {
+          "title": "John Candy",
+          "cosine": 0.25900527717219207
+        },
+        {
+          "title": "Scorpions and Miniskirts",
+          "cosine": 0.23540063602298078
+        },
+        {
+          "title": "Pyramid Natarajan",
+          "cosine": 0.2332839192957703
+        },
+        {
+          "title": "Thespis",
+          "cosine": 0.16253344992141083
+        }
+      ],
+      "support_recall_at_2": 0.5,
+      "support_recall_at_5": 0.5,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "5ab3bb7b55429969a97a8198",
+      "status": "completed",
+      "ranking": [
+        {
+          "title": "Carrie Coon",
+          "cosine": 0.5956348942609014
+        },
+        {
+          "title": "Halt and Catch Fire (TV series)",
+          "cosine": 0.4133129168510357
+        },
+        {
+          "title": "Lee Pace",
+          "cosine": 0.4094328556820112
+        },
+        {
+          "title": "The Keeping Hours",
+          "cosine": 0.4082557782634746
+        },
+        {
+          "title": "The Leftovers (TV series)",
+          "cosine": 0.3901420737249131
+        },
+        {
+          "title": "List of Halt and Catch Fire episodes",
+          "cosine": 0.37077273242561587
+        },
+        {
+          "title": "Mark O'Brien (actor)",
+          "cosine": 0.3522843706534159
+        },
+        {
+          "title": "Kerry Bishé",
+          "cosine": 0.3522480288818828
+        },
+        {
+          "title": "Scott Michael Foster",
+          "cosine": 0.33034126817004983
+        },
+        {
+          "title": "Toby Huss",
+          "cosine": 0.31167835879413575
+        }
+      ],
+      "support_recall_at_2": 0.0,
+      "support_recall_at_5": 1.0,
+      "all_support_at_2": 0,
+      "reciprocal_rank": 0.3333333333333333
+    }
+  ],
+  "cost_usd": null,
+  "scope": "Case-local cosine retrieval among 10 HotpotQA distractor documents; not the app keyword retriever."
+}

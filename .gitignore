@@ -17,6 +17,7 @@ dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/agentic-evals/
 .coverage
 .coverage.*
 htmlcov/

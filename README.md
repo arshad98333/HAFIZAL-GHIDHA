@@ -1,5 +1,7 @@
 # GCC Cold-Chain Compliance AI
 
+**Live AI benchmarks:** [agent harness, public datasets and methodology](docs/AGENTIC_EVALUATION.md) · [HotpotQA, adapted BFCL and app-advisory results](benchmarks/agentic/2026-11-30/REPORT.md). Includes recorded API answers, tool trajectories, token usage and failure cases. These are capability measurements, not food-safety certification or official leaderboard submissions.
+
 **Evaluation evidence:** [golden cases, test coverage and release findings](docs/EVALUATION.md) · [measured benchmark](benchmarks/2026-11-30/REPORT.md). The bilingual retrieval release gate currently fails; passing simulation regressions do not establish live model accuracy or legal approval.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-3C3489)](LICENSE)

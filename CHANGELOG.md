@@ -8,6 +8,7 @@ All notable changes to this project are documented here. Format follows
 
 ### Added
 
+- Live public-data AI harness: HotpotQA bounded agents and injected tool failures, adapted BFCL argument/irrelevance evaluation, actual advisory prompts, and embedding retrieval. Includes pinned datasets, deterministic scoring, raw trajectories, confidence intervals, offline harness tests, and opt-in GitHub Actions publication. See `docs/AGENTIC_EVALUATION.md` for measured weaknesses and unavailable models.
 - Public rule/artifact goldens, a 5,760-case simulation benchmark, bilingual retrieval probes, and desktop/mobile browser journeys with versioned evidence and GitHub Actions artifact publishing. See `docs/EVALUATION.md` for the failing Arabic retrieval release gate and unmeasured capabilities.
 
 ### Fixed
