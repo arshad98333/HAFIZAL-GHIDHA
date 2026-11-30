@@ -83,3 +83,5 @@ On this Windows checkout, use `venv\Scripts\python.exe` and `npm.cmd`. Playwrigh
 The benchmark has two explicit modes: default exits nonzero on engineering regressions; `--release-gate` also fails the Arabic retrieval capability checks. Both modes publish the same failed cases. CI uses `--release-gate`, with no retries or continue-on-error, and uploads results even when the gate is red. A red capability gate must not be represented as a successful release.
 
 `.github/workflows/evaluations.yml` publishes run summaries and downloadable benchmark/coverage/JUnit/browser artifacts on GitHub Actions, retaining them for 30 days. The dated local report and raw observations are versioned for longer-term inspection. No Azure deployment or main-branch merge is part of benchmark publication.
+
+The local benchmark source manifest was verified against published snapshot `aec06335c80b196f0af81b03cce1159d02679bab`. The subsequent CI-only change pins Ubuntu 24.04: the first hosted run used Ubuntu 26.04 via `ubuntu-latest`, which the pinned Playwright 1.58.2 does not support. Application code and local measurements were unchanged by that runner correction.
