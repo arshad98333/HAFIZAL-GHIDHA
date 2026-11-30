@@ -3,6 +3,8 @@
 import argparse
 import importlib.util
 import json
+import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -66,6 +68,30 @@ def verify(directory):
         }
         assert all(abs(replay[k] - v) < 1e-12 for k, v in expected.items())
         parity_cases += 1
+    embedding_path = directory / "embeddings.json"
+    embedding_verified = False
+    if embedding_path.exists():
+        embedding = json.loads(embedding_path.read_text(encoding="utf-8"))
+        if embedding["error"] is None:
+            assert set(embedding["selected_ids"]) == set(hotpot)
+            assert len(embedding["cases"]) == len(hotpot)
+            for row in embedding["cases"]:
+                case = hotpot[row["id"]]
+                ranking = row["ranking"]
+                assert sorted(x["title"] for x in ranking) == sorted(title for title, _ in case["context"])
+                assert all(math.isfinite(x["cosine"]) and abs(x["cosine"]) <= 1.000001 for x in ranking)
+                assert ranking == sorted(ranking, key=lambda item: (-item["cosine"], item["title"]))
+                gold = {title for title, _ in case["supporting_facts"]}
+                top2, top5 = ({x["title"] for x in ranking[:k]} for k in [2, 5])
+                assert row["support_recall_at_2"] == len(top2 & gold) / len(gold)
+                assert row["support_recall_at_5"] == len(top5 & gold) / len(gold)
+                assert row["all_support_at_2"] == int(gold <= top2)
+                assert row["reciprocal_rank"] == 1 / next(i for i, x in enumerate(ranking, 1) if x["title"] in gold)
+            assert all(
+                abs(statistics.mean(r[key] for r in embedding["cases"]) - value) < 1e-12
+                for key, value in embedding["metrics"].items()
+            )
+            embedding_verified = True
     verified = {
         "status": "passed",
         "unique_cases": len(rows),
@@ -73,6 +99,7 @@ def verify(directory):
         "source_hashes": "match",
         "summary_replay": "match",
         "cases_sha256": sha256(raw),
+        "embedding_ranking_replay": "match" if embedding_verified else "unavailable",
     }
     write_json(directory / "verification.json", verified)
     print(json.dumps(verified, indent=2))
