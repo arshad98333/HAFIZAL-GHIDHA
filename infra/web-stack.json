@@ -127,7 +127,7 @@
     },
     {
       "type": "Microsoft.App/containerApps",
-      "apiVersion": "2023-05-01",
+      "apiVersion": "2025-01-01",
       "name": "[parameters('apiAppName')]",
       "location": "[parameters('location')]",
       "dependsOn": [
@@ -232,9 +232,9 @@
                     "path": "/health",
                     "port": 8080
                   },
-                  "periodSeconds": 5,
+                  "periodSeconds": 15,
                   "timeoutSeconds": 5,
-                  "failureThreshold": 30
+                  "failureThreshold": 10
                 },
                 {
                   "type": "Readiness",
