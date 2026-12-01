@@ -1,6 +1,6 @@
 # Web deployment
 
-The supported release path is **Actions → Deploy Web + API → Run workflow → main**. Only a reviewed main-branch commit can deploy. Tests and the bilingual retrieval gate must pass first. API images use the commit SHA, so a release can be identified and rolled back.
+The supported release path is **Actions → Deploy Web + API → Run workflow → main**. Only a main-branch commit can deploy. Tests and the bilingual retrieval gate must pass first. API images use the commit SHA, so a release can be identified and rolled back.
 
 ## One-time configuration
 
@@ -19,7 +19,7 @@ Set `ADVISORY_PROVIDER=azure` and `AZURE_OPENAI_API_KEY` for the existing Azure 
 3. The API update preserves existing secret references and runtime configuration. Readiness must succeed before the UI is uploaded.
 4. Verify `/health`, `/ready`, simulation, a protected advisory answer, CORS and the live UI.
 
-New infrastructure can be provisioned with `infra/web-stack.json`; it now requires reader/operator tokens and frontend origins. The legacy local helper accepts those values from the process environment or `.env`. It does not configure GitHub OIDC.
+Use `infra/web-stack.json` as the starting template for a separate environment. Supply secrets through a private parameter file; configure OIDC and Auth0 for that environment before exposing protected features.
 
 ## Rollback
 
@@ -28,3 +28,10 @@ Use the previous recorded ACR `api:<commit-sha>` image to update the Container A
 ## Evaluation records
 
 Historical AI results remain tied to their measured source revision. The invalid first diagnostic run is marked separately from the corrected benchmark. See `docs/AGENTIC_EVALUATION.md` for the current benchmark protocol.
+
+
+## Custom domain
+
+Point the `gidha` CNAME at `lively-river-053b63203.3.azurestaticapps.net`, then add `gidha.arshadify.online` to the Static Web App with CNAME validation. Azure provisions its HTTPS certificate. Keep unrelated DNS records unchanged.
+
+Add `https://gidha.arshadify.online` to the API's `API_CORS_ORIGINS` alongside the Azure hostname. Set GitHub variable `PUBLIC_SITE_URL` to the custom HTTPS URL after Azure reports the hostname ready; the deployment workflow checks both hosts. Include the new origin and `/auth/callback` in Auth0's allowed origins and callbacks when activating the tenant.

@@ -34,8 +34,8 @@ def create_app() -> FastAPI:
             await verifier.aclose()
 
     app = FastAPI(
-        title="GCC Cold-Chain Pipeline API",
-        description="HTTP API for wave planning, generation, Gate A/B evaluation, and corpus reads.",
+        title="GCC Cold-Chain Advisory API",
+        description="Shipment simulation, advisory questions and reports, with protected batch operations.",
         version="1.0.0",
         docs_url="/docs",
         redoc_url="/redoc",

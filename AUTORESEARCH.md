@@ -1,5 +1,7 @@
 # AUTORESEARCH.md
 
+Research protocol for future training experiments. Training execution is not implemented; the current app uses hosted models.
+
 Instruction file for the training agent. This is the `program.md` equivalent for the
 AutoResearch ratchet loop. You edit training configuration, run short experiments,
 keep what improves the metric, and revert what does not.

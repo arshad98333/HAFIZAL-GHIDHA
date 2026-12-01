@@ -4,12 +4,15 @@ const config = { mode: "auth0", domain: "tenant.example.auth0.com", client_id: "
 
 test("portfolio explains architecture, tradeoffs and measured limitations", async ({ page }, testInfo) => {
   await page.goto("/architecture");
-  await expect(page.getByRole("heading", { name: "Follow a request through the system" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Request flow" })).toBeVisible();
   await expect(page.getByRole("img", { name: /People and agents authenticate/ })).toBeVisible();
+  await page.getByText("Explore the three request paths", { exact: true }).click();
   await page.getByRole("button", { name: "Agent", exact: true }).click();
   await expect(page.getByRole("button", { name: "Agent", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("3 / 24 grounded successes", { exact: false })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Why these choices, and what they cost" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design tradeoffs" })).toBeVisible();
+  await page.locator("summary").filter({ hasText: "Python rules" }).click();
+  await expect(page.getByText("Repeatable outcomes and testable rule precedence.", { exact: false })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath("architecture.png"), fullPage: true });
 });

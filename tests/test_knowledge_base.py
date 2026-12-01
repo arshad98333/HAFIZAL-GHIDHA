@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from cold_chain import knowledge_base as kb
+from cold_chain.domain import knowledge_base as kb
 
 
 def test_all_jurisdictions_load_with_no_problems():

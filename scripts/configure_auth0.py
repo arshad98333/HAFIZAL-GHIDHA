@@ -13,7 +13,8 @@ from dotenv import dotenv_values
 
 PROJECT = "HAFIZAL-GHIDHA"
 API_URL = "https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io"
-UI_URL = "https://lively-river-053b63203.3.azurestaticapps.net"
+UI_URL = "https://gidha.arshadify.online"
+AZURE_UI_URL = "https://lively-river-053b63203.3.azurestaticapps.net"
 MACHINE_SCOPES = ["ask:compliance", "explain:scenarios", "export:reports"]
 ROLES = {
     "QA officers": ["workspace:qa", *MACHINE_SCOPES],
@@ -213,7 +214,7 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]+\.[A-Za-z]{2,}", domain):
         parser.error("Set AUTH0_DOMAIN to the Auth0 tenant hostname, without https:// or a path.")
     audience = args.audience or values.get("AUTH0_AUDIENCE") or API_URL
-    origins = args.origin or [UI_URL, "http://localhost:5173", "http://127.0.0.1:5173"]
+    origins = args.origin or [UI_URL, AZURE_UI_URL, "http://localhost:5173", "http://127.0.0.1:5173"]
     client_id = values.get("AUTH0_CLIENT_ID") or values.get("client_id")
     secret = values.get("AUTH0_CLIENT_SECRET") or values.get("client_secret")
     if not args.apply:

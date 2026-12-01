@@ -116,7 +116,12 @@ jobs:
       - name: Verify published UI
         env:
           UI_URL: ${{ steps.services.outputs.ui }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
         run: |
           curl --fail --retry 6 --retry-delay 10 --retry-all-errors --max-time 20 "$UI_URL/"
+          if [ -n "$PUBLIC_SITE_URL" ]; then
+            curl --fail --retry 6 --retry-delay 10 --retry-all-errors --max-time 20 "$PUBLIC_SITE_URL/architecture"
+            echo "$PUBLIC_SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "API and UI deployed from $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           echo "$UI_URL" >> "$GITHUB_STEP_SUMMARY"

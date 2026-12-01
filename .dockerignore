@@ -1,5 +1,3 @@
-frontend/node_modules/
-frontend/dist/
 pipeline_logs.json
 .gitignore
 .env
@@ -25,8 +23,6 @@ tests/
 Dockerfile
 .dockerignore
 README.md
-MANUAL_TESTING_GUIDE.md
-TESTING_REPORT_azure_review_migration.md
 *.pdf
 *.svg
 .git/
@@ -37,7 +33,6 @@ out/
 out-old/
 benchmarks/
 evals/
-architecture_diagrams/
 frontend/
 docs/
 *.eml

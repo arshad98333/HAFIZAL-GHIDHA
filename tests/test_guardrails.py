@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from cold_chain import guardrails as gr
+from cold_chain.domain import guardrails as gr
 
 
 def test_pack_loads_with_no_problems():

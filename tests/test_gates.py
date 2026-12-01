@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from cold_chain import gates
+from cold_chain.domain import gates
 
 
 def test_guardrail_violation_rate_empty():

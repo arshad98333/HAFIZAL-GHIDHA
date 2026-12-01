@@ -37,7 +37,7 @@ async def check_mongo(settings) -> tuple[bool, str]:
 
 
 async def check_azure_chat(settings) -> tuple[bool, str]:
-    from cold_chain.clients import AzureClient
+    from cold_chain.adapters.clients import AzureClient
 
     async with AzureClient(settings) as azure:
         out = await azure.complete("Reply with exactly the word: PONG", max_tokens=10)
@@ -45,7 +45,7 @@ async def check_azure_chat(settings) -> tuple[bool, str]:
 
 
 async def check_azure_embed(settings) -> tuple[bool, str]:
-    from cold_chain.clients import AzureClient
+    from cold_chain.adapters.clients import AzureClient
 
     async with AzureClient(settings) as azure:
         vecs = await azure.embed(["reefer temperature log"])
@@ -55,7 +55,7 @@ async def check_azure_embed(settings) -> tuple[bool, str]:
 async def check_content_safety(settings) -> tuple[bool, str]:
     if not (settings.content_safety_endpoint and settings.content_safety_key):
         return True, "not configured (optional) -- skipped"
-    from cold_chain.clients import ContentSafetyClient
+    from cold_chain.adapters.clients import ContentSafetyClient
 
     async with ContentSafetyClient(settings) as cs:
         ok = await cs.is_safe("The reefer held 3.2C for the full transit.")
@@ -80,7 +80,7 @@ async def check_foundry(settings) -> tuple[bool, str]:
 async def check_student(settings) -> tuple[bool, str]:
     if not (settings.student_inference_endpoint and settings.student_inference_key):
         return True, "not configured (optional -- no fine-tuned checkpoint deployed yet) -- skipped"
-    from cold_chain.clients import StudentClient
+    from cold_chain.adapters.clients import StudentClient
 
     async with StudentClient(settings) as student:
         parsed, raw = await student.predict("Reefer held 2.1C, no excursions, 24h log.")
@@ -88,7 +88,7 @@ async def check_student(settings) -> tuple[bool, str]:
 
 
 async def check_knowledge_base(settings) -> tuple[bool, str]:
-    from cold_chain import knowledge_base as kb
+    from cold_chain.domain import knowledge_base as kb
 
     problems = kb.validate_loaded(settings.knowledge_base_dir)
     if problems:
@@ -100,7 +100,7 @@ async def check_knowledge_base(settings) -> tuple[bool, str]:
 
 
 async def check_guardrails(settings) -> tuple[bool, str]:
-    from cold_chain import guardrails as gr
+    from cold_chain.domain import guardrails as gr
 
     problems = gr.validate_loaded(settings.guardrails_dir)
     if problems:

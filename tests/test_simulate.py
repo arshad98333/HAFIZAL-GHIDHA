@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from cold_chain import simulate as sim
-from cold_chain.rules_engine import SPECS
+from cold_chain.domain import simulate as sim
+from cold_chain.domain.rules_engine import SPECS
 
 
 def _req(product="finfish_seafood", fault_mode="in_spec", jurisdiction="AE", **kw):

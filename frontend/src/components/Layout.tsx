@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { AccessBar } from "../auth/AccessBar";
 import { useI18n } from "../i18n/context";
@@ -52,7 +53,9 @@ export function Layout() {
       </header>
       <AccessBar />
       <main>
-        <Outlet />
+        <Suspense fallback={<p role="status" className="mx-auto max-w-6xl px-4 py-10">{t("common.loading")}</p>}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="mt-16 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
         GCC Cold-Chain Advisory · {t("landing.jurisdictions")}

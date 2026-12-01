@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import asyncio
 
-from cold_chain import curriculum
-from cold_chain import logbook as lb
+from cold_chain.adapters import logbook as lb
+from cold_chain.domain import curriculum
 
 
 class FakeLogbook:

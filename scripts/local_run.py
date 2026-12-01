@@ -1,6 +1,6 @@
-"""Local development orchestrator — one command for everything.
+"""Run and report batch research stages.
 
-THE single entry point (pick a profile):
+Profiles:
 
     python scripts/local_run.py run --wave 1 --profile rescore   # re-evaluate existing data
     python scripts/local_run.py run --wave 1 --profile smoke    # first-time 10-record test
@@ -9,13 +9,8 @@ THE single entry point (pick a profile):
 Makefile (Linux/macOS):
 
     make run              # same as --profile rescore
-    make run-smoke        # smoke test
-    make run-wave         # full wave
-
-Windows PowerShell:
-
-    .\\scripts\\run.ps1 -Wave 1
-    .\\scripts\\run.ps1 -Wave 1 -Profile smoke
+    make run PROFILE=smoke
+    make run PROFILE=wave
 
 Every ``run`` appends a structured JSON entry to ``pipeline_logs.json`` in the repo root.
 
@@ -349,8 +344,8 @@ async def _audit_wave(wave: int) -> int:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
+    from cold_chain.adapters.logbook import Logbook
     from cold_chain.config import get_settings
-    from cold_chain.logbook import Logbook
 
     settings = get_settings()
     async with Logbook(settings, "local-run-audit") as book:
@@ -395,7 +390,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="mode", required=True)
 
-    p_run = sub.add_parser("run", help="THE single command — runs a profile and logs to pipeline_logs.json")
+    p_run = sub.add_parser("run", help="Run a profile and append its results to pipeline_logs.json")
     p_run.add_argument("--wave", type=int, required=True)
     p_run.add_argument(
         "--profile",

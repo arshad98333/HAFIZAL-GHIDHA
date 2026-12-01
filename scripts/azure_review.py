@@ -137,8 +137,8 @@ async def ping() -> int:
 
 
 async def load_from_mongo(wave: int, limit: int) -> list[dict[str, Any]]:
+    from cold_chain.adapters.logbook import Logbook
     from cold_chain.config import get_settings
-    from cold_chain.logbook import Logbook
 
     settings = get_settings()
     async with Logbook(settings, run_id="azure-review") as book:
