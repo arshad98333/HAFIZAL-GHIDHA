@@ -14,7 +14,7 @@ const empty: Session = {
   login: async () => {}, logout: () => {},
 };
 const Context = createContext<Session>(empty);
-const scopes = "openid profile ask:compliance explain:scenarios export:reports workspace:qa workspace:transport workspace:business workspace:training";
+const scopes = "openid profile approve:cases signoff:cases ask:compliance explain:scenarios export:reports workspace:qa workspace:transport workspace:business workspace:training";
 
 export function RuntimeAuthProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<Config | null>(null);
@@ -36,7 +36,7 @@ export function RuntimeAuthProvider({ children }: { children: ReactNode }) {
       authorizationParams={{ redirect_uri: `${window.location.origin}/auth/callback`, audience: config.audience, scope: scopes }}
       onRedirectCallback={(state) => {
         const returnTo = state?.returnTo;
-        const target = typeof returnTo === "string" && ["/", "/ask", "/simulation", "/liveops", "/workspaces", "/architecture"].includes(returnTo) ? returnTo : "/workspaces";
+        const target = typeof returnTo === "string" && ["/", "/ask", "/simulation", "/liveops", "/workspaces", "/architecture", "/cases"].includes(returnTo) ? returnTo : "/workspaces";
         window.history.replaceState({}, document.title, target);
         window.dispatchEvent(new PopStateEvent("popstate"));
       }}>

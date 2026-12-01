@@ -248,6 +248,31 @@ def retrieve(
     )
 
 
+_COUNTRY_NAMES = {
+    "AE": ("dubai", "uae", "emirates", "دبي", "الإمارات", "الامارات"),
+    "SA": ("saudi", "riyadh", "السعودية", "الرياض"),
+    "QA": ("qatar", "doha", "قطر", "الدوحة"),
+    "KW": ("kuwait", "الكويت"),
+    "BH": ("bahrain", "البحرين"),
+    "OM": ("oman", "muscat", "عمان", "مسقط"),
+}
+
+
+def production_context(question: str, jurisdiction: str | None = None, product: str | None = None) -> RetrievedContext:
+    """Complete country rules in stable order; ranking remains available for benchmark comparison."""
+    if not jurisdiction:
+        matches = [
+            code
+            for code, names in _COUNTRY_NAMES.items()
+            if any(re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", question, re.I) for name in names)
+        ]
+        if len(matches) == 1:
+            jurisdiction = matches[0]
+    ctx = retrieve(question, jurisdiction, product)
+    ctx.rules = sorted(gr.rules_for(ctx.jurisdiction), key=lambda rule: rule["rule_id"])
+    return ctx
+
+
 def format_context_block(ctx: RetrievedContext) -> str:
     """The only law/guardrail text the model is allowed to cite from. Every
     step prompt embeds this verbatim and is told, in each step's own system

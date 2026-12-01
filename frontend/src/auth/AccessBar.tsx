@@ -10,7 +10,7 @@ export function AccessBar() {
   const { pathname } = useLocation();
   return <div className="mx-auto max-w-6xl px-4 pt-4 text-sm text-slate-600">
     <p>{t("access.advisory")}</p>
-    {session.mode === "legacy" ? (["/ask", "/liveops"].includes(pathname) && <LegacyAccess />) : <div className="mt-3 flex flex-wrap items-center gap-3">
+    {session.mode === "legacy" ? (["/ask", "/liveops", "/cases"].includes(pathname) && <LegacyAccess />) : <div className="mt-3 flex flex-wrap items-center gap-3">
       {session.loading ? <span role="status">{lang === "ar" ? "جارٍ التحقق من الوصول…" : "Checking access…"}</span> : <>
         {session.authenticated ? <>
           <Link to="/workspaces" className="font-semibold text-gcc-navy underline underline-offset-4">{lang === "ar" ? "مساحة عملي" : "My workspace"}</Link>

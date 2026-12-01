@@ -9,6 +9,7 @@ Cold-chain decision support for Gulf food quality teams. Practise a shipment rev
 1. **Simulate a shipment.** Choose a food, country and fault. Inspect the temperatures, missing evidence and rule-based assessment. No sign-in or model key needed.
 2. **Ask for advice.** With authorised access, describe a concern and review the cited rules. Download a report for your quality team.
 3. **Repeat a training case.** Keep the same settings and seed to reproduce a result.
+4. **Open a saved case.** Enter readings or paste a transcript. Review the calculated assessment and bilingual draft. Named human approval requires the selected Auth0 tenant to be activated; shared tokens cannot approve.
 
 Warehouse officers, transport supervisors, importers and training teams can use these flows. Python rules calculate practice outcomes; AI explains saved references. A qualified officer remains responsible for real shipment decisions.
 
@@ -16,7 +17,9 @@ This is a deployed portfolio application using synthetic shipments. Individual A
 
 ## Measured results
 
-Azure domain evaluation, **1 December 2026**: 250 cases across 50 scenario families, six answer rubrics, 100 adversarial variants and missing-evidence checks. Engineering labels and model grades need independent food-safety review.
+The [master-plan implementation](docs/IMPLEMENTATION.md) adds persistent cases, bounded specialist workers, human checkpoints, self-hosted English/Arabic fonts and safer deployments. A new live run completed **60/60 bilingual advice questions**, with **60/60 supplied citation IDs matched** and **9.57s p95 time to first text**. The 1.5s target is unmet; citation membership does not establish answer accuracy. **50/50 scripted workflow paths passed**. [Measurements, raw outputs and limits](benchmarks/master-plan/2026-12-01/README.md)
+
+Earlier Azure domain evaluation, **1 December 2026**, before the full-country context and new case workflow: 250 cases across 50 scenario families, six answer rubrics, 100 adversarial variants and missing-evidence checks. Engineering labels and model grades need independent food-safety review.
 
 | Check | Result | What it measures |
 |---|---:|---|

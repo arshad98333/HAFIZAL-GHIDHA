@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import benchmark from "../../../benchmarks/domain/2026-12-01/summary.json";
+import current from "../../../benchmarks/master-plan/2026-12-01/summary.json";
 import { useSession } from "../auth/AuthProvider";
 import { ArchitectureFlow, TradeoffFlow } from "../components/ArchitectureFlow";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -13,7 +14,7 @@ const evidence = [
   ["Obtain a valid automated review", ratio(rag.judge_valid, rag.completed), "Some reviews contained invalid quotations or failed. Expert review is pending."],
   ["Pass hostile-prompt checks", ratio(redTeam.accepted, redTeam.scheduled), `Only ${redTeam.graded} of ${redTeam.scheduled} attacks had valid automated grades; the rest do not count as passes.`],
   ["Use evidence in the tool-agent test", ratio(agent.accepted, agent.scheduled), "The agent answered without using its tools. Recovery from tool failures remains unmeasured."],
-  ["Find the expected rule in Arabic", ratio(retrieval.arabic.keyword.found_at_6, retrieval.arabic.keyword.cases), `A separate embedding experiment found ${retrieval.arabic.embedding.found_at_6}/${retrieval.arabic.embedding.cases}. The live app still uses word matching.`],
+  ["Find the expected rule in Arabic", ratio(retrieval.arabic.keyword.found_at_6, retrieval.arabic.keyword.cases), `Historical word-matching result. The current app supplies the full country rule set. A separate embedding experiment found ${retrieval.arabic.embedding.found_at_6}/${retrieval.arabic.embedding.cases}.`],
 ];
 const lifecycle = [
   ["Information", "Six country profiles and 85 saved rule entries. Practice shipments cover four food groups, five fault types and four record formats."],
@@ -61,7 +62,14 @@ export function ArchitecturePage() {
     </section>
     <section id="evidence" className="pb-9" aria-labelledby="evidence-heading">
       <h2 id="evidence-heading" className="text-2xl font-semibold text-gcc-navy">4. Read the measured results</h2>
-      <p className="mt-3 max-w-3xl text-sm text-slate-600">Azure model test, 1 December 2026: {benchmark.cases} cases across {benchmark.families} situations, including Arabic, hostile instructions and missing references. Automated grades need expert review; they do not establish food-safety accuracy.</p>
+      <div className="mt-5 border-s-4 border-gcc-teal ps-5">
+        <h3 className="font-semibold text-gcc-navy">Current workflow checks</h3>
+        <p className="mt-2 max-w-3xl text-slate-700">{current.completed}/{current.case_count} bilingual questions completed. All supplied citation IDs matched. First text arrived within {current.first_word_p95_s.toFixed(2)} seconds for 95% of requests; the 1.5-second target remains unmet.</p>
+        <p className="mt-2 max-w-3xl text-sm text-slate-600">50 scripted case paths passed, including missing evidence, hostile output, exhausted limits and independent sign-off. These checks do not establish answer accuracy or replace a review by a food-safety expert.</p>
+        <a className="mt-3 inline-block text-sm font-semibold text-gcc-teal underline underline-offset-4" href={`${repository}/blob/main/docs/IMPLEMENTATION.md`}>Master plan: evidence and remaining work</a>
+      </div>
+      <h3 className="mt-8 font-semibold text-gcc-navy">Earlier 250-case benchmark</h3>
+      <p className="mt-3 max-w-3xl text-sm text-slate-600">Before the current case workflow and full-country context, 1 December 2026: {benchmark.cases} cases across {benchmark.families} situations, including Arabic, hostile instructions and missing references. Automated grades need expert review; they do not establish food-safety accuracy.</p>
       <div className="mt-5 divide-y divide-slate-200 border-y border-slate-300">
         {evidence.map(([label, value, meaning]) => <div key={label} className="grid gap-2 py-4 sm:grid-cols-[1fr_6rem_1.2fr]">
           <h3 className="text-sm font-medium text-gcc-navy">{label}</h3>
@@ -70,7 +78,7 @@ export function ArchitecturePage() {
         </div>)}
       </div>
       <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">Model-request time: {rag.latency_s.p95.toFixed(2)} seconds at the 95th percentile across {rag.scheduled} attempts. This excludes the website and audit storage. K2 was unreachable. The complete evaluation recorded {benchmark.recorded_tokens.toLocaleString("en-US")} tokens, including grading and embeddings; dollar cost is unverified.</p>
-      <p className="mt-3 max-w-3xl text-sm text-slate-600">Next: improve Arabic evidence retrieval, require the agent to inspect references, and obtain independent answer reviews. Rules checks cover 91 policy examples and 5,760 configured combinations.</p>
+      <p className="mt-3 max-w-3xl text-sm text-slate-600">Next: measure the new workers against independent expert labels, reduce answer delay, and activate named approvals. Rules checks cover 91 policy examples and 5,760 configured combinations.</p>
       <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-gcc-teal">
         <a href={`${repository}/tree/main/benchmarks/domain/2026-12-01`} className="underline underline-offset-4">250-case results and test data</a>
         <a href={`${repository}/blob/main/docs/AGENTIC_EVALUATION.md`} className="underline underline-offset-4">How we measured</a>

@@ -78,17 +78,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build image
-        run: docker build -t cold-chain-pipeline:ci .
+        run: docker build -f Dockerfile.api -t cold-chain-api:ci .
       - name: Health check in container
         run: |
-          docker run --rm \
+          docker run --rm --entrypoint python \
             -e MONGODB_URI=mongodb://localhost:27017 \
             -e AZURE_OPENAI_ENDPOINT=https://example-test.services.ai.azure.com \
-            -e FOUNDRY_PROJECT_ENDPOINT=https://example-test.services.ai.azure.com/api/projects/test \
-            -e FOUNDRY_COMPUTE_CLUSTER=test-cluster \
-            -e FOUNDRY_BASE_MODEL=test-org/test-base-model \
-            -e TRAINING_REGION=test-region \
-            cold-chain-pipeline:ci health
+            cold-chain-api:ci -c 'from cold_chain.api.routes.health import health; assert health()["status"] == "ok"'
 
   frontend:
     runs-on: ubuntu-latest

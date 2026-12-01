@@ -17,7 +17,7 @@
   <path class="line" d="M470 130V222"/><text x="482" y="201" class="label">Public JWKS</text>
   <rect class="box" x="685" y="193" width="305" height="76" rx="6"/><text x="703" y="221" class="title">Deterministic rules + corpus</text><text x="703" y="245" class="body">Simulation / lexical advisory retrieval</text>
   <path class="line" d="M590 242H685"/>
-  <rect class="box" x="685" y="310" width="305" height="80" rx="6"/><text x="703" y="338" class="title">Advisory provider</text><text x="703" y="362" class="body">Azure OpenAI / optional K2 adapter</text><text x="703" y="380" class="label">Generated advice cannot approve a shipment</text>
+  <rect class="box" x="685" y="310" width="305" height="80" rx="6"/><text x="703" y="338" class="title">Advisory provider</text><text x="703" y="362" class="body">Azure OpenAI / fast and strong models</text><text x="703" y="380" class="label">Generated advice cannot approve a shipment</text>
   <path class="line" d="M590 292H641V350H685"/>
   <rect class="box" x="355" y="353" width="235" height="57" rx="6"/><text x="373" y="377" class="title">MongoDB logbook</text><text x="373" y="397" class="label">Verified actor · advisory audit records</text><path class="line" d="M470 326V353"/>
   <rect class="box" x="35" y="458" width="220" height="57" rx="6"/><text x="53" y="483" class="title">GitHub Actions</text><text x="53" y="504" class="label">Tests · goldens · public-data evals</text>

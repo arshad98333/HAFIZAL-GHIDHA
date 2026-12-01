@@ -17,7 +17,7 @@ const dispositionColor: Record<string, string> = {
 };
 
 export function SimulationPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   usePageMeta(t("simulation.seoTitle"), t("simulation.seoDesc"));
 
   const { input, setInput, result, loading, error, run } = useSimulation(
@@ -45,6 +45,10 @@ export function SimulationPage() {
 
       <PageExplainer whatKey="simulation.explainWhat" inputKey="simulation.explainInput" outputKey="simulation.explainOutput" />
 
+      {result && <div className="assessment-summary" data-testid="assessment-summary">
+        <div><p className="text-sm text-slate-600">{t("simulation.currentAssessment")}</p><p className="font-semibold text-gcc-navy">{t(`dispositions.${result.disposition}`)}</p></div>
+        <a href="#simulation-result" className="text-sm font-semibold text-gcc-teal underline underline-offset-4">{t("simulation.viewResult")}</a>
+      </div>}
       <form onSubmit={onSubmit} className="mt-8 grid gap-6 lg:grid-cols-[320px_1fr]">
         <fieldset className="card space-y-4">
           <legend className="text-sm font-semibold text-gcc-navy">{t("simulation.inputs")}</legend>
@@ -58,7 +62,7 @@ export function SimulationPage() {
             >
               {PRODUCTS.map((p) => (
                 <option key={p} value={p}>
-                  {p}
+                  {t(`products.${p}`)}
                 </option>
               ))}
             </select>
@@ -88,7 +92,7 @@ export function SimulationPage() {
             >
               {JURISDICTIONS.map((j) => (
                 <option key={j} value={j}>
-                  {j}
+                  {t(`countries.${j}`)}
                 </option>
               ))}
             </select>
@@ -125,7 +129,7 @@ export function SimulationPage() {
           {error && <p className="text-sm text-red-600">{error}</p>}
         </fieldset>
 
-        <div className="space-y-6">
+        <div id="simulation-result" className="min-w-0 space-y-6" tabIndex={-1}>
           {!result && !loading && (
             <div className="card border-dashed border-slate-300 bg-slate-50 text-center text-slate-500">
               {t("simulation.empty")}
@@ -139,13 +143,13 @@ export function SimulationPage() {
                   <span
                     className={`rounded-full px-3 py-1 text-sm font-semibold uppercase ${dispositionColor[result.disposition] ?? dispositionColor.insufficient_data}`}
                   >
-                    {result.disposition.replace(/_/g, " ")}
+                    {t(`dispositions.${result.disposition}`)}
                   </span>
                   <span className="text-sm text-slate-600">
-                    {result.rule_id} | {result.excursion_minutes} min excursion | peak {result.peak_temp_c} C
+                    {result.rule_id} · {result.excursion_minutes} {t("simulation.excursionUnit")} · {t("simulation.peak")} {result.peak_temp_c} °C
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-slate-500">{result.spec_clause}</p>
+                <p lang="en" dir="ltr" className="mt-2 text-xs text-slate-500">{result.spec_clause}</p>
                 <div className="mt-6">
                   <TemperatureChart
                     readings={result.readings_c}
@@ -165,8 +169,8 @@ export function SimulationPage() {
                         {i + 1}
                       </span>
                       <div>
-                        <p className="font-medium text-slate-800">{step.title}</p>
-                        <p className="text-slate-600">{step.detail}</p>
+                        <p className="font-medium text-slate-800">{t(`simulation.steps.${step.id}.title`)}</p>
+                        <p className="text-slate-600">{lang === "ar" ? t(`simulation.steps.${step.id}.detail`) : step.detail}</p>
                       </div>
                     </li>
                   ))}

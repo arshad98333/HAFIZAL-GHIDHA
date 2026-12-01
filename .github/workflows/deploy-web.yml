@@ -78,19 +78,17 @@ jobs:
           npm ci
           npm run typecheck
           npm run build
-      - name: Build immutable API image and update the existing app
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build API candidate, verify at zero traffic and promote
         run: |
           TAG="${GITHUB_SHA::12}"
           REVISION="$TAG-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           SERVER=$(az acr show -n "$AZURE_ACR_NAME" --query loginServer -o tsv)
           az acr build --registry "$AZURE_ACR_NAME" --image "api:$TAG" --file Dockerfile.api . --no-logs
-          az containerapp update -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_API_APP_NAME" --image "$SERVER/api:$TAG" --revision-suffix "$REVISION" --output none
-          for attempt in $(seq 1 24); do
-            READY=$(az containerapp show -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_API_APP_NAME" --query properties.latestReadyRevisionName -o tsv)
-            if [ "$READY" = "$AZURE_API_APP_NAME--$REVISION" ]; then break; fi
-            sleep 5
-          done
-          test "$READY" = "$AZURE_API_APP_NAME--$REVISION"
+          python -m pip install httpx
+          python scripts/deploy_revision.py --group "$AZURE_RESOURCE_GROUP" --name "$AZURE_API_APP_NAME" --image "$SERVER/api:$TAG" --suffix "$REVISION"
       - name: Verify API readiness
         env:
           API_URL: ${{ steps.services.outputs.api }}

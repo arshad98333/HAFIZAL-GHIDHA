@@ -6,6 +6,7 @@ import { LandingPage } from "./pages/LandingPage";
 import { AuthCallbackPage } from "./auth/AuthProvider";
 import { RequirePermission } from "./auth/RequirePermission";
 
+const CasesPage = lazy(() => import("./pages/CasesPage").then(({ CasesPage }) => ({ default: CasesPage })));
 const SimulationPage = lazy(() => import("./pages/SimulationPage").then(({ SimulationPage }) => ({ default: SimulationPage })));
 const AskPage = lazy(() => import("./pages/AskPage").then(({ AskPage }) => ({ default: AskPage })));
 const LiveOpsPage = lazy(() => import("./pages/LiveOpsPage").then(({ LiveOpsPage }) => ({ default: LiveOpsPage })));
@@ -19,6 +20,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<LandingPage />} />
+            <Route path="cases" element={<CasesPage />} />
             <Route path="simulation" element={<SimulationPage />} />
             <Route path="ask" element={<RequirePermission permission="ask:compliance"><AskPage /></RequirePermission>} />
             <Route path="liveops" element={<LiveOpsPage />} />

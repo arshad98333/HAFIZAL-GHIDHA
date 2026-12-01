@@ -1,7 +1,7 @@
 """Branded PDF export for decision traces (Ask + LiveOps).
 
 One shared template, not two -- both ``/compliance/ask`` and
-``/liveops/narrate`` decision traces (a 4-step or 3-step K2 reasoning chain,
+``/liveops/narrate`` decision traces (advisory model steps,
 grounded citations, a final answer) are structurally the same thing: a
 question or scenario, a chain of reasoning steps, a final recommendation,
 and a citation-fidelity verdict. Rendering them through one function is what
@@ -291,23 +291,7 @@ def render_decision_trace_pdf(doc_data: DecisionTraceDocument) -> bytes:
         story.extend(_paragraphs(step.output, styles["Body"]))
 
     story.append(Paragraph("Final Recommendation", styles["H2"]))
-    # Render the final answer as its own bordered block (single-cell table)
-    # so it visually stands out from the step-by-step reasoning above it.
-    final_para_flow = _paragraphs(doc_data.final_answer, styles["Body"])
-    final_block = Table([[final_para_flow]], colWidths=[_PAGE_SIZE[0] - 2 * _MARGIN])
-    final_block.setStyle(
-        TableStyle(
-            [
-                ("BOX", (0, 0), (-1, -1), 0.8, BRAND_NAVY),
-                ("BACKGROUND", (0, 0), (-1, -1), BRAND_SAND),
-                ("LEFTPADDING", (0, 0), (-1, -1), 10),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-                ("TOPPADDING", (0, 0), (-1, -1), 8),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-            ]
-        )
-    )
-    story.append(final_block)
+    story.extend(_paragraphs(doc_data.final_answer, styles["Body"]))
     story.append(Spacer(1, 10))
 
     if doc_data.citation_eval is not None:

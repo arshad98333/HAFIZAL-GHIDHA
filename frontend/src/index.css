@@ -4,7 +4,7 @@
 
 @layer base {
   html[dir="rtl"] body {
-    font-family: "Noto Sans Arabic", "Inter", system-ui, sans-serif;
+    font-family: "Noto Sans Arabic Variable", "Source Sans 3 Variable", system-ui, sans-serif;
   }
 }
 
@@ -68,4 +68,28 @@
   .badge-warn {
     @apply inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800;
   }
+}
+
+@layer base {
+  body { @apply font-sans; font-size: 17px; line-height: 1.6; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.25; }
+  h1 { letter-spacing: -0.025em; }
+  p { text-wrap: pretty; }
+  button, input, select, textarea { font: inherit; }
+  button, input, select { min-height: 44px; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #176451; outline-offset: 3px; }
+  html[dir="rtl"] .text-left { text-align: right; }
+  ::selection { background: #cbe2d5; color: #163D50; }
+}
+@layer components {
+  .skip-link { @apply fixed left-4 top-4 z-50 -translate-y-24 bg-white px-4 py-2 text-gcc-navy focus:translate-y-0; }
+  .workspace-nav { @apply flex flex-wrap gap-x-5 gap-y-1; }
+  .workspace-nav a { @apply inline-flex min-h-11 items-center border-b-2 border-transparent text-sm font-semibold text-slate-600; }
+  .workspace-nav a[aria-current="page"] { @apply border-gcc-teal text-gcc-navy; }
+  .workspace-nav a:hover { @apply text-gcc-teal; }
+  .assessment-summary { @apply mt-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-300 bg-white px-5 py-4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

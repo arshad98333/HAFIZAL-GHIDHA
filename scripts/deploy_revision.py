@@ -1,0 +1,138 @@
+"""Deploy an API candidate at zero traffic, verify it, then promote or restore traffic."""
+
+import argparse
+import json
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import httpx
+
+
+def az(*args):
+    result = subprocess.run(["az", *args, "--output", "json"], check=True, capture_output=True, text=True)
+    return json.loads(result.stdout) if result.stdout.strip() else None
+
+
+def healthy(url, *, attempts=12):
+    for _ in range(attempts):
+        try:
+            with httpx.Client(timeout=10) as client:
+                health, ready = (client.get(url + path) for path in ("/health", "/ready"))
+                if health.status_code == ready.status_code == 200 and ready.json().get("status") == "ready":
+                    return True
+        except (httpx.HTTPError, ValueError):
+            pass
+        time.sleep(5)
+    return False
+
+
+def deploy(group, name, image, suffix):
+    app = az("containerapp", "show", "-g", group, "-n", name)
+    old = app["properties"]["latestReadyRevisionName"]
+    if not old:
+        raise RuntimeError("An existing ready revision is required for a reversible rollout.")
+    properties = app["properties"]
+    ingress = properties["configuration"]["ingress"]
+    traffic = (
+        ingress.get("traffic") if properties["configuration"].get("activeRevisionsMode") == "Multiple" else None
+    ) or [{"revisionName": old, "weight": 100}]
+    weights = {
+        (properties.get("latestRevisionName", old) if entry.get("latestRevision") else entry["revisionName"]): entry[
+            "weight"
+        ]
+        for entry in traffic
+        if entry.get("weight", 0) > 0
+    }
+    if sum(weights.values()) != 100:
+        raise RuntimeError("Cannot establish the current traffic allocation.")
+    rollback = [f"{revision}={weight}" for revision, weight in weights.items()]
+    az("containerapp", "revision", "set-mode", "-g", group, "-n", name, "--mode", "multiple")
+    az("containerapp", "ingress", "traffic", "set", "-g", group, "-n", name, "--revision-weight", *rollback)
+    candidate = f"{name}--{suffix}"
+    template = app["properties"]["template"]
+    template["revisionSuffix"] = suffix
+    template["containers"][0]["image"] = image
+    environment = template["containers"][0].setdefault("env", [])
+    environment[:] = [entry for entry in environment if entry["name"] != "AZURE_OPENAI_STRONG_DEPLOYMENT"]
+    environment.append({"name": "AZURE_OPENAI_STRONG_DEPLOYMENT", "value": "gpt-5.5"})
+    template["containers"][0]["probes"] = [
+        {"type": "Startup", "httpGet": {"path": "/health", "port": 8000}, "periodSeconds": 5, "failureThreshold": 30},
+        {"type": "Liveness", "httpGet": {"path": "/health", "port": 8000}, "periodSeconds": 20, "failureThreshold": 3},
+        {
+            "type": "Readiness",
+            "httpGet": {"path": "/ready", "port": 8000},
+            "periodSeconds": 15,
+            "timeoutSeconds": 5,
+            "failureThreshold": 3,
+        },
+    ]
+    # Match the actual application ingress port; do not assume the Docker default.
+    port = app["properties"]["configuration"]["ingress"]["targetPort"]
+    for probe in template["containers"][0]["probes"]:
+        probe["httpGet"]["port"] = port
+    try:
+        with tempfile.TemporaryDirectory() as directory:
+            payload = Path(directory) / "revision.json"
+            payload.write_text(json.dumps({"properties": {"template": template}}), encoding="utf-8")
+            az(
+                "rest",
+                "--method",
+                "patch",
+                "--url",
+                app["id"] + "?api-version=2024-03-01",
+                "--body",
+                "@" + str(payload),
+            )
+        hostname = None
+        for _ in range(24):
+            try:
+                revision = az("containerapp", "revision", "show", "-g", group, "-n", name, "--revision", candidate)
+                hostname = revision["properties"].get("fqdn")
+                if hostname:
+                    break
+            except subprocess.CalledProcessError:
+                pass
+            time.sleep(5)
+        if not hostname or not healthy("https://" + hostname):
+            raise RuntimeError("The candidate did not pass readiness. Existing traffic is preserved.")
+        az(
+            "containerapp",
+            "ingress",
+            "traffic",
+            "set",
+            "-g",
+            group,
+            "-n",
+            name,
+            "--revision-weight",
+            f"{candidate}=100",
+            *(f"{revision}=0" for revision in weights),
+        )
+        public_url = "https://" + app["properties"]["configuration"]["ingress"]["fqdn"]
+        if not healthy(public_url, attempts=3):
+            raise RuntimeError("Public readiness failed after promotion.")
+        print(json.dumps({"promoted": candidate, "previous_traffic": weights, "readiness": "passed"}))
+    except BaseException:
+        az(
+            "containerapp",
+            "ingress",
+            "traffic",
+            "set",
+            "-g",
+            group,
+            "-n",
+            name,
+            "--revision-weight",
+            *rollback,
+            f"{candidate}=0",
+        )
+        raise
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for option in ("group", "name", "image", "suffix"):
+        parser.add_argument("--" + option, required=True)
+    deploy(**vars(parser.parse_args()))

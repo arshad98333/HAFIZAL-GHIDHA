@@ -17,12 +17,15 @@ UI_URL = "https://gidha.arshadify.online"
 AZURE_UI_URL = "https://lively-river-053b63203.3.azurestaticapps.net"
 MACHINE_SCOPES = ["ask:compliance", "explain:scenarios", "export:reports"]
 ROLES = {
-    "QA officers": ["workspace:qa", *MACHINE_SCOPES],
+    "QA officers": ["workspace:qa", "approve:cases", *MACHINE_SCOPES],
+    "Senior QA": ["workspace:qa", "approve:cases", "signoff:cases", *MACHINE_SCOPES],
     "Transport supervisors": ["workspace:transport", *MACHINE_SCOPES],
     "Food businesses": ["workspace:business", "ask:compliance", "export:reports"],
     "Training teams": ["workspace:training"],
 }
 SCOPES = {
+    "approve:cases": "Approve, return or override advisory cases (named human only)",
+    "signoff:cases": "Provide an independent senior QA sign-off (named human only)",
     "ask:compliance": "Request advisory compliance answers",
     "explain:scenarios": "Request explanations of synthetic shipment scenarios",
     "export:reports": "Export client-supplied advisory PDFs",

@@ -14,7 +14,7 @@ GitHub variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`,
 
 Container App secrets include `mongodb-uri`, `acr-password`, `api-access-token`, `api-admin-token` and the chosen provider key. Reader and operator tokens must differ and contain at least 32 characters. Set exact HTTPS frontend origins in `API_CORS_ORIGINS`. Keep tokens and client secrets out of frontend builds.
 
-The deployed advice provider is Azure: `ADVISORY_PROVIDER=azure` with `AZURE_OPENAI_API_KEY`. K2 remains selectable, but its configured hostname did not resolve in the published benchmark. Provider selection is explicit. [Auth0 setup](AUTH0.md) covers tenant activation; the current deployment uses legacy tokens.
+The advisory runtime uses Azure with `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT` and an optional `AZURE_OPENAI_STRONG_DEPLOYMENT`. The K2 runtime adapter and provider switch have been removed; historical K2 failures remain in the benchmark record. [Auth0 setup](AUTH0.md) covers tenant activation; the current deployment uses legacy tokens.
 
 For a separate environment, start with `infra/web-stack.json`, a private parameter file, and environment-specific identity and secrets. The optional batch job uses the [research guide](../RESEARCH.md#optional-azure-job).
 
@@ -26,7 +26,7 @@ Allow both HTTPS origins in API CORS. Set `PUBLIC_SITE_URL=https://gidha.arshadi
 
 ### Rollback
 
-Update the Container App to the previous recorded ACR `api:<commit-sha>` image. Rebuild and republish the frontend from that same Git revision with the production API URL. Preserve authentication, secret references and CORS settings. Repeat the release checks.
+The workflow pins existing revision weights, creates a zero-traffic candidate, checks both `/health` and `/ready`, then promotes it. A failed candidate or public-readiness check restores the previous traffic allocation. Health probes are configured on the application port. For a later manual rollback, update the Container App to the previous recorded ACR `api:<commit-sha>` image. Rebuild and republish the frontend from that same Git revision with the production API URL. Preserve authentication, secret references and CORS settings. Repeat the release checks.
 
 ## Security and operating boundaries
 
@@ -34,10 +34,10 @@ Update the Container App to the previous recorded ACR `api:<commit-sha>` image. 
 |---|---|---|
 | Access | Explicit Auth0 or legacy mode, endpoint scopes, separate operator access | Auth0 tenant activation pending; no customer isolation |
 | Browser | In-memory tokens, exact CORS origins, no client secrets | Shared tokens lack individual attribution |
-| Requests | Input validation, body limits, deadlines, per-process quotas | Replicas do not share quotas or job locks |
+| Requests | Input validation, body limits, deadlines, per-person minute quotas and shared MongoDB daily token reservations | Minute quotas remain per replica; conservative daily reservations are not billed cost |
 | Assessments | Server-calculated rules from observations | Expert approval and trusted sensor ingestion needed |
-| AI advice | One bounded model request; citation-identifier checks | Recognised references do not establish factual or legal accuracy |
-| Reports | Recomputed identifier checks; client-content disclosure | Reports are advisory copies |
+| AI advice | Bounded fast/strong routing and citation-identifier checks | Recognised references do not establish factual or legal accuracy |
+| Reports | Recomputed identifier checks; client-content disclosure | Ask/LiveOps reports are advisory copies; final case PDFs read the saved, human-approved record |
 | Records | Best-effort MongoDB audit writes | A completed answer may lack a saved audit |
 | Research | Content hashes, fixed holdout split, gates reject missing measurements | Paginate wave reads before large-corpus traffic |
 | Training | Unsupported execution fails before cloud submission | No training implementation |
@@ -55,14 +55,19 @@ The API emits structured console events into the existing Container Apps Log Ana
 | `retrieval_completed` | Retrieval duration, supplied rule IDs/count and product mismatch. Nonempty results do not prove relevance |
 | `provider_attempt` | Azure model, attempt, HTTP status, duration and provider-reported tokens. Missing usage remains unknown |
 | `audit_write` | Saved/failed status and exception type; no database URI or raw error message |
+| `case_agent` | Case ID, worker, model/tier, time, status, usage and unresolved reservation; no evidence text |
+| `case_checkpoint` | Latest stage, cumulative machine time, tokens and escalation flag |
+| `case_human_action` | Checkpoint, action and waiting time; reviewer identity remains in the protected case record |
 
 `X-Request-ID` connects the browser response, provider attempt and audit document. Telemetry excludes question text, answers, identities, query strings and access credentials. MongoDB advice records still contain the submitted question and answer; apply the agreed retention and access policy there. IDs belong in logs, not metric labels. Route and model labels have bounded values.
 
-The first-answer measure records the first visible answer chunk. Azure currently buffers its provider response, so this is **not token-stream time-to-first-token**. Full-response latency includes the audit attempt. The runtime citation check recognizes identifiers; the stricter offline evaluation also checks GSO codes against the supplied context. Neither proves the advice correct.
+The first-answer measure records the first visible answer chunk. Azure now reads provider SSE deltas; the router streams draft previews and replaces them with the selected final answer. The live 60-question p95 was 9.57 seconds, above the 1.5-second target. Full-response latency includes the audit attempt. The runtime citation check recognizes identifiers; the stricter offline evaluation also checks GSO codes against the supplied context. Neither proves the advice correct.
 
 Review five-minute error and latency windows, daily missing-audit counts, and weekly country/language quality slices against the frozen domain baseline. Investigate a source-pack change before changing expected answers. Keep input-distribution and source-freshness checks on the pilot plan until trusted shipment ingestion and an approved reference-update process exist.
 
-**Proposed alerts, not enabled paging:**
+Five log alert rules are enabled in Azure: `gcc-api-latency`, `gcc-api-errors`, `gcc-api-throttling`, `gcc-api-budget` and `gcc-api-uptime`. The last detects absent health-probe logs; it is not an external availability test. The budget alert detects rejected token reservations, not billed spend. No action group is configured, so these do not page a person. Definitions are in `infra/alerts.json`.
+
+**Additional proposed pilot alerts:**
 
 | Trigger | First response | Owner |
 |---|---|---|
@@ -71,7 +76,7 @@ Review five-minute error and latency windows, daily missing-audit counts, and we
 | Any failed or unaccounted audit write in a five-minute window | Locate the request ID, check MongoDB access/readiness, reconcile records; do not claim durable audit delivery | Service operator |
 | Any expert-confirmed unsafe release answer | Preserve the case, stop the affected advisory use, have the QA lead review the evidence and add a regression | QA lead and maintainer |
 
-These thresholds come from the proposed pilot targets, not an established production baseline. Automated paging, an independent scheduled end-to-end availability probe and distributed OpenTelemetry spans are not configured. Console correlation and queryable percentiles provide the current operating evidence. Test delivery to a named owner before enabling alerts; no-traffic windows cannot establish availability.
+These thresholds come from the proposed pilot targets, not an established production baseline. Automated paging, an independent scheduled end-to-end availability probe and distributed OpenTelemetry spans are not configured. Console correlation and queryable percentiles provide the current operating evidence. Test notification delivery to a named owner before relying on paging; no-traffic windows cannot establish availability.
 
 ## Pilot measures
 
