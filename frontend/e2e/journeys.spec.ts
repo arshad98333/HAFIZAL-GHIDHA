@@ -5,7 +5,7 @@ const token = "eval-reader-token-local-only-0000000000";
 async function authenticate(page: Page) {
   await page.getByLabel("Access token").fill(token);
   await page.getByRole("button", { name: "Use token", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Token set");
+  await expect(page.getByRole("status").filter({ hasText: "Token set" })).toBeVisible();
 }
 
 test("all routes load and Arabic direction persists after refresh", async ({ page }) => {
@@ -43,7 +43,7 @@ test("simulation inputs travel through the real API and render a trace", async (
   expect(data.jurisdiction).toBe("OM");
   expect(data.disposition).toBe("reject");
   await expect(page.getByText(data.rule_id, { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("Field artifact preview", { exact: true })).toBeVisible();
+  await expect(page.getByText("Preview the evidence", { exact: true })).toBeVisible();
 });
 
 test("Ask requires credentials and supports a streamed answer and PDF download", async ({ page }) => {
@@ -61,7 +61,7 @@ test("Ask requires credentials and supports a streamed answer and PDF download",
   expect(download.suggestedFilename()).toMatch(/\.pdf$/);
   expect(await download.failure()).toBeNull();
   await page.reload();
-  await expect(page.getByRole("status")).toContainText("Required for Ask");
+  await expect(page.getByRole("status").filter({ hasText: "Required for Ask" })).toBeVisible();
 });
 
 test("provider errors and unknown citations are visible", async ({ page }) => {
@@ -90,5 +90,5 @@ test("simulation API failure is shown and retry recovers", async ({ page }) => {
   await expect(page.getByText("Evaluation service unavailable", { exact: true })).toBeVisible();
   await page.unroute("**/api/simulate");
   await page.locator("main button[type=submit]").click();
-  await expect(page.getByText("Field artifact preview", { exact: true })).toBeVisible();
+  await expect(page.getByText("Preview the evidence", { exact: true })).toBeVisible();
 });

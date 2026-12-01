@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-12-01T10:03:33.790966+00:00",
+  "dataset_sha256": "8d03b80699cfd77bfae0103218462f4bbf258bf9def214799f017e14eec74f8b",
+  "case_count": 60,
+  "completed": 60,
+  "citation_identifiers_matched": 60,
+  "first_word_p95_s": 9.565635799895972,
+  "model_calls": {
+    "gpt-5.4-mini": 23,
+    "gpt-5.5": 39
+  },
+  "reported_tokens": 378460,
+  "calls_without_usage": 1,
+  "cost_usd": null,
+  "human_reviewer_agreement": null,
+  "semantic_answer_accuracy": null,
+  "limits": "Paired development cases. Citation membership is not factual accuracy. No human calibration or account pricing supplied."
+}

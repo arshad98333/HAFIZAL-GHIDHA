@@ -193,7 +193,7 @@ class LiveOpsScenarioResponse(BaseModel):
 class LiveOpsNarrateRequest(ScenarioInput):
     scenario_id: str
     source: str
-    truck_id: str
+    truck_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9][A-Za-z0-9 _.-]*$")
     product: str
     jurisdiction: str
     fault_mode: str

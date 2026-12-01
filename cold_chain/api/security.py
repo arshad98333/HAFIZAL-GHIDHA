@@ -37,6 +37,7 @@ class ApiSettings(BaseSettings):
     enable_pipeline: bool = Field(False, alias="ENABLE_PIPELINE_API")
     environment: str = Field("production", alias="ENVIRONMENT")
     max_body_bytes: int = Field(262_144, ge=1024, le=1_048_576, alias="API_MAX_BODY_BYTES")
+    daily_token_budget: int = Field(1_000_000, ge=25000, alias="API_DAILY_TOKEN_BUDGET")
     requests_per_minute: int = Field(30, ge=1, le=1000, alias="API_PAID_REQUESTS_PER_MINUTE")
 
     @model_validator(mode="after")
@@ -118,29 +119,49 @@ async def _authorize(request: Request, *, permission: str) -> None:
         raise HTTPException(403, "Your account does not have permission for this action.")
 
 
-def _admit_paid_request(request: Request) -> None:
-    recent = request.app.state.paid_requests
+def _check_paid_request(request: Request) -> float:
+    principal = request.state.principal
+    recent = request.app.state.paid_requests[principal.subject]
     now = time.monotonic()
     while recent and recent[0] <= now - 60:
         recent.popleft()
     if len(recent) >= request.app.state.api_settings.requests_per_minute:
         raise HTTPException(429, "Request budget exhausted. Try again later.", headers={"Retry-After": "60"})
-    recent.append(now)
+    return now
+
+
+def _admit_paid_request(request: Request) -> float:
+    now = _check_paid_request(request)
+    request.app.state.paid_requests[request.state.principal.subject].append(now)
+    return now
+
+
+async def admit_ai_request(request: Request, book, reservation: int = 100_000) -> None:
+    ticket = _admit_paid_request(request)
+    try:
+        await book.reserve_api_tokens(
+            request.state.principal.subject, reservation, request.app.state.api_settings.daily_token_budget
+        )
+    except Exception:
+        recent = request.app.state.paid_requests[request.state.principal.subject]
+        if ticket in recent:
+            recent.remove(ticket)
+        raise
 
 
 async def require_access(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
     await _authorize(request, permission="ask:compliance")
-    _admit_paid_request(request)
+    _check_paid_request(request)
 
 
 async def require_export(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
     await _authorize(request, permission="export:reports")
-    _admit_paid_request(request)
+    _check_paid_request(request)
 
 
 async def require_narration(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
     await _authorize(request, permission="explain:scenarios")
-    _admit_paid_request(request)
+    _check_paid_request(request)
 
 
 async def require_admin(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:

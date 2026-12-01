@@ -60,8 +60,11 @@ def test_public_simulation_validates_categories(client, payload):
 def test_paid_budget_rejects_before_model_dependencies(client):
     client.app.state.api_settings.requests_per_minute = 1
     headers = {"Authorization": "Bearer reader-" + "a" * 32}
-    # Invalid report consumes admission budget without doing any model or storage work.
+    # Invalid reports must not consume admission budget.
     assert client.post("/export/decision-trace.pdf", headers=headers, json={}).status_code == 422
+    assert len(client.app.state.paid_requests["legacy-reader"]) == 0
+    valid = {"kind": "ask", "title": "Review", "steps": [], "final_answer": "Ask a QA officer."}
+    assert client.post("/export/decision-trace.pdf", headers=headers, json=valid).status_code == 200
     response = client.post("/compliance/ask", headers=headers, json={"question": "Can this food ship?"})
     assert response.status_code == 429
     assert response.headers["Retry-After"] == "60"

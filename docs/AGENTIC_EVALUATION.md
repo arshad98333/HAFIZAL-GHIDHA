@@ -1,6 +1,8 @@
 # Agentic AI evaluation
 
-We measure the configured AI services against a 250-case cold-chain suite and pinned public datasets. [Latest domain results](../benchmarks/domain/2026-12-01/FINDINGS.md) include answers, failed requests, model grades and retrieval comparisons. [Software regression checks](EVALUATION.md) cover the application separately. The read-only tool agent runs inside the evaluation harness; the deployed app uses advisory model calls and deterministic rules.
+We measure the configured AI services against a 250-case cold-chain suite and pinned public datasets. [Domain results](../benchmarks/domain/2026-12-01/FINDINGS.md) include answers, failures, model grades and retrieval comparisons. They predate the new saved-case workflow. [Current checks](../benchmarks/master-plan/2026-12-01/README.md) add 60 live bilingual advice responses, an offline context gate and 50 scripted human-checkpoint paths. [Implementation evidence](IMPLEMENTATION.md) separates working features from unmet acceptance criteria.
+
+The historical read-only tool agent is an evaluation harness. The new application supervisor runs bounded specialist workers, stores stages and requires human approvals. Its live field accuracy and reviewer agreement have not been established. [Software regression checks](EVALUATION.md) cover application behavior separately.
 
 ## The 250 domain cases
 

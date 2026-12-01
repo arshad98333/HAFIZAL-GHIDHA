@@ -2,14 +2,27 @@
 
 from __future__ import annotations
 
-from collections import deque
+import asyncio
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from cold_chain.api.auth0 import Auth0Verifier
-from cold_chain.api.routes import auth, compliance, data, export, health, jobs, liveops, pipeline, simulate, waves
+from cold_chain.api.routes import (
+    auth,
+    cases,
+    compliance,
+    data,
+    export,
+    health,
+    jobs,
+    liveops,
+    pipeline,
+    simulate,
+    waves,
+)
 from cold_chain.api.security import (
     ApiSettings,
     RequestBoundaryMiddleware,
@@ -28,6 +41,9 @@ def create_app() -> FastAPI:
     async def lifespan(app: FastAPI):
         configure_api_logging()
         yield
+        book = getattr(app.state, "logbook", None)
+        if book:
+            await book.__aexit__(None, None, None)
         client = getattr(app.state, "azure_advisory", None)
         if client:
             await client.aclose()
@@ -48,16 +64,20 @@ def create_app() -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "Last-Event-ID"],
         expose_headers=["X-Request-ID"],
     )
     app.add_middleware(RequestBoundaryMiddleware, max_body_bytes=settings.max_body_bytes)
     app.add_middleware(RequestTelemetryMiddleware)
     app.state.api_settings = settings
-    app.state.paid_requests = deque()
+    app.state.paid_requests = defaultdict(deque)
+    app.state.storage_lock = asyncio.Lock()
+    app.state.readiness_lock = asyncio.Lock()
+    app.state.readiness = (0.0, False)
     if settings.auth_mode == "auth0":
         app.state.auth0_verifier = Auth0Verifier(settings.auth0_domain, settings.auth0_audience)
 
+    app.include_router(cases.router)
     app.include_router(auth.router)
     app.include_router(health.router)
     app.include_router(simulate.router)

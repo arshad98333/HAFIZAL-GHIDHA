@@ -12,10 +12,18 @@ const journeys = {
   "Ask for advice": [
     ["Enter a question", "Sign in, describe the concern and select the country and food category."],
     ["Prepare the question", "Check the selected food and country. The app recognises common English and Arabic terms and flags a food-category mismatch."],
-    ["Find relevant rules", "Search the saved reference rules for the selected country. These references need maintenance as laws change."],
+    ["Load the country rules", "Supply every saved rule for the selected country, plus the shared Gulf rules. Experts must maintain these references as laws change."],
     ["Explain the evidence", "Read an AI explanation based on those references. The model cannot authorise the release of goods."],
     ["Check the references", "Review missing or unknown reference numbers. A recognised number alone does not prove the advice is correct."],
     ["Review and share", "Download a report for your quality team. The app also attempts to save a record; storage can fail."],
+  ],
+  "Review a case": [
+    ["Record the evidence", "Enter readings or paste a record or transcript. Original images and audio uploads are not yet supported."],
+    ["Confirm the facts", "A person confirms extracted values. Missing readings open a question; the app does not guess them."],
+    ["Calculate the assessment", "Fixed rules set the assessment. AI workers cannot change it."],
+    ["Prepare a draft", "Separate workers inspect rules, identify gaps, draft in English and Arabic, and check the claims. Calls and time are capped."],
+    ["Review and sign", "A named officer reviews the draft. Holds, rejections, overrides and failed checks also require a different senior reviewer."],
+    ["Keep the record", "Save stage changes and human reasons so review can resume later. Named approvals await activation of the selected Auth0 tenant."],
   ],
 };
 
@@ -90,8 +98,8 @@ const choices = [
     chosen: "Use fixed rules", benefit: "You can inspect and repeat each check.", cost: "Experts must maintain the thresholds.",
     other: "Let AI decide", drawback: "Answers can vary and may invent a rule." },
   { name: "Finding evidence", need: "Find a useful reference in a small rule collection",
-    chosen: "Match words and phrases", benefit: "You can inspect which terms found a rule.", cost: "Unfamiliar wording can miss a relevant rule.",
-    other: "Search by meaning", drawback: "May find more matches, but needs further evaluation and maintenance." },
+    chosen: "Supply all country rules", benefit: "Different wording cannot hide a rule from this small collection.", cost: "Longer context uses more tokens and still needs claim verification.",
+    other: "Search by meaning", drawback: "Useful for larger collections, but adds a retrieval step that can miss evidence." },
   { name: "Signing in", need: "Give people and automated assistants the right access",
     chosen: "Use a sign-in service", benefit: "Avoid maintaining a password system.", cost: "Account setup and access rules need an owner.",
     other: "Build password management", drawback: "Adds account recovery, security and ongoing support work." },

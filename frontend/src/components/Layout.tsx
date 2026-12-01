@@ -10,15 +10,16 @@ export function Layout() {
 
   return (
     <div className="min-h-screen" dir={dir}>
+      <a className="skip-link" href="#main-content">{lang === "ar" ? "انتقل إلى المحتوى" : "Skip to content"}</a>
       <header className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto flex max-w-6xl items-center flex-wrap justify-between gap-4 px-4 py-4">
           <Link to="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gcc-navy text-sm font-bold text-white">
-              GCC
+            <span className="flex h-9 w-9 items-center justify-center rounded bg-gcc-navy text-sm font-bold text-white">
+              HG
             </span>
-            <span className="hidden font-semibold text-gcc-navy sm:block">Cold-Chain AI</span>
+            <span className="hidden font-semibold text-gcc-navy sm:block">Hafizal Ghidha</span>
           </Link>
-          <nav className="flex flex-wrap items-center gap-4 sm:gap-6">
+          <nav className="workspace-nav" aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"}>
             <NavLink to="/" className={navClass} end>
               {t("nav.home")}
             </NavLink>
@@ -31,6 +32,7 @@ export function Layout() {
             <NavLink to="/liveops" className={navClass}>
               {t("nav.liveops")}
             </NavLink>
+            <NavLink to="/cases" className={navClass}>{lang === "ar" ? "الحالات" : "Cases"}</NavLink>
             <NavLink to="/architecture" className={navClass}>{lang === "ar" ? "بنية النظام" : "Architecture"}</NavLink>
           </nav>
           <div className="flex items-center gap-2">
@@ -52,13 +54,13 @@ export function Layout() {
         </div>
       </header>
       <AccessBar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Suspense fallback={<p role="status" className="mx-auto max-w-6xl px-4 py-10">{t("common.loading")}</p>}>
           <Outlet />
         </Suspense>
       </main>
-      <footer className="mt-16 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
-        GCC Cold-Chain Advisory · {t("landing.jurisdictions")}
+      <footer className="mt-16 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-600">
+        Hafizal Ghidha. {t("landing.jurisdictions")}
       </footer>
     </div>
   );

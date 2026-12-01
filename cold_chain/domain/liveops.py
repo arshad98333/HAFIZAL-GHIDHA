@@ -1,4 +1,4 @@
-"""Synthetic truck scenarios and K2 narration.
+"""Synthetic truck scenarios and advisory narration.
 
 Scenarios reuse synthesize() and label(). The IoT source is unimplemented."""
 
@@ -212,7 +212,6 @@ def scenario_facts_block(scenario: TruckScenario) -> str:
     peak = f"{scenario.peak_temp_c}°C" if scenario.peak_temp_c is not None else "n/a"
     shelf = f"{scenario.remaining_shelf_days} days" if scenario.remaining_shelf_days is not None else "n/a"
     return (
-        f"Truck: {scenario.truck_id} ({scenario.source})\n"
         f"Product: {scenario.product} ({scenario.spec_regime}); band {band}; basis: {scenario.spec_clause}\n"
         f"Jurisdiction: {scenario.jurisdiction}\n"
         f"Fault mode reported by telemetry: {scenario.fault_mode}\n"

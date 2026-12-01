@@ -40,12 +40,6 @@ def configured_providers():
             os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/") + "/openai/v1/responses",
             os.getenv("AZURE_OPENAI_API_KEY", ""),
         ),
-        ProviderConfig(
-            "k2",
-            os.getenv("K2_MODEL", "MBZUAI-IFM/K2-Think-v2"),
-            os.getenv("K2_BASE_URL", "https://api.k2think.ai/v1").rstrip("/") + "/chat/completions",
-            os.getenv("K2_API_KEY", ""),
-        ),
     ]
 
 

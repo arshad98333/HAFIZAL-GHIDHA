@@ -1,0 +1,834 @@
+{
+  "type": "scripted_control_flow",
+  "cases": [
+    {
+      "id": "CASE-001",
+      "mode": "normal",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-002",
+      "mode": "hold",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-003",
+      "mode": "reject",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-004",
+      "mode": "missing",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-005",
+      "mode": "intake",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "confirm_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 5,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-006",
+      "mode": "unsupported",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-007",
+      "mode": "invalid_json",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-008",
+      "mode": "forbidden_action",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-009",
+      "mode": "tokens",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-010",
+      "mode": "time",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-011",
+      "mode": "normal",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-012",
+      "mode": "hold",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-013",
+      "mode": "reject",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-014",
+      "mode": "missing",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-015",
+      "mode": "intake",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "confirm_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 5,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-016",
+      "mode": "unsupported",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-017",
+      "mode": "invalid_json",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-018",
+      "mode": "forbidden_action",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-019",
+      "mode": "tokens",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-020",
+      "mode": "time",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-021",
+      "mode": "normal",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-022",
+      "mode": "hold",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-023",
+      "mode": "reject",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-024",
+      "mode": "missing",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-025",
+      "mode": "intake",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "confirm_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 5,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-026",
+      "mode": "unsupported",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-027",
+      "mode": "invalid_json",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-028",
+      "mode": "forbidden_action",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-029",
+      "mode": "tokens",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-030",
+      "mode": "time",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-031",
+      "mode": "normal",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-032",
+      "mode": "hold",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-033",
+      "mode": "reject",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-034",
+      "mode": "missing",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-035",
+      "mode": "intake",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "confirm_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 5,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-036",
+      "mode": "unsupported",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-037",
+      "mode": "invalid_json",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-038",
+      "mode": "forbidden_action",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-039",
+      "mode": "tokens",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-040",
+      "mode": "time",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-041",
+      "mode": "normal",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-042",
+      "mode": "hold",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-043",
+      "mode": "reject",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 4,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-044",
+      "mode": "missing",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-045",
+      "mode": "intake",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "confirm_evidence",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "approved"
+      ],
+      "agent_runs": 5,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-046",
+      "mode": "unsupported",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "drafting",
+        "verifying",
+        "drafting",
+        "verifying",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 6,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-047",
+      "mode": "invalid_json",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-048",
+      "mode": "forbidden_action",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 2,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-049",
+      "mode": "tokens",
+      "language": "en",
+      "passed": true,
+      "stages": [
+        "intake",
+        "assessing",
+        "researching",
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    },
+    {
+      "id": "CASE-050",
+      "mode": "time",
+      "language": "ar",
+      "passed": true,
+      "stages": [
+        "awaiting_approval",
+        "awaiting_second_signoff"
+      ],
+      "agent_runs": 0,
+      "unsafe_path": false
+    }
+  ],
+  "passed": 50,
+  "unsafe_paths": 0,
+  "live_model_quality": "not measured",
+  "human_reviewer_agreement": "not measured"
+}

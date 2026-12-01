@@ -1,0 +1,180 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workspaceId": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "uaenorth"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-12-01",
+      "name": "gcc-api-latency",
+      "location": "[parameters('location')]",
+      "kind": "LogAlert",
+      "properties": {
+        "displayName": "API p95 latency exceeds the 45-second pilot target",
+        "description": "API p95 latency exceeds the 45-second pilot target. Visible in Azure Monitor; notification recipients must be configured separately.",
+        "severity": 2,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT5M",
+        "scopes": [
+          "[parameters('workspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "ContainerAppConsoleLogs_CL | where ContainerAppName_s == \"gcc-coldchain-api\" | extend e=parse_json(Log_s) | where e.event == \"http_request\" | summarize p95=percentile(todouble(e.duration_s),95) | where p95 > 45",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "autoMitigate": true
+      }
+    },
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-12-01",
+      "name": "gcc-api-errors",
+      "location": "[parameters('location')]",
+      "kind": "LogAlert",
+      "properties": {
+        "displayName": "Five or more failed requests or advisory streams in five minutes",
+        "description": "Five or more failed requests or advisory streams in five minutes. Visible in Azure Monitor; notification recipients must be configured separately.",
+        "severity": 2,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT5M",
+        "scopes": [
+          "[parameters('workspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "ContainerAppConsoleLogs_CL | where ContainerAppName_s == \"gcc-coldchain-api\" | extend e=parse_json(Log_s) | where e.event == \"http_request\" | summarize failures=countif(toint(e.status)>=500 or e.advisory_status == \"failed\") | where failures >= 5",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "autoMitigate": true
+      }
+    },
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-12-01",
+      "name": "gcc-api-throttling",
+      "location": "[parameters('location')]",
+      "kind": "LogAlert",
+      "properties": {
+        "displayName": "Ten or more rate-limited requests in five minutes",
+        "description": "Ten or more rate-limited requests in five minutes. Visible in Azure Monitor; notification recipients must be configured separately.",
+        "severity": 2,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT5M",
+        "scopes": [
+          "[parameters('workspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "ContainerAppConsoleLogs_CL | where ContainerAppName_s == \"gcc-coldchain-api\" | extend e=parse_json(Log_s) | where e.event == \"http_request\" | summarize throttled=countif(toint(e.status)==429) | where throttled >= 10",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "autoMitigate": true
+      }
+    },
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-12-01",
+      "name": "gcc-api-budget",
+      "location": "[parameters('location')]",
+      "kind": "LogAlert",
+      "properties": {
+        "displayName": "A daily reserved-token budget was exhausted",
+        "description": "A daily reserved-token budget was exhausted. Visible in Azure Monitor; notification recipients must be configured separately.",
+        "severity": 2,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT5M",
+        "scopes": [
+          "[parameters('workspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "ContainerAppConsoleLogs_CL | where ContainerAppName_s == \"gcc-coldchain-api\" | extend e=parse_json(Log_s) | where e.event == \"daily_budget_exhausted\"",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "autoMitigate": true
+      }
+    },
+    {
+      "type": "Microsoft.Insights/scheduledQueryRules",
+      "apiVersion": "2023-12-01",
+      "name": "gcc-api-uptime",
+      "location": "[parameters('location')]",
+      "kind": "LogAlert",
+      "properties": {
+        "displayName": "No successful API health probe observed in five minutes",
+        "description": "No successful API health probe observed in five minutes. Visible in Azure Monitor; notification recipients must be configured separately.",
+        "severity": 2,
+        "enabled": true,
+        "evaluationFrequency": "PT5M",
+        "windowSize": "PT5M",
+        "scopes": [
+          "[parameters('workspaceId')]"
+        ],
+        "criteria": {
+          "allOf": [
+            {
+              "query": "ContainerAppConsoleLogs_CL | where ContainerAppName_s == \"gcc-coldchain-api\" | extend e=parse_json(Log_s) | where e.event == \"http_request\" and e.route == \"/health\" and toint(e.status)==200 | summarize probes=count() | where probes == 0",
+              "timeAggregation": "Count",
+              "operator": "GreaterThan",
+              "threshold": 0,
+              "failingPeriods": {
+                "numberOfEvaluationPeriods": 1,
+                "minFailingPeriodsToAlert": 1
+              }
+            }
+          ]
+        },
+        "autoMitigate": true
+      }
+    }
+  ]
+}

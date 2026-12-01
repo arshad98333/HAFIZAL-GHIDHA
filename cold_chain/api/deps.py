@@ -7,11 +7,11 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request
 
-from cold_chain.adapters import k2_client as k2
 from cold_chain.adapters import logbook as lb
 from cold_chain.adapters.azure_advisory import AzureAdvisoryClient
 from cold_chain.api.jobs import Job, job_manager
-from cold_chain.config import Settings, get_settings
+from cold_chain.config import RuntimeSettings as Settings
+from cold_chain.config import get_runtime_settings as get_settings
 
 
 def settings_dep() -> Settings:
@@ -22,25 +22,27 @@ def settings_dep() -> Settings:
 
 
 async def logbook_dep(
+    request: Request,
     settings: Annotated[Settings, Depends(settings_dep)],
 ) -> AsyncIterator[lb.Logbook]:
-    book = lb.Logbook(settings, "api")
-    await book.__aenter__()
-    try:
-        yield book
-    finally:
-        await book.__aexit__(None, None, None)
+    async with request.app.state.storage_lock:
+        if not getattr(request.app.state, "logbook", None):
+            book = lb.Logbook(settings, "api")
+            try:
+                await book.__aenter__()
+            except Exception as exc:
+                raise HTTPException(503, "Storage is temporarily unavailable.") from exc
+            request.app.state.logbook = book
+    yield request.app.state.logbook
 
 
-async def k2_dep(
+def advisory_dep(
     settings: Annotated[Settings, Depends(settings_dep)],
     request: Request,
-) -> k2.K2Client | AzureAdvisoryClient:
-    if settings.advisory_provider == "azure":
-        if not getattr(request.app.state, "azure_advisory", None):
-            request.app.state.azure_advisory = AzureAdvisoryClient(settings)
-        return request.app.state.azure_advisory
-    return await k2.get_k2_client(settings)
+) -> AzureAdvisoryClient:
+    if not getattr(request.app.state, "azure_advisory", None):
+        request.app.state.azure_advisory = AzureAdvisoryClient(settings)
+    return request.app.state.azure_advisory
 
 
 def job_dep(job_id: str) -> Job:

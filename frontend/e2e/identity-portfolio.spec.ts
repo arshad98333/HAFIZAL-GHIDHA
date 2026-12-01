@@ -15,8 +15,8 @@ test("portfolio explains architecture, tradeoffs and measured limitations", asyn
   await expect(page.getByText(/Expert review is pending/)).toBeVisible();
   await expect(page.getByText(/Proposed pilot targets, not achieved outcomes/)).toBeVisible();
   await page.getByRole("button", { name: "Finding evidence", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Match words and phrases" })).toBeVisible();
-  await expect(page.getByText("Unfamiliar wording can miss a relevant rule.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Supply all country rules" })).toBeVisible();
+  await expect(page.getByText("Longer context uses more tokens and still needs claim verification.")).toBeVisible();
   for (const width of [320, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -89,7 +89,7 @@ test("signed-out advisory access is gated while simulation remains public", asyn
   await expect(page.getByRole("button", { name: "Sign in for advisory access", exact: true })).toBeEnabled();
   await expect(page.locator("main textarea")).toHaveCount(0);
   await page.getByRole("link", { name: "Try the public simulation" }).click();
-  await expect(page.getByText("Field artifact preview", { exact: true })).toBeVisible();
+  await expect(page.getByText("Preview the evidence", { exact: true })).toBeVisible();
 });
 
 test("configuration failure does not expose a legacy login fallback", async ({ page }) => {

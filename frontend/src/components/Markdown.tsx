@@ -2,7 +2,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 /**
- * Shared renderer for model-generated text (K2 step output, final answers).
+ * Shared renderer for model-generated text (advisory answers).
  * `dir="auto"` on the wrapper lets the browser pick LTR/RTL per block from
  * the actual Unicode content, independent of the page's global language
  * toggle -- an English question can get an Arabic-leaning answer (or a

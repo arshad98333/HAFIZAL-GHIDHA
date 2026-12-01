@@ -42,7 +42,7 @@ function emptySteps(): Record<StepId, StepState> {
 }
 
 export function LiveOpsPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   usePageMeta(`${t("liveops.title")} | GCC Cold-Chain AI`, t("liveops.subtitle"));
 
   const [scenario, setScenario] = useState<LiveOpsScenario | null>(null);
@@ -202,14 +202,14 @@ export function LiveOpsPage() {
             <div className="rounded-md border border-gcc-navy/15 bg-gcc-sand/30 p-4">
               <p className="text-sm font-semibold text-gcc-navy">{scenario.truck_id}</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-700" dir="auto">
-                {scenario.narrative_opening}
+                {lang === "ar" ? `${t(`products.${scenario.product}`)}: ${t(`simulation.faults.${scenario.fault_mode}`)}. ${t(`dispositions.${scenario.disposition}`)}.` : scenario.narrative_opening}
               </p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 <span className="rounded-full bg-white px-2.5 py-1 font-medium text-slate-600 shadow-sm">{scenario.jurisdiction}</span>
-                <span className="rounded-full bg-white px-2.5 py-1 font-medium text-slate-600 shadow-sm">{scenario.product}</span>
-                <span className="rounded-full bg-white px-2.5 py-1 font-medium text-slate-600 shadow-sm">{scenario.fault_mode}</span>
+                <span className="rounded-full bg-white px-2.5 py-1 font-medium text-slate-600 shadow-sm">{t(`products.${scenario.product}`)}</span>
+                <span className="rounded-full bg-white px-2.5 py-1 font-medium text-slate-600 shadow-sm">{t(`simulation.faults.${scenario.fault_mode}`)}</span>
                 <span className={`rounded-full px-2.5 py-1 font-semibold ${dispositionColor[scenario.disposition] ?? "bg-slate-100 text-slate-700"}`}>
-                  {scenario.disposition} ({scenario.rule_id})
+                  {t(`dispositions.${scenario.disposition}`)} ({scenario.rule_id})
                 </span>
               </div>
             </div>
@@ -298,7 +298,7 @@ export function LiveOpsPage() {
                     >
                       {idx + 1}
                     </span>
-                    <span className="flex-1 text-sm font-medium text-slate-800">{step.title}</span>
+                    <span className="flex-1 text-sm font-medium text-slate-800">{lang === "ar" ? "شرح السيناريو" : step.title}</span>
                   </button>
                   {isExpanded && (step.text || step.error) && (
                     <div className="border-t border-slate-100 px-3.5 py-3">

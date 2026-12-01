@@ -8,25 +8,26 @@ back the same branded, uniformly-formatted PDF regardless of which feature
 produced it. See ``cold_chain/api/pdf_export.py`` for the template itself
 and why it is intentionally one shared function, not two.
 
-No K2 call happens here and nothing is persisted -- this is a pure
-render-what-you-already-have step, so it needs no Mongo/K2 dependency and
-cannot itself be rate-limited by K2's low RPM ceiling.
+No model call happens here and nothing is persisted -- this is a pure
+render-what-you-already-have step, so it needs no Mongo or model dependency.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from starlette.responses import Response
 
 from cold_chain.api.pdf_export import DecisionStep, DecisionTraceDocument, render_decision_trace_pdf
 from cold_chain.api.schemas import DecisionTraceExportRequest
+from cold_chain.api.security import _admit_paid_request
 from cold_chain.domain import compliance_qa as qa
 
 router = APIRouter(prefix="/export", tags=["export"])
 
 
 @router.post("/decision-trace.pdf")
-def export_decision_trace_pdf(req: DecisionTraceExportRequest) -> Response:
+def export_decision_trace_pdf(req: DecisionTraceExportRequest, request: Request) -> Response:
+    _admit_paid_request(request)
     doc = DecisionTraceDocument(
         kind=req.kind,
         title=req.title,
@@ -36,7 +37,7 @@ def export_decision_trace_pdf(req: DecisionTraceExportRequest) -> Response:
         steps=[DecisionStep(title=s.title, output=s.output) for s in req.steps],
         final_answer=req.final_answer,
         citation_eval=qa.evaluate_citations(
-            req.final_answer, qa.retrieve(req.title, jurisdiction=req.jurisdiction, product=req.product)
+            req.final_answer, qa.production_context(req.title, jurisdiction=req.jurisdiction, product=req.product)
         ).to_dict(),
     )
     pdf_bytes = render_decision_trace_pdf(doc)

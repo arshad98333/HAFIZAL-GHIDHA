@@ -1,4 +1,4 @@
-"""Generate synthetic truck scenarios and stream a K2 explanation.
+"""Generate synthetic truck scenarios and stream an advisory explanation.
 
 Narration accepts the scenario posted by the client. Completed narrations
 are recorded in qa_log with kind="liveops"."""
@@ -13,13 +13,15 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException, Request
 from starlette.responses import StreamingResponse
 
-from cold_chain.adapters import k2_client as k2
 from cold_chain.adapters import logbook as lb
-from cold_chain.api.deps import k2_dep, logbook_dep
+from cold_chain.adapters.azure_advisory import AdvisoryError, AzureAdvisoryClient
+from cold_chain.adapters.routed_advisory import routed_stream
+from cold_chain.api.deps import advisory_dep, logbook_dep
 from cold_chain.api.schemas import LiveOpsNarrateRequest, LiveOpsScenarioResponse
-from cold_chain.api.security import require_narration
+from cold_chain.api.security import admit_ai_request, require_narration
 from cold_chain.domain import compliance_qa as qa
 from cold_chain.domain import liveops as lo
+from cold_chain.domain import model_router
 from cold_chain.domain.rules_engine import SPECS, WorldState, label
 from cold_chain.observability.telemetry import get_logger
 
@@ -83,14 +85,14 @@ def scenario() -> LiveOpsScenarioResponse:
 
 async def _run_narration(
     req: LiveOpsNarrateRequest,
-    client: k2.K2Client,
+    client: AzureAdvisoryClient,
     book: lb.Logbook,
     actor: dict[str, str] | None = None,
 ) -> AsyncIterator[str]:
     scenario_obj = _scenario_from_request(req)
     question_text = lo.scenario_question_text(scenario_obj, req.officer_note)
     retrieval_started = time.perf_counter()
-    ctx = qa.retrieve(question_text, jurisdiction=scenario_obj.jurisdiction, product=scenario_obj.product)
+    ctx = qa.production_context(question_text, jurisdiction=scenario_obj.jurisdiction, product=scenario_obj.product)
     context_block = qa.format_context_block(ctx)
     log.info(
         "retrieval_completed",
@@ -108,9 +110,24 @@ async def _run_narration(
         },
     )
 
+    decision = model_router.route(
+        question_text,
+        ctx,
+        fast_model=getattr(client, "model_name", "scripted"),
+        strong_model=getattr(client, "strong_model_name", None),
+        disposition=scenario_obj.disposition,
+    )
+    log.info(
+        "model_routed",
+        extra={
+            "extra_fields": {"event": "model_routed", "entry_point": "api", "kind": "liveops", **decision.to_dict()}
+        },
+    )
+
     yield _sse(
         "context",
         {
+            "route": decision.to_dict(),
             "scenario_id": scenario_obj.scenario_id,
             "jurisdiction": ctx.jurisdiction,
             "product": ctx.product,
@@ -135,9 +152,26 @@ async def _run_narration(
             prior_outputs=prior_outputs,
         )
         parts: list[str] = []
+        routes: list[dict[str, Any]] = []
+        preview_seen = False
         try:
-            async for event in client.stream_chat(messages):
-                if event["type"] == "rate_limited":
+            async for event in routed_stream(
+                client,
+                messages,
+                decision,
+                accept=lambda text: qa.evaluate_citations(text, ctx).all_verified,
+                stream_preview=True,
+            ):
+                if event["type"] == "route":
+                    routes.append({k: v for k, v in event.items() if k != "type"})
+                    yield _sse("route", {"id": step_id, **routes[-1]})
+                    if event["stage"] != "initial":
+                        preview_seen = False
+                        yield _sse("step_start", {"id": step_id, "title": title})
+                elif event["type"] == "preview":
+                    preview_seen = True
+                    yield _sse("step_delta", {"id": step_id, "delta": event["text"]})
+                elif event["type"] == "rate_limited":
                     total_retries += 1
                     yield _sse(
                         "rate_limited",
@@ -150,17 +184,20 @@ async def _run_narration(
                     )
                 else:
                     parts.append(event["text"])
-                    yield _sse("step_delta", {"id": step_id, "delta": event["text"]})
-        except k2.K2Error as exc:
+                    if not preview_seen:
+                        yield _sse("step_delta", {"id": step_id, "delta": event["text"]})
+        except AdvisoryError as exc:
             error_message = str(exc)
             overall_status = "failed"
             yield _sse("step_error", {"id": step_id, "title": title, "error": error_message})
-            step_records.append({"id": step_id, "title": title, "output": "".join(parts), "error": error_message})
+            step_records.append(
+                {"id": step_id, "title": title, "output": "".join(parts), "error": error_message, "routes": routes}
+            )
             break
 
         output = "".join(parts)
         prior_outputs[step_id] = output
-        step_records.append({"id": step_id, "title": title, "output": output, "error": None})
+        step_records.append({"id": step_id, "title": title, "output": output, "error": None, "routes": routes})
         yield _sse("step_done", {"id": step_id, "title": title, "output": output})
 
     final_answer = prior_outputs.get(lo.STEP_GSO_SOLUTION, "")
@@ -224,7 +261,7 @@ async def _run_narration(
 async def narrate(
     req: LiveOpsNarrateRequest,
     request: Request,
-    client: Annotated[k2.K2Client, Depends(k2_dep)],
+    client: Annotated[AzureAdvisoryClient, Depends(advisory_dep)],
     book: Annotated[lb.Logbook, Depends(logbook_dep)],
 ) -> StreamingResponse:
     if not client.enabled:
@@ -232,6 +269,7 @@ async def narrate(
             status_code=503,
             detail="The advisory provider is not configured on this deployment.",
         )
+    await admit_ai_request(request, book)
     return StreamingResponse(
         _run_narration(req, client, book, request.state.principal.audit_identity()),
         media_type="text/event-stream",

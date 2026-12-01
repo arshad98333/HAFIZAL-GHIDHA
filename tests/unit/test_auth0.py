@@ -220,12 +220,12 @@ def test_workspace_is_a_verified_permission_not_user_metadata(auth, workspace):
 
 
 def test_advisory_audit_uses_verified_identity(auth):
-    from cold_chain.api.deps import k2_dep, logbook_dep
+    from cold_chain.api.deps import advisory_dep, logbook_dep
     from evals.server import AuditSink, ScriptedProvider
 
     client, token, _, _ = auth
     book = AuditSink()
-    client.app.dependency_overrides[k2_dep] = lambda: ScriptedProvider()
+    client.app.dependency_overrides[advisory_dep] = lambda: ScriptedProvider()
     client.app.dependency_overrides[logbook_dep] = lambda: book
     response = client.post(
         "/compliance/ask",

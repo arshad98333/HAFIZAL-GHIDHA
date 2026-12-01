@@ -28,7 +28,7 @@ from typing import Any
 
 from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 
-from cold_chain.config import Settings
+from cold_chain.config import RuntimeSettings as Settings
 from cold_chain.domain import catalog as cat
 from cold_chain.observability.telemetry import get_logger, request_id_context
 
@@ -123,10 +123,16 @@ class Logbook:
         self._gen_lock = asyncio.Lock()
 
     async def __aenter__(self) -> Logbook:
-        self._client = AsyncIOMotorClient(self._settings.mongodb_uri)
+        self._client = AsyncIOMotorClient(
+            self._settings.mongodb_uri, serverSelectionTimeoutMS=3000, connectTimeoutMS=3000
+        )
         self._db = self._client[self._settings.mongodb_db_name]
-        await self._client.admin.command("ping")
-        await self._ensure_indexes()
+        try:
+            await self._client.admin.command("ping")
+            await self._ensure_indexes()
+        except Exception:
+            self._client.close()
+            raise
         return self
 
     async def __aexit__(self, *exc) -> None:
@@ -153,6 +159,40 @@ class Logbook:
         await db.qa_log.create_index([("ts", -1)])
         await db.qa_log.create_index([("jurisdiction", 1)])
         await db.qa_log.create_index([("kind", 1)])
+        await db.cases.create_index([("owner", 1), ("created_at", -1)])
+        await db.cases.create_index([("stage", 1), ("due_at", 1)])
+        await db.api_budgets.create_index("expires_at", expireAfterSeconds=0)
+
+    async def reserve_api_tokens(self, subject: str, amount: int, limit: int) -> None:
+        """Reserve a conservative per-request ceiling across all API replicas."""
+        import hashlib
+
+        from fastapi import HTTPException
+        from pymongo.errors import DuplicateKeyError
+
+        day = _now().date().isoformat()
+        identity = hashlib.sha256(subject.encode()).hexdigest()
+        if amount > limit:
+            log.warning(
+                "daily_budget_exhausted", extra={"extra_fields": {"event": "daily_budget_exhausted", "limit": limit}}
+            )
+            raise HTTPException(429, "Daily model budget reached. Try again tomorrow.")
+        try:
+            await self.db.api_budgets.update_one(
+                {"_id": f"{day}:{identity}", "reserved_tokens": {"$lte": limit - amount}},
+                {
+                    "$inc": {"reserved_tokens": amount},
+                    "$setOnInsert": {"expires_at": _now() + datetime.timedelta(days=2)},
+                },
+                upsert=True,
+            )
+        except DuplicateKeyError as exc:
+            log.warning(
+                "daily_budget_exhausted", extra={"extra_fields": {"event": "daily_budget_exhausted", "limit": limit}}
+            )
+            raise HTTPException(
+                429, "Daily model budget reached. Try again tomorrow.", headers={"Retry-After": "3600"}
+            ) from exc
 
     # ----------------------------------------------------------------- #
     # Gate B deliberation trail — the audit surface that replaces a human
@@ -342,7 +382,7 @@ class Logbook:
     # ----------------------------------------------------------------- #
     # compliance Q&A chat (/compliance/ask) audit trail -- one document per
     # question, holding the retrieved context and every chained step's
-    # output. This is the record a human reviews if K2 said something
+    # output. This is the record a human reviews if the model said something
     # wrong; it is not read by anything else in the pipeline.
     # ----------------------------------------------------------------- #
 
@@ -367,7 +407,7 @@ class Logbook:
             {
                 # kind distinguishes /compliance/ask ("ask") from LiveOps
                 # narrations ("liveops") in the same collection -- one audit
-                # trail, not two, since both are K2 chains grounded the same
+                # trail, not two, since both are advisory answers grounded the same
                 # way and reviewed the same way.
                 "kind": kind,
                 "actor": actor,
@@ -381,8 +421,8 @@ class Logbook:
                 "error": error,
                 # citation_eval: compliance_qa.evaluate_citations() output --
                 # which rule IDs the model cited vs. which were actually
-                # retrieved. retry_count: how many K2 rate-limit/backoff
-                # cycles this exchange needed (K2's tier is low-RPM).
+                # retrieved. retry_count: how many provider retry
+                # cycles this exchange needed.
                 "citation_eval": citation_eval,
                 "retry_count": retry_count,
                 # scenario: the full TruckScenario payload for a LiveOps

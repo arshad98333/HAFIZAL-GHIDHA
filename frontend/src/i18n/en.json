@@ -53,7 +53,33 @@
     },
     "explainWhat": "Practise a shipment review using generated temperature readings and configured rules.",
     "explainInput": "Choose a product, fault, country and report format. Reuse the seed to repeat a scenario.",
-    "explainOutput": "Inspect the temperature chart, assessment, rule ID and sample field report."
+    "explainOutput": "Inspect the temperature chart, assessment, rule ID and sample field report.",
+    "currentAssessment": "Current assessment",
+    "viewResult": "View assessment",
+    "excursionUnit": "min outside range",
+    "peak": "peak",
+    "steps": {
+      "synthesize": {
+        "title": "Create a practice shipment",
+        "detail": ""
+      },
+      "label": {
+        "title": "Calculate the assessment",
+        "detail": ""
+      },
+      "render": {
+        "title": "Prepare the sample record",
+        "detail": ""
+      },
+      "artifact": {
+        "title": "Preview the evidence",
+        "detail": ""
+      },
+      "guardrails": {
+        "title": "Check the sample record",
+        "detail": ""
+      }
+    }
   },
   "common": {
     "loading": "Loading...",
@@ -107,7 +133,8 @@
     "unverifiedGsoCodes": "Unverified GSO clause numbers",
     "explainWhat": "Get an advisory explanation of the loaded cold-chain rules.",
     "explainInput": "Include the product, country, temperature readings and duration.",
-    "explainOutput": "Read the explanation and check its citation identifiers against the source rules."
+    "explainOutput": "Read the explanation and check its citation identifiers against the source rules.",
+    "questionLabel": "Your question"
   },
   "explainer": {
     "toggle": "How to use this page",
@@ -142,5 +169,25 @@
     "clear": "Clear token",
     "set": "Token set for this tab only.",
     "hint": "Required for Ask, narration, and reports. Cleared on refresh."
+  },
+  "products": {
+    "finfish_seafood": "Fish and seafood",
+    "table_eggs": "Table eggs",
+    "chilled_dairy": "Chilled dairy",
+    "frozen_goods": "Frozen food"
+  },
+  "countries": {
+    "AE": "United Arab Emirates",
+    "SA": "Saudi Arabia",
+    "QA": "Qatar",
+    "BH": "Bahrain",
+    "KW": "Kuwait",
+    "OM": "Oman"
+  },
+  "dispositions": {
+    "accept": "Within configured limits",
+    "hold_for_qa": "Hold for QA review",
+    "reject": "Reject",
+    "insufficient_data": "More evidence needed"
   }
 }

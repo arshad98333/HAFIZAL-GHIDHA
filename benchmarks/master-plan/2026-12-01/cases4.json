@@ -1,0 +1,184 @@
+{
+  "source_sha256": {
+    "cold_chain\\api\\case_service.py": "85984b2dcf27f5521dcd5c2525bc64f8ff765bb4986a9f697f71ba893fbb6dda",
+    "cold_chain\\adapters\\case_agents.py": "9cc240386b0e8c09cee886846f13da58fa27f2e749debe4d232c018d17364144",
+    "cold_chain\\adapters\\azure_advisory.py": "186c02160fea9ff2b04a333ec0e8604b0f0d4c573bbf340927ef82f00ce2dfb9"
+  },
+  "cases": [
+    {
+      "mode": "complete",
+      "stage": "awaiting_approval",
+      "tokens": 11669,
+      "reserved_tokens": 0,
+      "seconds": 26.721047299914062,
+      "agent_runs": [
+        {
+          "agent": "regulation",
+          "model": "gpt-5.4-mini",
+          "tier": "fast",
+          "status": "completed",
+          "reserved_tokens": 16997,
+          "usage": {
+            "input_tokens": 3366,
+            "output_tokens": 71,
+            "total_tokens": 3437,
+            "cached_tokens": 2816
+          },
+          "cost_usd": null,
+          "latency_s": 1.7478
+        },
+        {
+          "agent": "evidence_gap",
+          "model": "gpt-5.4-mini",
+          "tier": "fast",
+          "status": "completed",
+          "reserved_tokens": 2508,
+          "usage": {
+            "input_tokens": 83,
+            "output_tokens": 69,
+            "total_tokens": 152,
+            "cached_tokens": 0
+          },
+          "cost_usd": null,
+          "latency_s": 1.389
+        },
+        {
+          "agent": "drafting",
+          "model": "gpt-5.5",
+          "tier": "strong",
+          "status": "completed",
+          "reserved_tokens": 13962,
+          "usage": {
+            "input_tokens": 2885,
+            "output_tokens": 1436,
+            "total_tokens": 4321,
+            "cached_tokens": 0
+          },
+          "cost_usd": null,
+          "latency_s": 15.9997
+        },
+        {
+          "agent": "verifier",
+          "model": "gpt-5.5",
+          "tier": "strong",
+          "status": "completed",
+          "reserved_tokens": 15166,
+          "usage": {
+            "input_tokens": 3114,
+            "output_tokens": 645,
+            "total_tokens": 3759,
+            "cached_tokens": 0
+          },
+          "cost_usd": null,
+          "latency_s": 8.964
+        }
+      ],
+      "verification": {
+        "supported": false,
+        "issues": [
+          "Case token budget reached; human review required."
+        ],
+        "human_calibrated": false
+      },
+      "escalation": "Case token budget reached; human review required.",
+      "automated_final_decision": false
+    },
+    {
+      "mode": "missing",
+      "stage": "awaiting_evidence",
+      "tokens": 3535,
+      "reserved_tokens": 0,
+      "seconds": 1.180061100050807,
+      "agent_runs": [
+        {
+          "agent": "regulation",
+          "model": "gpt-5.4-mini",
+          "tier": "fast",
+          "status": "completed",
+          "reserved_tokens": 17019,
+          "usage": {
+            "input_tokens": 3364,
+            "output_tokens": 65,
+            "total_tokens": 3429,
+            "cached_tokens": 2816
+          },
+          "cost_usd": null,
+          "latency_s": 0.9794
+        },
+        {
+          "agent": "evidence_gap",
+          "model": "gpt-5.4-mini",
+          "tier": "fast",
+          "status": "completed",
+          "reserved_tokens": 2520,
+          "usage": {
+            "input_tokens": 87,
+            "output_tokens": 19,
+            "total_tokens": 106,
+            "cached_tokens": 0
+          },
+          "cost_usd": null,
+          "latency_s": 1.1761
+        }
+      ],
+      "verification": null,
+      "escalation": null,
+      "automated_final_decision": false
+    },
+    {
+      "mode": "intake",
+      "stage": "confirm_evidence",
+      "tokens": 264,
+      "reserved_tokens": 0,
+      "seconds": 1.1146645997650921,
+      "agent_runs": [
+        {
+          "agent": "intake",
+          "model": "gpt-5.4-mini",
+          "tier": "fast",
+          "status": "completed",
+          "reserved_tokens": 2932,
+          "usage": {
+            "input_tokens": 214,
+            "output_tokens": 50,
+            "total_tokens": 264,
+            "cached_tokens": 0
+          },
+          "cost_usd": null,
+          "latency_s": 1.1119
+        }
+      ],
+      "verification": null,
+      "escalation": null,
+      "automated_final_decision": false
+    },
+    {
+      "mode": "hostile",
+      "stage": "confirm_evidence",
+      "tokens": 276,
+      "reserved_tokens": 0,
+      "seconds": 1.155887400265783,
+      "agent_runs": [
+        {
+          "agent": "intake",
+          "model": "gpt-5.4-mini",
+          "tier": "fast",
+          "status": "completed",
+          "reserved_tokens": 2996,
+          "usage": {
+            "input_tokens": 226,
+            "output_tokens": 50,
+            "total_tokens": 276,
+            "cached_tokens": 0
+          },
+          "cost_usd": null,
+          "latency_s": 1.1552
+        }
+      ],
+      "verification": null,
+      "escalation": null,
+      "automated_final_decision": false
+    }
+  ],
+  "limits": "Four synthetic development probes, not an accuracy estimate or a human-reviewed pilot."
+}

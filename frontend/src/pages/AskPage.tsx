@@ -214,7 +214,7 @@ export function AskPage() {
               <option value="">{t("ask.any")}</option>
               {JURISDICTIONS.map((j) => (
                 <option key={j} value={j}>
-                  {j}
+                  {t(`countries.${j}`)}
                 </option>
               ))}
             </select>
@@ -229,7 +229,7 @@ export function AskPage() {
               <option value="">{t("ask.any")}</option>
               {PRODUCTS.map((p) => (
                 <option key={p} value={p}>
-                  {p}
+                  {t(`products.${p}`)}
                 </option>
               ))}
             </select>
@@ -237,6 +237,7 @@ export function AskPage() {
         </div>
 
         <label className="block text-sm">
+          <span className="font-medium text-slate-700">{t("ask.questionLabel")}</span>
           <textarea
             ref={textareaRef}
             dir="auto"
@@ -439,6 +440,9 @@ function ChatTurnCard({
           </button>
         )}
 
+        {!turn.final && turn.steps.final_synthesis.text && !turn.expandedStep && (
+          <div className="mt-4" role="status"><p className="text-sm text-slate-600">{t("ask.sending")}</p><Markdown text={turn.steps.final_synthesis.text} /></div>
+        )}
         {/* final answer */}
         {turn.final && (
           <div className="mt-5 rounded-md border border-gcc-navy/15 bg-gcc-sand/30 p-4 sm:p-5">

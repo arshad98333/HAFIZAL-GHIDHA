@@ -68,3 +68,33 @@ ContainerAppConsoleLogs_CL
 | where e.request_id == "REPLACE_WITH_REQUEST_ID"
 | project TimeGenerated, event=tostring(e.event), details=e
 | order by TimeGenerated asc
+
+// Case worker latency and token use. Dollar cost remains unknown without account pricing.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(7d) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "case_agent"
+| summarize runs=count(), failed=countif(e.status != "completed"),
+    p95_seconds=percentile(todouble(e.latency_s), 95), total_tokens=sum(tolong(e.usage.total_tokens)),
+    cached_tokens=sum(tolong(e.usage.cached_tokens)), missing_usage=countif(isnull(e.usage.total_tokens))
+    by agent=tostring(e.agent), model=tostring(e.model), tier=tostring(e.tier)
+
+// Current case checkpoints and machine time, deduplicated across resume calls.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(7d) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "case_checkpoint"
+| summarize arg_max(TimeGenerated, *) by case_id=tostring(e.case_id)
+| summarize cases=count(), escalated=countif(e.escalated == true),
+    p95_machine_s=percentile(todouble(e.machine_seconds), 95),
+    known_tokens=sum(tolong(e.tokens)), unresolved_reservations=sum(tolong(e.reserved_tokens))
+    by stage=tostring(e.stage)
+
+// Waiting time and human review actions; includes no reviewer names or evidence.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(7d) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "case_human_action"
+| summarize actions=count(), p50_wait_hours=percentile(todouble(e.wait_seconds), 50)/3600,
+    p95_wait_hours=percentile(todouble(e.wait_seconds), 95)/3600
+    by checkpoint=tostring(e.checkpoint), action=tostring(e.action), bin(TimeGenerated, 1d)

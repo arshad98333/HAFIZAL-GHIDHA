@@ -13,11 +13,14 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, HTTPException, Request
 from starlette.responses import StreamingResponse
 
-from cold_chain.adapters import k2_client as k2
 from cold_chain.adapters import logbook as lb
-from cold_chain.api.deps import k2_dep, logbook_dep
+from cold_chain.adapters.azure_advisory import AdvisoryError, AzureAdvisoryClient
+from cold_chain.adapters.routed_advisory import routed_stream
+from cold_chain.api.deps import advisory_dep, logbook_dep
 from cold_chain.api.schemas import AskRequest
+from cold_chain.api.security import admit_ai_request
 from cold_chain.domain import compliance_qa as qa
+from cold_chain.domain import model_router
 from cold_chain.observability.telemetry import get_logger
 
 log = get_logger(__name__)
@@ -31,12 +34,12 @@ def _sse(event: str, data: dict[str, Any]) -> str:
 
 async def _run_chain(
     req: AskRequest,
-    client: k2.K2Client,
+    client: AzureAdvisoryClient,
     book: lb.Logbook,
     actor: dict[str, str] | None = None,
 ) -> AsyncIterator[str]:
     retrieval_started = time.perf_counter()
-    ctx = qa.retrieve(req.question, jurisdiction=req.jurisdiction, product=req.product)
+    ctx = qa.production_context(req.question, jurisdiction=req.jurisdiction, product=req.product)
     context_block = qa.format_context_block(ctx)
     log.info(
         "retrieval_completed",
@@ -54,9 +57,22 @@ async def _run_chain(
         },
     )
 
+    decision = model_router.route(
+        req.question,
+        ctx,
+        fast_model=getattr(client, "model_name", "scripted"),
+        strong_model=getattr(client, "strong_model_name", None),
+        disposition=None,
+    )
+    log.info(
+        "model_routed",
+        extra={"extra_fields": {"event": "model_routed", "entry_point": "api", "kind": "ask", **decision.to_dict()}},
+    )
+
     yield _sse(
         "context",
         {
+            "route": decision.to_dict(),
             "model": getattr(client, "model_name", "scripted"),
             "jurisdiction": ctx.jurisdiction,
             "product": ctx.product,
@@ -82,9 +98,26 @@ async def _run_chain(
             prior_outputs=prior_outputs,
         )
         parts: list[str] = []
+        routes: list[dict[str, Any]] = []
+        preview_seen = False
         try:
-            async for event in client.stream_chat(messages):
-                if event["type"] == "rate_limited":
+            async for event in routed_stream(
+                client,
+                messages,
+                decision,
+                accept=lambda text: qa.evaluate_citations(text, ctx).all_verified,
+                stream_preview=True,
+            ):
+                if event["type"] == "route":
+                    routes.append({k: v for k, v in event.items() if k != "type"})
+                    yield _sse("route", {"id": step_id, **routes[-1]})
+                    if event["stage"] != "initial":
+                        preview_seen = False
+                        yield _sse("step_start", {"id": step_id, "title": title})
+                elif event["type"] == "preview":
+                    preview_seen = True
+                    yield _sse("step_delta", {"id": step_id, "delta": event["text"]})
+                elif event["type"] == "rate_limited":
                     total_retries += 1
                     yield _sse(
                         "rate_limited",
@@ -97,17 +130,20 @@ async def _run_chain(
                     )
                 else:
                     parts.append(event["text"])
-                    yield _sse("step_delta", {"id": step_id, "delta": event["text"]})
-        except k2.K2Error as exc:
+                    if not preview_seen:
+                        yield _sse("step_delta", {"id": step_id, "delta": event["text"]})
+        except AdvisoryError as exc:
             error_message = str(exc)
             overall_status = "failed"
             yield _sse("step_error", {"id": step_id, "title": title, "error": error_message})
-            step_records.append({"id": step_id, "title": title, "output": "".join(parts), "error": error_message})
+            step_records.append(
+                {"id": step_id, "title": title, "output": "".join(parts), "error": error_message, "routes": routes}
+            )
             break
 
         output = "".join(parts)
         prior_outputs[step_id] = output
-        step_records.append({"id": step_id, "title": title, "output": output, "error": None})
+        step_records.append({"id": step_id, "title": title, "output": output, "error": None, "routes": routes})
         yield _sse("step_done", {"id": step_id, "title": title, "output": output})
 
     final_answer = prior_outputs.get(qa.STEP_SYNTHESIS, "")
@@ -167,7 +203,7 @@ async def _run_chain(
 async def ask(
     req: AskRequest,
     request: Request,
-    client: Annotated[k2.K2Client, Depends(k2_dep)],
+    client: Annotated[AzureAdvisoryClient, Depends(advisory_dep)],
     book: Annotated[lb.Logbook, Depends(logbook_dep)],
 ) -> StreamingResponse:
     if not client.enabled:
@@ -175,6 +211,7 @@ async def ask(
             status_code=503,
             detail="The advisory provider is not configured on this deployment.",
         )
+    await admit_ai_request(request, book)
     return StreamingResponse(
         _run_chain(req, client, book, request.state.principal.audit_identity()),
         media_type="text/event-stream",

@@ -50,7 +50,7 @@ async function responseError(response: Response): Promise<Error> {
   return new Error(typeof payload?.detail === "string" ? payload.detail : `Request failed (HTTP ${response.status}).`);
 }
 
-async function request<T>(path: string, init?: RequestInit, withAuth = true): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit, withAuth = true): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
@@ -96,6 +96,14 @@ export type AskStepEvent = { id: string; title?: string; delta?: string; output?
 export type AskFinalEvent = { status: string; answer: string; error: string | null };
 
 export type AskRateLimitedEvent = { id: string; attempt: number; wait_s: number; reason: string };
+/** Model-router decision: initial tier, provider fallback, or escalation after a failed citation check. */
+export type AskRouteEvent = {
+  id: string;
+  stage: "initial" | "fallback" | "escalation";
+  model: string;
+  tier: "fast" | "strong";
+  reasons: string[];
+};
 
 export type AskEvalEvent = {
   cited_rule_ids: string[];
@@ -114,6 +122,7 @@ type ReasoningEventHandlers<Context> = {
   onStepDone?: (data: AskStepEvent) => void;
   onStepError?: (data: AskStepEvent) => void;
   onRateLimited?: (data: AskRateLimitedEvent) => void;
+  onRoute?: (data: AskRouteEvent) => void;
   onEval?: (data: AskEvalEvent) => void;
   onFinal?: (data: AskFinalEvent) => void;
   onDone?: () => void;
@@ -204,6 +213,9 @@ function dispatchReasoningEvent<Context>(
       break;
     case "rate_limited":
       handlers.onRateLimited?.(data as AskRateLimitedEvent);
+      break;
+    case "route":
+      handlers.onRoute?.(data as AskRouteEvent);
       break;
     case "eval":
       handlers.onEval?.(data as AskEvalEvent);
@@ -336,6 +348,12 @@ export async function exportDecisionTracePdf(payload: DecisionTraceExport): Prom
   if (!res.ok) {
     throw await responseError(res);
   }
+  return res.blob();
+}
+
+export async function exportCasePdf(id: string): Promise<Blob> {
+  const res = await fetch(`${API_BASE}/cases/${encodeURIComponent(id)}/report.pdf`, { headers: await authorizationHeaders() });
+  if (!res.ok) throw await responseError(res);
   return res.blob();
 }
 
