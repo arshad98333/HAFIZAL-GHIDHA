@@ -18,6 +18,9 @@ dist/
 .mypy_cache/
 .ruff_cache/
 .cache/agentic-evals/
+.baseline/
+out/
+out-old/
 .coverage
 .coverage.*
 htmlcov/

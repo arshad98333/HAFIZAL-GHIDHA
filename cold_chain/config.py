@@ -10,9 +10,9 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import Field, ValidationError
+from pydantic import Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _REQUIRED_FIELD_TO_ALIAS = {
@@ -74,6 +74,8 @@ class Settings(BaseSettings):
 
     # -- Azure OpenAI (gpt-5.4-mini) -------------------------------------------
     azure_endpoint: str = Field(..., alias="AZURE_OPENAI_ENDPOINT")
+    azure_api_key: SecretStr | None = Field(None, alias="AZURE_OPENAI_API_KEY")
+    advisory_provider: Literal["k2", "azure"] = Field("k2", alias="ADVISORY_PROVIDER")
     azure_deployment: str = Field("gpt-5.4-mini", alias="AZURE_OPENAI_DEPLOYMENT")
     azure_embedding_deployment: str = Field("text-embedding-3-small", alias="AZURE_OPENAI_EMBEDDING_DEPLOYMENT")
     azure_api_version: str = Field("2024-10-01-preview", alias="AZURE_OPENAI_API_VERSION")

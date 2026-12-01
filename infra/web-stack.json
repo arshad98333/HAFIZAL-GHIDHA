@@ -21,6 +21,11 @@
       "metadata": { "description": "Container image for FastAPI, e.g. ghcr.io/owner/repo-api:latest" }
     },
     "mongodbUri": { "type": "securestring" },
+    "apiAccessToken": { "type": "securestring", "minLength": 32 },
+    "apiAdminToken": { "type": "securestring", "minLength": 32 },
+    "apiCorsOrigins": { "type": "array", "minLength": 1 },
+    "azureOpenAiKey": { "type": "securestring", "defaultValue": "" },
+    "advisoryProvider": { "type": "string", "defaultValue": "k2", "allowedValues": ["k2", "azure"] },
     "azureOpenAiEndpoint": { "type": "string" },
     "foundryProjectEndpoint": { "type": "string" },
     "foundryComputeCluster": { "type": "string" },
@@ -77,6 +82,9 @@
             "transport": "auto"
           },
           "secrets": [
+            { "name": "api-access-token", "value": "[parameters('apiAccessToken')]" },
+            { "name": "api-admin-token", "value": "[parameters('apiAdminToken')]" },
+            { "name": "azure-openai-key", "value": "[parameters('azureOpenAiKey')]" },
             {
               "name": "mongodb-uri",
               "value": "[parameters('mongodbUri')]"
@@ -100,6 +108,11 @@
               "image": "[parameters('apiImage')]",
               "resources": { "cpu": 0.5, "memory": "1Gi" },
               "env": [
+                { "name": "API_ACCESS_TOKEN", "secretRef": "api-access-token" },
+                { "name": "API_ADMIN_TOKEN", "secretRef": "api-admin-token" },
+                { "name": "API_CORS_ORIGINS", "value": "[string(parameters('apiCorsOrigins'))]" },
+                { "name": "AZURE_OPENAI_API_KEY", "secretRef": "azure-openai-key" },
+                { "name": "ADVISORY_PROVIDER", "value": "[parameters('advisoryProvider')]" },
                 { "name": "MONGODB_URI", "secretRef": "mongodb-uri" },
                 { "name": "AZURE_OPENAI_ENDPOINT", "value": "[parameters('azureOpenAiEndpoint')]" },
                 { "name": "FOUNDRY_PROJECT_ENDPOINT", "value": "[parameters('foundryProjectEndpoint')]" },

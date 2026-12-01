@@ -74,6 +74,7 @@ class K2Client:
 
     def __init__(self, settings: Settings):
         self._settings = settings
+        self.model_name = settings.k2_model
         self._enabled = bool(settings.k2_api_key)
         self._sem = asyncio.Semaphore(max(1, settings.k2_max_concurrency))
         self._client: httpx.AsyncClient | None = None

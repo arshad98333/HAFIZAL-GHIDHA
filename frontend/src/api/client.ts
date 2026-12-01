@@ -114,6 +114,7 @@ export const api = {
 // -- compliance Q&A chat (SSE) ---------------------------------------------- //
 
 export type AskContextEvent = {
+  model?: string;
   jurisdiction: string | null;
   product: string | null;
   requested_product: string | null;

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
+from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,12 +20,21 @@ from cold_chain.api.security import (
 
 def create_app() -> FastAPI:
     settings = ApiSettings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        yield
+        client = getattr(app.state, "azure_advisory", None)
+        if client:
+            await client.aclose()
+
     app = FastAPI(
         title="GCC Cold-Chain Pipeline API",
         description="HTTP API for wave planning, generation, Gate A/B evaluation, and corpus reads.",
         version="1.0.0",
         docs_url="/docs",
         redoc_url="/redoc",
+        lifespan=lifespan,
     )
     app.add_middleware(
         CORSMiddleware,

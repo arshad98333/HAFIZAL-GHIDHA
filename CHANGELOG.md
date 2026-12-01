@@ -13,6 +13,9 @@ All notable changes to this project are documented here. Format follows
 
 ### Fixed
 
+- Arabic retrieval normalizes spelling, diacritics and Arabic digits and maps domain terms to the reference-pack vocabulary. All six bilingual probes pass.
+- Web deployment now validates the main branch, uses scoped OIDC and immutable ACR images, and verifies the new API revision before publishing the UI. Invalid workflow definitions and duplicate benchmark triggers are corrected.
+- Advisory calls support the configured Azure model. Infrastructure now includes API credentials and explicit CORS origins; the API build excludes development artifacts.
 - Invalid sampling intervals and negative production ages now abstain; non-finite temperatures count as missing sensor evidence (rules version 1.1.1).
 - Ask PDF export now accepts unspecified product and jurisdiction selections.
 

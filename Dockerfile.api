@@ -9,7 +9,6 @@ COPY cold_chain/ cold_chain/
 COPY training/ training/
 COPY gcc_food_law_json/ gcc_food_law_json/
 COPY guardrails/ guardrails/
-COPY scripts/ scripts/
 
 ENV PYTHONUNBUFFERED=1
 RUN useradd --create-home --uid 1000 pipeline

@@ -7,7 +7,7 @@
 #     .\deploy.ps1
 #
 # What it does, in order:
-#   1. Commits any local changes and pushes them to GitHub (main branch).
+#   1. Pushes reviewed, committed changes to GitHub (main branch).
 #   2. Deploys the API to Azure Container Apps (image rebuilt in Azure
 #      Container Registry -- no local Docker required) and the UI to
 #      Azure Static Web Apps.
@@ -83,27 +83,14 @@ if ($SkipGitHub) {
 
     $branch = (git rev-parse --abbrev-ref HEAD 2>$null).Trim()
     if ($branch -ne "main") {
-        Write-Host "Current branch is '$branch', not 'main'. Deploying from 'main' only -- switch first if this is unexpected." -ForegroundColor Yellow
+        throw "Deployment requires main. Merge the reviewed pull request before deploying."
     }
 
     Invoke-Git @("fetch", "origin") | Out-Null
 
     $changes = git status --porcelain
     if ($changes) {
-        Write-Host "Local changes found:"
-        git status --short | ForEach-Object { Write-Host "  $_" }
-
-        $exit = Invoke-Git @("add", "-A")
-        if ($exit -ne 0) { Write-Error "git add failed:`n$script:LastGitOutput" }
-
-        if (-not $Message) {
-            $Message = "Update from local dev machine ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
-        }
-        $exit = Invoke-Git @("commit", "-m", $Message)
-        if ($exit -ne 0) { Write-Error "git commit failed:`n$script:LastGitOutput" }
-        Write-Host "Committed: $Message"
-    } else {
-        Write-Host "No local changes to commit."
+        throw "Review and commit local changes before deployment. This script never stages files automatically."
     }
 
     # -u/--set-upstream is safe to pass every time: it's a no-op once the

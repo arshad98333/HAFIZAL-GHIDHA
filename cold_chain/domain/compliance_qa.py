@@ -88,8 +88,39 @@ _STOPWORDS = {
 }
 
 
+_ARABIC_TERMS = {
+    "thaw": {"ذاب", "ذابت", "ذوبان", "اذابة", "ذائبة"},
+    "frozen": {"مجمد", "مجمدة", "مجمدات", "تجميد", "تجميدها", "تجمد"},
+    "partial": {"جزئي", "جزئيا", "جزئية"},
+    "missing": {"مفقود", "مفقودة", "مفقودات", "ناقصة"},
+    "logger": {"مسجل", "المسجل"},
+    "readings": {"قراءة", "قراءات"},
+    "sensor": {"حساس", "مستشعر"},
+    "fault": {"عطل", "خلل", "معطل"},
+    "pressure": {"ضغط", "ضغوط"},
+    "commercial": {"تجاري", "تجارية"},
+    "expiry": {"انتهاء", "منتهي", "منتهية", "صلاحية"},
+    "fish": {"سمك", "اسماك", "بحرية"},
+    "dairy": {"البان", "حليب", "لبن", "اجبان"},
+    "eggs": {"بيض"},
+}
+
+
 def _tokenize(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-zA-Z]{3,}", text.lower()) if w not in _STOPWORDS}
+    normalized = re.sub(r"[\u064b-\u065f\u0670\u0640]", "", text.lower())
+    normalized = normalized.translate(str.maketrans("أإآى٠١٢٣٤٥٦٧٨٩٫", "اااي0123456789."))
+    terms = {w for w in re.findall(r"[^\W\d_]+", normalized) if len(w) >= 3 and w not in _STOPWORDS}
+    arabic = set(terms)
+    for word in terms:
+        for prefix in ("وال", "بال", "لل", "ال", "و"):
+            if word.startswith(prefix):
+                arabic.add(word[len(prefix) :])
+    expanded = {term for term, aliases in _ARABIC_TERMS.items() if arabic & aliases}
+    if re.search(r"اع(?:يد|ادة)\s+(?:ال)?تجميد", normalized):
+        expanded.add("refreeze")
+    if re.search(r"(?<!\d)-99\.9(?!\d)", normalized):
+        expanded.add("sentinel")
+    return terms | expanded
 
 
 # Keyword hints for inferring a product from free text when it disagrees with
@@ -109,9 +140,9 @@ _PRODUCT_KEYWORDS: dict[str, tuple[str, ...]] = {
 
 
 def _infer_product(question: str) -> str | None:
-    lowered = question.lower()
+    terms = _tokenize(question)
     for prod, keywords in _PRODUCT_KEYWORDS.items():
-        if any(re.search(rf"\b{kw}\b", lowered) for kw in keywords):
+        if terms.intersection(keywords):
             return prod
     return None
 

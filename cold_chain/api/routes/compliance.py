@@ -39,6 +39,7 @@ async def _run_chain(
     yield _sse(
         "context",
         {
+            "model": getattr(client, "model_name", "scripted"),
             "jurisdiction": ctx.jurisdiction,
             "product": ctx.product,
             "requested_product": ctx.requested_product,
@@ -137,7 +138,7 @@ async def ask(
     if not client.enabled:
         raise HTTPException(
             status_code=503,
-            detail="K2 is not configured on this deployment (K2_API_KEY unset).",
+            detail="The advisory provider is not configured on this deployment.",
         )
     return StreamingResponse(
         _run_chain(req, client, book),

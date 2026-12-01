@@ -75,7 +75,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="mt-16 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
-        GCC Cold-Chain Compliance AI · GSO-aligned · {t("landing.jurisdictions")}
+        GCC Cold-Chain Advisory · {t("landing.jurisdictions")}
       </footer>
     </div>
   );

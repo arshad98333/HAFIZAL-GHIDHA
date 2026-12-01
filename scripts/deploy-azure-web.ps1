@@ -38,6 +38,8 @@ $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
 function Get-DotEnvValue([string]$Key) {
+    $configuredValue = [Environment]::GetEnvironmentVariable($Key)
+    if ($configuredValue) { return $configuredValue }
     $line = Get-Content (Join-Path $Root ".env") -ErrorAction SilentlyContinue |
         Where-Object { $_ -match "^\s*$Key\s*=" } |
         Select-Object -First 1
@@ -165,10 +167,24 @@ $k2ApiKey = Get-DotEnvValue "K2_API_KEY"
 if (-not $k2ApiKey) { $k2ApiKey = "" }
 $k2BaseUrl = Get-DotEnvValue "K2_BASE_URL"
 if (-not $k2BaseUrl) { $k2BaseUrl = "https://api.k2think.ai/v1" }
+$apiAccessToken = Get-DotEnvValue "API_ACCESS_TOKEN"
+$apiAdminToken = Get-DotEnvValue "API_ADMIN_TOKEN"
+$apiCorsJson = Get-DotEnvValue "API_CORS_ORIGINS"
+$advisoryProvider = Get-DotEnvValue "ADVISORY_PROVIDER"
+if (-not $advisoryProvider) { $advisoryProvider = "k2" }
+$azureOpenAiKey = Get-DotEnvValue "AZURE_OPENAI_API_KEY"
+if (-not $azureOpenAiKey) { $azureOpenAiKey = "" }
+if ($apiAccessToken.Length -lt 32 -or $apiAdminToken.Length -lt 32 -or $apiAccessToken -eq $apiAdminToken) {
+    throw 'Set distinct API_ACCESS_TOKEN and API_ADMIN_TOKEN values of at least 32 characters before deployment.'
+}
+if (-not $apiCorsJson) { throw 'Set API_CORS_ORIGINS to a JSON array containing the exact frontend origin.' }
+$apiCorsOrigins = @($apiCorsJson | ConvertFrom-Json)
+if ($apiCorsOrigins.Count -eq 0) { throw 'API_CORS_ORIGINS cannot be empty for the web deployment.' }
+if ($advisoryProvider -eq "azure" -and -not $azureOpenAiKey) { throw 'AZURE_OPENAI_API_KEY is required for Azure advisory answers.' }
 
 if (-not $mongodbUri) { Write-Error 'MONGODB_URI missing in .env' }
 if (-not $openAiEndpoint) { Write-Error 'AZURE_OPENAI_ENDPOINT missing in .env' }
-if (-not $k2ApiKey) { Write-Host 'Warning: K2_API_KEY missing in .env -- the compliance Ask chat and LiveOps narration will return 503 on this deployment.' -ForegroundColor Yellow }
+if ($advisoryProvider -eq "k2" -and -not $k2ApiKey) { throw 'K2_API_KEY is required when ADVISORY_PROVIDER=k2.' }
 
 $acrServer = ""
 $acrUsername = ""
@@ -276,6 +292,11 @@ $paramValues = @{
     trainingRegion         = $trainingRegion
     k2ApiKey               = $k2ApiKey
     k2BaseUrl              = $k2BaseUrl
+    apiAccessToken         = $apiAccessToken
+    apiAdminToken          = $apiAdminToken
+    apiCorsOrigins        = $apiCorsOrigins
+    azureOpenAiKey         = $azureOpenAiKey
+    advisoryProvider      = $advisoryProvider
     acrServer              = $acrServer
     acrUsername            = $acrUsername
     acrPassword            = $acrPassword

@@ -1,182 +1,122 @@
 name: Deploy Web + API
 
-# Manual deploy: builds API image, updates Container App, builds frontend with live API URL,
-# deploys to Azure Static Web Apps.
-#
-# GitHub secrets: AZURE_STATIC_WEB_APPS_API_TOKEN, MONGODB_URI (provision only)
-# GitHub vars: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
-#   AZURE_RESOURCE_GROUP, AZURE_API_APP_NAME, AZURE_STATIC_WEB_APP_NAME,
-#   AZURE_OPENAI_ENDPOINT, FOUNDRY_*, TRAINING_REGION, VITE_API_BASE_URL (fallback)
-
 on:
   workflow_dispatch:
-    inputs:
-      provision:
-        description: "Provision infra (first deploy only)"
-        type: boolean
-        default: false
-  push:
-    branches: [main]
-    paths:
-      - "frontend/**"
-      - "cold_chain/api/**"
-      - "Dockerfile.api"
-      - "infra/web-stack.json"
-      - ".github/workflows/deploy-web.yml"
 
 permissions:
   contents: read
-  packages: write
-  id-token: write
 
-env:
-  REGISTRY: ghcr.io
-  API_IMAGE_NAME: ${{ github.repository }}-api
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
 
 jobs:
-  build-api:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    outputs:
-      image: ${{ steps.meta.outputs.image }}
+  validate:
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+      - name: Require the main branch
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/setup-python@v5
         with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - id: meta
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest --ignore=tests/integration -q
+      - name: Verify the release gate
+        run: python -m evals.benchmark --output benchmarks/deploy --release-gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployment-evaluation
+          path: benchmarks/deploy/
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
+      AZURE_API_APP_NAME: ${{ vars.AZURE_API_APP_NAME }}
+      AZURE_STATIC_WEB_APP_NAME: ${{ vars.AZURE_STATIC_WEB_APP_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deployment configuration
         run: |
-          IMAGE="${REGISTRY}/${API_IMAGE_NAME,,}"
-          TAG="${GITHUB_SHA::12}"
-          docker build -f Dockerfile.api -t "${IMAGE}:${TAG}" -t "${IMAGE}:latest" .
-          docker push "${IMAGE}:${TAG}"
-          docker push "${IMAGE}:latest"
-          echo "image=${IMAGE}:${TAG}" >> "$GITHUB_OUTPUT"
-
-  provision-infra:
-    if: github.event_name == 'workflow_dispatch' && inputs.provision && vars.AZURE_CLIENT_ID != ''
-    runs-on: ubuntu-latest
-    needs: build-api
-    environment: production
-    steps:
-      - uses: actions/checkout@v4
+          test -n "$AZURE_RESOURCE_GROUP"
+          test -n "$AZURE_ACR_NAME"
+          test -n "$AZURE_API_APP_NAME"
+          test -n "$AZURE_STATIC_WEB_APP_NAME"
       - uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - uses: azure/CLI@v2
-        with:
-          inlineScript: |
-            az deployment group create \
-              --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-              --template-file infra/web-stack.json \
-              --parameters \
-                apiAppName="${{ vars.AZURE_API_APP_NAME }}" \
-                staticWebAppName="${{ vars.AZURE_STATIC_WEB_APP_NAME }}" \
-                apiImage="${{ needs.build-api.outputs.image }}" \
-                mongodbUri="${{ secrets.MONGODB_URI }}" \
-                azureOpenAiEndpoint="${{ vars.AZURE_OPENAI_ENDPOINT }}" \
-                foundryProjectEndpoint="${{ vars.FOUNDRY_PROJECT_ENDPOINT }}" \
-                foundryComputeCluster="${{ vars.FOUNDRY_COMPUTE_CLUSTER }}" \
-                foundryBaseModel="${{ vars.FOUNDRY_BASE_MODEL }}" \
-                trainingRegion="${{ vars.TRAINING_REGION }}"
-
-  deploy-api:
-    if: github.event_name == 'workflow_dispatch' && vars.AZURE_CLIENT_ID != ''
-    runs-on: ubuntu-latest
-    needs: build-api
-    environment: production
-    outputs:
-      api_fqdn: ${{ steps.fqdn.outputs.fqdn }}
-      api_url: ${{ steps.fqdn.outputs.url }}
-    steps:
-      - uses: azure/login@v2
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - uses: azure/CLI@v2
-        with:
-          inlineScript: |
-            az containerapp update \
-              --name "${{ vars.AZURE_API_APP_NAME }}" \
-              --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-              --image "${{ needs.build-api.outputs.image }}"
-      - id: fqdn
-        uses: azure/CLI@v2
-        with:
-          inlineScript: |
-            FQDN=$(az containerapp show \
-              --name "${{ vars.AZURE_API_APP_NAME }}" \
-              --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
-              --query "properties.configuration.ingress.fqdn" -o tsv)
-            echo "fqdn=${FQDN}" >> "$GITHUB_OUTPUT"
-            echo "url=https://${FQDN}" >> "$GITHUB_OUTPUT"
-
-  build-frontend:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    needs: deploy-api
-    steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: '20'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Resolve API base URL
-        id: api
+      - name: Resolve existing services
+        id: services
         run: |
-          if [ -n "${{ needs.deploy-api.outputs.api_url }}" ]; then
-            echo "base=${{ needs.deploy-api.outputs.api_url }}" >> "$GITHUB_OUTPUT"
-          elif [ -n "${{ vars.VITE_API_BASE_URL }}" ]; then
-            echo "base=${{ vars.VITE_API_BASE_URL }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "base=/api" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Install and build
+          API_HOST=$(az containerapp show -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_API_APP_NAME" --query properties.configuration.ingress.fqdn -o tsv)
+          UI_HOST=$(az staticwebapp show -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_STATIC_WEB_APP_NAME" --query defaultHostname -o tsv)
+          test -n "$API_HOST" && test -n "$UI_HOST"
+          echo "api=https://$API_HOST" >> "$GITHUB_OUTPUT"
+          echo "ui=https://$UI_HOST" >> "$GITHUB_OUTPUT"
+      - name: Build frontend from the lockfile
         working-directory: frontend
         env:
-          VITE_API_BASE_URL: ${{ steps.api.outputs.base }}
+          VITE_API_BASE_URL: ${{ steps.services.outputs.api }}
         run: |
-          npm ci 2>/dev/null || npm install
+          npm ci
+          npm run typecheck
           npm run build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: frontend-dist
-          path: frontend/dist
-
-  deploy-frontend:
-    if: github.event_name == 'workflow_dispatch' && secrets.AZURE_STATIC_WEB_APPS_API_TOKEN != ''
-    runs-on: ubuntu-latest
-    needs: build-frontend
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: frontend-dist
-          path: frontend/dist
+      - name: Build immutable API image and update the existing app
+        run: |
+          TAG="${GITHUB_SHA::12}"
+          REVISION="$TAG-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          SERVER=$(az acr show -n "$AZURE_ACR_NAME" --query loginServer -o tsv)
+          az acr build --registry "$AZURE_ACR_NAME" --image "api:$TAG" --file Dockerfile.api . --no-logs
+          az containerapp update -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_API_APP_NAME" --image "$SERVER/api:$TAG" --revision-suffix "$REVISION" --output none
+          for attempt in $(seq 1 24); do
+            READY=$(az containerapp show -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_API_APP_NAME" --query properties.latestReadyRevisionName -o tsv)
+            if [ "$READY" = "$AZURE_API_APP_NAME--$REVISION" ]; then break; fi
+            sleep 5
+          done
+          test "$READY" = "$AZURE_API_APP_NAME--$REVISION"
+      - name: Verify API readiness
+        env:
+          API_URL: ${{ steps.services.outputs.api }}
+        run: |
+          curl --fail --retry 12 --retry-delay 10 --retry-all-errors --max-time 20 "$API_URL/health"
+          curl --fail --retry 6 --retry-delay 10 --retry-all-errors --max-time 20 "$API_URL/ready"
+      - name: Obtain Static Web Apps deployment token
+        id: swa
+        run: |
+          TOKEN=$(az staticwebapp secrets list -g "$AZURE_RESOURCE_GROUP" -n "$AZURE_STATIC_WEB_APP_NAME" --query properties.apiKey -o tsv)
+          test -n "$TOKEN"
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
       - uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          azure_static_web_apps_api_token: ${{ steps.swa.outputs.token }}
           action: upload
           app_location: frontend/dist
-          output_location: ""
+          output_location: ''
           skip_app_build: true
-
-  frontend-ci:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - working-directory: frontend
+          skip_api_build: true
+          production_branch: main
+      - name: Verify published UI
+        env:
+          UI_URL: ${{ steps.services.outputs.ui }}
         run: |
-          npm install
-          npm run lint
-          npm run build
+          curl --fail --retry 6 --retry-delay 10 --retry-all-errors --max-time 20 "$UI_URL/"
+          echo "API and UI deployed from $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "$UI_URL" >> "$GITHUB_STEP_SUMMARY"

@@ -193,7 +193,7 @@ async def narrate(
     if not client.enabled:
         raise HTTPException(
             status_code=503,
-            detail="K2 is not configured on this deployment (K2_API_KEY unset).",
+            detail="The advisory provider is not configured on this deployment.",
         )
     return StreamingResponse(
         _run_narration(req, client, book),

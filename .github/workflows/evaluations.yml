@@ -3,7 +3,7 @@ name: Golden evaluations and benchmarks
 on:
   pull_request:
   push:
-    branches: [main, 'codex/**']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the source used for the historical AI baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 2f26f55fb2ca50650f9f990bcbe3ae9d3730ef3d
+          path: .baseline
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,7 +31,7 @@ jobs:
       - name: Verify public dataset checksums (no model credentials)
         run: python -m evals.agentic.datasets
       - name: Replay committed scores against independent upstream metrics
-        run: python scripts/verify_agentic_artifacts.py benchmarks/agentic/2026-11-30
+        run: python scripts/verify_agentic_artifacts.py benchmarks/agentic/2026-11-30 --source-root .baseline
 
   golden:
     runs-on: ubuntu-24.04

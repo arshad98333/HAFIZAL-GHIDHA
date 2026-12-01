@@ -1,5 +1,7 @@
 # Evaluation contract and release evidence
 
+**Repair update, 2026-12-01:** Arabic retrieval now passes 3/3 probes, alongside 3/3 English probes and all 5,760 simulation cases. The original report below remains historical evidence. The repaired application has 601 passing offline tests and 12 passing browser journeys; the AI benchmark remains tied to its original measured revision.
+
 The product is a GCC cold-chain simulator and advisory QA assistant. Its useful outcome is a traceable assessment that preserves evidence, abstains when evidence is invalid, and leaves shipment authorization to a qualified officer. A working demo, a passing test suite and a verified citation identifier each prove different things.
 
 This evaluation targets the **current local application**, including the pre-existing unpublished hardening changes. The original checkout is preserved. Results record its Git base, dirty status, dependency versions, engine hash and SHA-256 manifest. This work does not claim affiliation with, or endorsement by, Hub71.

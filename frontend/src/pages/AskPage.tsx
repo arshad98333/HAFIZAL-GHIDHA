@@ -298,7 +298,7 @@ function ChatTurnCard({
     // The final_synthesis step's raw output IS the final answer -- once
     // turn.final is set, that text is already shown prominently in the
     // Answer card below, so expanding this step here would just duplicate
-    // it verbatim. Steps 1-3 (the actual reasoning trail) stay expandable.
+    // it verbatim.
     if (stepId === "final_synthesis" && turn.final) return;
     onToggleStep(turn.id, { expandedStep: turn.expandedStep === stepId ? null : stepId });
   };
@@ -348,6 +348,7 @@ function ChatTurnCard({
           {turn.context && (
             <span className="text-[11px] text-slate-500">
               {t("ask.groundedIn")} {turn.context.matched_rule_ids.length} {t("ask.rulesMatched")}
+              {turn.context.model ? ` · ${turn.context.model}` : ""}
               {!turn.context.has_citation && turn.context.jurisdiction ? ` · ${t("ask.noCitation")}` : ""}
             </span>
           )}

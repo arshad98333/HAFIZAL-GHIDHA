@@ -9,6 +9,14 @@ on:
     - cron: "0 6 * * 1"
 
 jobs:
+  workflows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -shellcheck= -pyflakes=
+
   check:
     runs-on: ubuntu-latest
     strategy:

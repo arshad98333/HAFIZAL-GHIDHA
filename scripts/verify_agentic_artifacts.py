@@ -10,12 +10,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from evals.agentic.datasets import CACHE, load_cases, sha256
-from evals.agentic.run import source_snapshot, summarize, write_json
+from evals.agentic.datasets import CACHE, ROOT, load_cases, sha256
+from evals.agentic.run import summarize, write_json
 from evals.agentic.scoring import bfcl_score, hotpot_score
 
 
-def verify(directory):
+def verify(directory, source_root=None):
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     result = json.loads((directory / "results.json").read_text(encoding="utf-8"))
@@ -26,8 +26,11 @@ def verify(directory):
     assert sha256(raw) == result["cases_sha256"]
     assert len(rows) == result["recorded"] == result["scheduled"]
     assert len({r["key"] for r in rows}) == len(rows)
-    current = source_snapshot()
-    assert all(current.get(path) == digest for path, digest in spec["sources"].items()), "Evaluated source differs"
+    source_root = Path(source_root) if source_root else ROOT
+    assert all(
+        sha256((source_root / path).read_bytes().replace(b"\r\n", b"\n")) == digest
+        for path, digest in spec["sources"].items()
+    ), "Evaluated source differs"
     assert summarize(rows) == result["summaries"], "Summary drift"
     hotpot, simple, irrelevant = load_cases(spec["hotpot"], spec["bfcl_each"], spec["seed"])
     hotpot = {c["id"]: c for c in hotpot}
@@ -108,4 +111,6 @@ def verify(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory")
-    verify(parser.parse_args().directory)
+    parser.add_argument("--source-root", help="Checkout of the original evaluated revision for historical replay")
+    args = parser.parse_args()
+    verify(args.directory, args.source_root)
