@@ -1,5 +1,30 @@
 # Human and agent identity
 
+## Public demonstration
+
+The deployed demo starts access automatically. `PUBLIC_DEMO_ENABLED=true` enables
+`POST /auth/demo-session` in legacy mode. The server issues one-hour, HS256-signed
+visitor credentials using a purpose-specific key derived from `API_ACCESS_TOKEN`.
+The shared credential stays on the server. The browser keeps its visitor token in
+memory and renews it on use near expiry; refreshing or an hour without use starts
+a new visit. Demo cases belong to that visit and cannot be read by other visitors.
+
+Demo permissions cover questions, scenario explanations, draft cases and advisory
+PDFs. Demo users cannot confirm evidence, approve, override, sign off, read the
+review queue or access internal operations. All visitors share the `public-demo`
+minute and daily token budget keys; minting a new session does not reset them.
+The daily reservation is atomic in MongoDB across replicas. The minute limiter
+remains per replica. Public demo access does not establish a named identity or
+customer isolation. Use synthetic data only.
+
+The deployment workflow reads the GitHub variable `PUBLIC_DEMO_ENABLED`, which
+defaults to `false`. Set it to `false` and redeploy to disable both issuance and
+existing visitor tokens. Switching to Auth0 mode also disables demo access.
+Direct legacy API clients can still supply their private tokens; the website has
+no manual token form. No frontend environment variable may contain those secrets.
+
+## Named people and agents
+
 The browser and agents use separate Auth0 applications. FastAPI accepts API access
 tokens signed with RS256 by the configured tenant; it checks the issuer, audience,
 expiry, issued-at time, subject and endpoint permission. ID tokens are not API

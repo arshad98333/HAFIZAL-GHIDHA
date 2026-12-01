@@ -96,7 +96,7 @@ export function ArchitecturePage() {
     </section>
     <aside className="border-t border-slate-300 pt-7 text-sm leading-relaxed text-slate-600">
       <h2 className="text-lg font-semibold text-gcc-navy">Before real shipment use</h2>
-      <p className="mt-2 max-w-3xl">Approve the rules, improve evidence quality, connect trusted shipment readings and make record storage reliable. {session.mode === "auth0" ? "This deployment has Auth0 sign-in configured." : session.mode === "legacy" ? "This deployment uses shared access tokens; individual Auth0 sign-in still needs activation." : "Sign-in configuration has not been confirmed."}</p>
+      <p className="mt-2 max-w-3xl">Approve the rules, improve evidence quality, connect trusted shipment readings and make record storage reliable. {session.mode === "auth0" ? "This deployment has Auth0 sign-in configured." : session.mode === "demo" ? "Demo access starts automatically. Named human approvals still need Auth0 activation." : "Sign-in configuration has not been confirmed."}</p>
       <div className="mt-4 flex flex-wrap gap-5 font-semibold text-gcc-teal">
         <Link to="/workspaces" className="underline underline-offset-4">Team access</Link>
         <a href={`${repository}/blob/main/docs/architecture.md`} className="underline underline-offset-4">Engineering details</a>

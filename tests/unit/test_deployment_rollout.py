@@ -88,6 +88,7 @@ def test_current_azure_schema_and_failure_boundaries(monkeypatch, failure):
             assert args[args.index("--url") + 1].endswith("api-version=2025-01-01")
             payload = json.loads(Path(args[args.index("--body") + 1][1:]).read_text())
             template = payload["properties"]["template"]
+            assert {"name": "PUBLIC_DEMO_ENABLED", "value": "true"} in template["containers"][0]["env"]
             assert template["scale"] == {"cooldownPeriod": 300, "pollingInterval": 30}
             assert all(
                 probe["failureThreshold"] <= 10 and probe["httpGet"]["port"] == 8080
@@ -104,7 +105,7 @@ def test_current_azure_schema_and_failure_boundaries(monkeypatch, failure):
     monkeypatch.setattr(rollout, "az", az)
     monkeypatch.setattr(rollout, "healthy", lambda url, **kwargs: url == "https://candidate.example")
     with pytest.raises(subprocess.CalledProcessError if failure == "create" else RuntimeError) as error:
-        rollout.deploy("group", "api", "image", "new")
+        rollout.deploy("group", "api", "image", "new", public_demo="true")
     if failure == "create":
         assert error.value is creation_error
         assert traffic == [("api--old=100",)]

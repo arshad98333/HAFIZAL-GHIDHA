@@ -14,12 +14,13 @@ from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from starlette.responses import JSONResponse
 
+from cold_chain.api import demo
 from cold_chain.api.auth0 import Principal
 
 bearer_scheme = HTTPBearer(
     auto_error=False,
     scheme_name="AccessToken",
-    description="Auth0 API access token; endpoint permissions are enforced by the server.",
+    description="API access token from Auth0 or /auth/demo-session; the server enforces endpoint permissions.",
 )
 
 
@@ -27,6 +28,7 @@ class ApiSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", populate_by_name=True)
 
     auth_mode: Literal["legacy", "auth0"] = Field("legacy", alias="AUTH_MODE")
+    public_demo_enabled: bool = Field(False, alias="PUBLIC_DEMO_ENABLED")
     auth0_domain: str = Field("", alias="AUTH0_DOMAIN")
     auth0_audience: str = Field("", alias="AUTH0_AUDIENCE")
     auth0_spa_client_id: str = Field("", alias="AUTH0_SPA_CLIENT_ID")
@@ -99,6 +101,8 @@ async def authenticate(
             principal = Principal(
                 "legacy-reader", "legacy", frozenset({"ask:compliance", "explain:scenarios", "export:reports"})
             )
+        elif demo.enabled(settings):
+            principal = demo.verify(settings, supplied)
         else:
             raise HTTPException(401, "Invalid credentials.", headers={"WWW-Authenticate": "Bearer"})
     request.state.principal = principal
@@ -119,9 +123,13 @@ async def _authorize(request: Request, *, permission: str) -> None:
         raise HTTPException(403, "Your account does not have permission for this action.")
 
 
-def _check_paid_request(request: Request) -> float:
+def budget_subject(request: Request) -> str:
     principal = request.state.principal
-    recent = request.app.state.paid_requests[principal.subject]
+    return "public-demo" if principal.actor_type == "demo" else principal.subject
+
+
+def _check_paid_request(request: Request) -> float:
+    recent = request.app.state.paid_requests[budget_subject(request)]
     now = time.monotonic()
     while recent and recent[0] <= now - 60:
         recent.popleft()
@@ -132,7 +140,7 @@ def _check_paid_request(request: Request) -> float:
 
 def _admit_paid_request(request: Request) -> float:
     now = _check_paid_request(request)
-    request.app.state.paid_requests[request.state.principal.subject].append(now)
+    request.app.state.paid_requests[budget_subject(request)].append(now)
     return now
 
 
@@ -140,10 +148,10 @@ async def admit_ai_request(request: Request, book, reservation: int = 100_000) -
     ticket = _admit_paid_request(request)
     try:
         await book.reserve_api_tokens(
-            request.state.principal.subject, reservation, request.app.state.api_settings.daily_token_budget
+            budget_subject(request), reservation, request.app.state.api_settings.daily_token_budget
         )
     except Exception:
-        recent = request.app.state.paid_requests[request.state.principal.subject]
+        recent = request.app.state.paid_requests[budget_subject(request)]
         if ticket in recent:
             recent.remove(ticket)
         raise

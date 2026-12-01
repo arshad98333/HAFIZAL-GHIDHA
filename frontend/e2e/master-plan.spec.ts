@@ -26,8 +26,7 @@ for (const language of ["en", "ar"] as const) {
 
   test(`${language}: a case is saved with a mandatory human checkpoint`, async ({ page }) => {
     await page.goto("/cases");
-    await page.getByLabel("Access token").fill("eval-reader-token-local-only-0000000000");
-    await page.getByRole("button", { name: "Use token", exact: true }).click();
+    await expect(page.getByLabel("Access token")).toHaveCount(0);
     if (language === "ar") await page.getByRole("button", { name: "عربي", exact: true }).click();
     await page.getByLabel(language === "ar" ? "درجات الحرارة، مفصولة بفواصل" : "Temperatures, separated by commas").fill(language === "ar" ? "3، 3.5، 4" : "3, 3.5, 4");
     await page.getByLabel(language === "ar" ? "أيام منذ الإنتاج" : "Days since production").fill("1");

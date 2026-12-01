@@ -7,13 +7,13 @@ Cold-chain decision support for Gulf food quality teams. Practise a shipment rev
 ## Use it
 
 1. **Simulate a shipment.** Choose a food, country and fault. Inspect the temperatures, missing evidence and rule-based assessment. No sign-in or model key needed.
-2. **Ask for advice.** With authorised access, describe a concern and review the cited rules. Download a report for your quality team.
+2. **Ask for advice.** Demo access starts automatically. Describe a concern, review the cited rules and download an advisory report.
 3. **Repeat a training case.** Keep the same settings and seed to reproduce a result.
-4. **Open a saved case.** Enter readings or paste a transcript. Review the calculated assessment and bilingual draft. Named human approval requires the selected Auth0 tenant to be activated; shared tokens cannot approve.
+4. **Open a draft case.** Enter readings or paste a transcript. Review the calculated assessment and bilingual draft. Demo cases are private to the current visit; refreshing starts a new visit. Named human approval requires Auth0 activation.
 
 Warehouse officers, transport supervisors, importers and training teams can use these flows. Python rules calculate practice outcomes; AI explains saved references. A qualified officer remains responsible for real shipment decisions.
 
-This is a deployed portfolio application using synthetic shipments. Individual Auth0 sign-in and machine access are implemented but need tenant activation; the live app currently uses shared access tokens. Real sensor ingestion and model training are not implemented.
+This is a deployed portfolio application using synthetic shipments. Visitors receive limited, short-lived demo access without entering a token. Individual Auth0 sign-in and machine access need tenant activation. Real sensor ingestion and model training are not implemented.
 
 ## Measured results
 
@@ -55,6 +55,8 @@ npm run dev
 ```
 
 Open [localhost:5173](http://localhost:5173). Simulation uses the bundled rules. Advice also needs MongoDB, a model provider and access credentials. [Development guide](CONTRIBUTING.md) includes Windows setup, tests and contribution rules; [Auth0 setup](docs/AUTH0.md) covers people and automated assistants.
+
+For automatic local demo access, set `PUBLIC_DEMO_ENABLED=true` and a private `API_ACCESS_TOKEN` in the server's `.env`. Keep both model keys and the shared access token out of frontend configuration.
 
 ## Impact to measure
 

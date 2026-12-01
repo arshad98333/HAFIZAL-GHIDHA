@@ -101,3 +101,22 @@ test("configuration failure does not expose a legacy login fallback", async ({ p
     await expect(button).toBeDisabled();
   }
 });
+
+test("demo access failure stays closed and retry restores access without a token field", async ({ page }) => {
+  await page.route("**/api/auth/demo-session", route => route.fulfill({ status: 503, json: { detail: "Unavailable" } }));
+  await page.goto("/ask");
+  await expect(page.getByRole("alert")).toContainText("Demo access is temporarily unavailable");
+  await expect(page.locator("main textarea")).toHaveCount(0);
+  await expect(page.getByLabel("Access token")).toHaveCount(0);
+  await page.unroute("**/api/auth/demo-session");
+  await page.getByRole("button", { name: "Retry", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Your question", exact: true })).toBeVisible();
+});
+
+test("demo disabled requires configured access and has no manual secret field", async ({ page }) => {
+  await page.route("**/api/auth/config", route => route.fulfill({ json: { mode: "legacy", public_demo: false } }));
+  await page.goto("/ask");
+  await expect(page.getByText("Demo access is not enabled on this deployment.")).toBeVisible();
+  await expect(page.locator("main textarea")).toHaveCount(0);
+  await expect(page.getByLabel("Access token")).toHaveCount(0);
+});

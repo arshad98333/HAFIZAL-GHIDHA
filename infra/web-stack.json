@@ -87,6 +87,10 @@
     "azureStrongDeployment": {
       "type": "string",
       "defaultValue": "gpt-5.5"
+    },
+    "publicDemoEnabled": {
+      "type": "bool",
+      "defaultValue": false
     }
   },
   "variables": {
@@ -223,6 +227,10 @@
                 {
                   "name": "AZURE_OPENAI_STRONG_DEPLOYMENT",
                   "value": "[parameters('azureStrongDeployment')]"
+                },
+                {
+                  "name": "PUBLIC_DEMO_ENABLED",
+                  "value": "[string(parameters('publicDemoEnabled'))]"
                 }
               ],
               "probes": [

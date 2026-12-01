@@ -16,8 +16,8 @@ export function WorkspacesPage() {
   usePageMeta("Roles and workspaces | GCC Cold-Chain", "Access for quality, transport, food businesses and training teams.");
   return <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
     <h1 className="text-3xl font-semibold text-gcc-navy sm:text-4xl">{lang === "ar" ? "مساحات العمل والصلاحيات" : "A workspace for your responsibilities"}</h1>
-    <p className="mt-4 max-w-3xl text-lg text-slate-600">Sign in with your own account. Your administrator assigns your role; choosing a workspace here does not change your permissions.</p>
-    {session.authenticated && !session.loading && !session.identity?.workspaces.length && <p role="status" className="mt-6 rounded border border-amber-300 bg-amber-50 p-4">
+    <p className="mt-4 max-w-3xl text-lg text-slate-600">{session.mode === "demo" ? "Demo advice and draft cases are available now. Named workspaces and approvals need an administrator-assigned account." : "Sign in with your own account. Your administrator assigns your role; choosing a workspace here does not change your permissions."}</p>
+    {session.mode === "auth0" && session.authenticated && !session.loading && !session.identity?.workspaces.length && <p role="status" className="mt-6 rounded border border-amber-300 bg-amber-50 p-4">
       You are signed in, but no workspace has been assigned. Ask your tenant administrator to assign one of the roles below. The public simulator remains available.
     </p>}
     <div className="mt-10 divide-y divide-slate-300 border-y border-slate-300">

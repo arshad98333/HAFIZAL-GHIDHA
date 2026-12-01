@@ -63,6 +63,7 @@ def test_auth0_configuration_exposes_only_public_fields(auth):
         "domain": "tenant.example.auth0.com",
         "audience": AUDIENCE,
         "client_id": "public-spa-id",
+        "public_demo": False,
     }
 
 

@@ -1,17 +1,11 @@
-let accessToken = "";
 let tokenProvider: (() => Promise<string>) | null = null;
 
 export function setTokenProvider(provider: (() => Promise<string>) | null): void {
   tokenProvider = provider;
-  accessToken = "";
-}
-
-export function setAccessToken(token: string): void {
-  accessToken = token.trim();
 }
 
 async function authorizationHeaders(): Promise<Record<string, string>> {
-  const token = tokenProvider ? await tokenProvider() : accessToken;
+  const token = tokenProvider ? await tokenProvider() : "";
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 

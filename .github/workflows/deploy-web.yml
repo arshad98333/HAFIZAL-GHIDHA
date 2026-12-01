@@ -44,6 +44,7 @@ jobs:
       AZURE_ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
       AZURE_API_APP_NAME: ${{ vars.AZURE_API_APP_NAME }}
       AZURE_STATIC_WEB_APP_NAME: ${{ vars.AZURE_STATIC_WEB_APP_NAME }}
+      PUBLIC_DEMO_ENABLED: ${{ vars.PUBLIC_DEMO_ENABLED || 'false' }}
     steps:
       - uses: actions/checkout@v4
       - name: Check deployment configuration
@@ -88,7 +89,7 @@ jobs:
           SERVER=$(az acr show -n "$AZURE_ACR_NAME" --query loginServer -o tsv)
           az acr build --registry "$AZURE_ACR_NAME" --image "api:$TAG" --file Dockerfile.api . --no-logs
           python -m pip install httpx
-          python scripts/deploy_revision.py --group "$AZURE_RESOURCE_GROUP" --name "$AZURE_API_APP_NAME" --image "$SERVER/api:$TAG" --suffix "$REVISION"
+          python scripts/deploy_revision.py --group "$AZURE_RESOURCE_GROUP" --name "$AZURE_API_APP_NAME" --image "$SERVER/api:$TAG" --suffix "$REVISION" --public-demo "$PUBLIC_DEMO_ENABLED"
       - name: Verify API readiness
         env:
           API_URL: ${{ steps.services.outputs.api }}
