@@ -35,7 +35,9 @@ def deploy(group, name, image, suffix):
         raise RuntimeError("An existing ready revision is required for a reversible rollout.")
     properties = app["properties"]
     ingress = properties["configuration"]["ingress"]
-    traffic = ingress.get("traffic") or [{"revisionName": old, "weight": 100}]
+    traffic = (
+        ingress.get("traffic") if properties["configuration"].get("activeRevisionsMode") == "Multiple" else None
+    ) or [{"revisionName": old, "weight": 100}]
     weights = {
         (properties.get("latestRevisionName", old) if entry.get("latestRevision") else entry["revisionName"]): entry[
             "weight"

@@ -14,7 +14,7 @@ GitHub variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`,
 
 Container App secrets include `mongodb-uri`, `acr-password`, `api-access-token`, `api-admin-token` and the chosen provider key. Reader and operator tokens must differ and contain at least 32 characters. Set exact HTTPS frontend origins in `API_CORS_ORIGINS`. Keep tokens and client secrets out of frontend builds.
 
-The deployed advice provider is Azure: `ADVISORY_PROVIDER=azure` with `AZURE_OPENAI_API_KEY`. K2 remains selectable, but its configured hostname did not resolve in the published benchmark. Provider selection is explicit. [Auth0 setup](AUTH0.md) covers tenant activation; the current deployment uses legacy tokens.
+The advisory runtime uses Azure with `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT` and an optional `AZURE_OPENAI_STRONG_DEPLOYMENT`. The K2 runtime adapter and provider switch have been removed; historical K2 failures remain in the benchmark record. [Auth0 setup](AUTH0.md) covers tenant activation; the current deployment uses legacy tokens.
 
 For a separate environment, start with `infra/web-stack.json`, a private parameter file, and environment-specific identity and secrets. The optional batch job uses the [research guide](../RESEARCH.md#optional-azure-job).
 

@@ -153,3 +153,56 @@ async def test_budget_exhaustion_emits_alert_event(caplog):
         await book.reserve_api_tokens("test-user", 25000, 25000)
     assert error.value.status_code == 429
     assert any(record.extra_fields.get("event") == "daily_budget_exhausted" for record in caplog.records)
+
+
+async def test_parallel_requests_share_one_model_client(monkeypatch):
+    import asyncio
+
+    from cold_chain.api import deps
+
+    created = []
+
+    def construct(settings):
+        client = object()
+        created.append(client)
+        return client
+
+    monkeypatch.setattr(deps, "AzureAdvisoryClient", construct)
+    request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace()))
+    clients = await asyncio.gather(*(deps.advisory_dep(RuntimeSettings(), request) for _ in range(30)))
+    assert len(created) == 1 and all(client is created[0] for client in clients)
+
+
+async def test_stream_hides_commentary_and_records_cached_tokens():
+    from cold_chain.adapters.azure_advisory import last_usage
+
+    items = [
+        {"type": "response.output_item.added", "output_index": 0, "item": {"phase": "commentary"}},
+        {"type": "response.output_text.delta", "output_index": 0, "delta": "Private commentary"},
+        {"type": "response.output_item.added", "output_index": 1, "item": {"phase": "final_answer"}},
+        {"type": "response.output_text.delta", "output_index": 1, "delta": "Review the evidence."},
+        {
+            "type": "response.completed",
+            "response": {
+                "status": "completed",
+                "output": [],
+                "usage": {"total_tokens": 20, "input_tokens_details": {"cached_tokens": 8}},
+            },
+        },
+    ]
+    client = AzureAdvisoryClient(RuntimeSettings(azure_api_key="test"))
+    await client.aclose()
+    client._client = httpx.AsyncClient(
+        transport=httpx.MockTransport(
+            lambda _: httpx.Response(
+                200,
+                headers={"Content-Type": "text/event-stream"},
+                text="".join("data: " + json.dumps(item) + "\n\n" for item in items),
+            )
+        )
+    )
+    try:
+        assert [event async for event in client.stream_chat([])] == [{"type": "delta", "text": "Review the evidence."}]
+        assert last_usage.get()["cached_tokens"] == 8
+    finally:
+        await client.aclose()

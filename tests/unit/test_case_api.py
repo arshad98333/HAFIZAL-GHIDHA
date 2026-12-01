@@ -103,3 +103,32 @@ def test_daily_budget_failure_rolls_back_rate_admission(monkeypatch):
     response = client.post("/cases", json={"product": "chilled_dairy", "jurisdiction": "AE"})
     assert response.status_code == 429
     assert len(client.app.state.paid_requests["auth0|officer"]) == 0
+
+
+def test_review_queue_requires_human_permission_and_includes_flagged_advice(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    from bson import ObjectId
+
+    client, store = make_client(monkeypatch)
+    collection = MagicMock()
+    collection.find.return_value.sort.return_value.limit.return_value.to_list = AsyncMock(
+        return_value=[
+            {
+                "_id": ObjectId(),
+                "question": "Synthetic review question",
+                "status": "needs_review",
+            }
+        ]
+    )
+    store.db = SimpleNamespace(qa_log=collection)
+    response = client.get("/review-queue")
+    assert response.status_code == 200
+    assert response.json()["cases"] == []
+    assert response.json()["advice"][0]["question"] == "Synthetic review question"
+    collection.find.assert_called_once_with(
+        {"status": "needs_review"}, {"question": 1, "ts": 1, "kind": 1, "status": 1}
+    )
+    assert client.get("/review-queue", headers={"X-Test-Actor": "machine"}).status_code == 403
+    assert client.get("/review-queue", headers={"X-Test-Actor": "stranger"}).status_code == 403

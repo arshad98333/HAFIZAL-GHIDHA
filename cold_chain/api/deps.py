@@ -36,7 +36,7 @@ async def logbook_dep(
     yield request.app.state.logbook
 
 
-def advisory_dep(
+async def advisory_dep(
     settings: Annotated[Settings, Depends(settings_dep)],
     request: Request,
 ) -> AzureAdvisoryClient:
