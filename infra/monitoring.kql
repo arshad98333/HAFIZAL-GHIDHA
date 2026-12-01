@@ -24,7 +24,7 @@ ContainerAppConsoleLogs_CL
     product_mismatch=countif(e.product_mismatch == true),
     p50_s=percentile(todouble(e.duration_s), 50), p95_s=percentile(todouble(e.duration_s), 95),
     p99_s=percentile(todouble(e.duration_s), 99)
-    by kind=tostring(e.kind), bin(TimeGenerated, 5m)
+    by flow=tostring(e.kind), bin(TimeGenerated, 5m)
 
 // Azure provider attempts, retries and reported usage. Missing usage is not zero cost.
 ContainerAppConsoleLogs_CL
