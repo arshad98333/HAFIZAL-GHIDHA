@@ -49,10 +49,7 @@ GATE_B: dict[str, tuple[str, float]] = {
     "hallucinated_field_rate": ("<=", 0.01),
     "abstention_precision": (">=", 0.85),
     "abstention_recall": (">=", 0.75),
-    # replaces the retired language-axis "cross_language_delta" (corpus is
-    # English-only now, see CURRICULUM.md section 2) -- the equivalent
-    # fairness check on the new jurisdiction covariate: max F1 gap between
-    # any two of the six GCC states with enough holdout items to measure.
+    # Maximum F1 gap between countries with enough holdout items to measure.
     "cross_jurisdiction_delta": ("<=", 0.05),
     "adversarial_gap": ("<=", 0.10),
     "holdout_delta": ("<=", 0.05),
@@ -236,8 +233,7 @@ def summarise_slices(cell_f1: dict[str, float], confusions: Counter, pass_at: fl
 
 
 def ratchet_ok(current: SliceResult, previous: SliceResult | None) -> tuple[bool, str]:
-    """AUTORESEARCH.md section 4: raising the floor by dropping a passing cell
-    is a regression, not an improvement."""
+    """Enforce the absolute and per-cell F1 floors defined in RESEARCH.md."""
     if not current.cell_f1 or current.worst_cell_f1 < 0.80:
         return False, "Every measured cell must meet the absolute F1 floor of 0.80"
     if previous is None:

@@ -753,7 +753,7 @@ async def stage_gate_b_auto(
     metrics["adversarial_gap"] = _slice_f1_gap(items, lambda i: not i.is_adversarial)
     # holdout_delta (final-wave shift set vs. everything else) is only meaningful
     # once the holdout wave (rendered by a different model, standing constraint #5,
-    # CURRICULUM.md wave 8) has produced holdout items; before that there is
+    # RESEARCH.md wave 8) has produced holdout items; before that there is
     # nothing to compare against, so 0.0 here is "not yet applicable", not a
     # passing score being manufactured.
     holdout_waves = [w for w, focus in curriculum.WAVE_FOCUS.items() if focus.get("holdout")]

@@ -1,23 +1,39 @@
 # HAFIZAL-GHIDHA
 
-Cold-chain decision support for food quality teams in the Gulf. Explore shipment scenarios, inspect the rules behind an assessment, and ask for an advisory explanation in English or Arabic.
+Cold-chain decision support for Gulf food quality teams. Practise a shipment review, inspect the rule behind an assessment, and ask for advice in English or Arabic.
 
-[Try the app](https://gidha.arshadify.online) · [Engineering case study](https://gidha.arshadify.online/architecture) · [API reference](https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/docs)
+[Open the app](https://gidha.arshadify.online) · [How it works](https://gidha.arshadify.online/architecture) · [API reference](https://gcc-coldchain-api.grayfield-8c57c3df.uaenorth.azurecontainerapps.io/docs)
 
-## Capabilities
+## Use it
 
-| For | Use |
-|---|---|
-| Warehouse QA officers | Assess excursions, partial thawing, missing readings and expiry |
-| Transport supervisors | Practise hold and escalation decisions with synthetic shipments |
-| Importers, distributors and retailers | Consult loaded reference rules and export advisory reports |
-| Training teams | Repeat scenarios and compare the resulting rule traces |
+1. **Simulate a shipment.** Choose a food, country and fault. Inspect the temperatures, missing evidence and rule-based assessment. No sign-in or model key needed.
+2. **Ask for advice.** With authorised access, describe a concern and review the cited rules. Download a report for your quality team.
+3. **Repeat a training case.** Keep the same settings and seed to reproduce a result.
 
-Python rules determine scenario outcomes. The configured Azure or K2 model explains retrieved rules; a qualified officer remains responsible for real shipment decisions. This is a portfolio application with synthetic data. Sensor ingestion and model training remain outside the implemented scope.
+Warehouse officers, transport supervisors, importers and training teams can use these flows. Python rules calculate practice outcomes; AI explains saved references. A qualified officer remains responsible for real shipment decisions.
+
+This is a deployed portfolio application using synthetic shipments. Individual Auth0 sign-in and machine access are implemented but need tenant activation; the live app currently uses shared access tokens. Real sensor ingestion and model training are not implemented.
+
+## Measured results
+
+Azure baseline, **30 November 2026**. Small public-data samples; these scores do not establish food-safety accuracy.
+
+| Check | Result | What it measures |
+|---|---:|---|
+| BFCL simple tool calls | 19 / 20 | Correct tool and arguments |
+| BFCL irrelevant requests | 12 / 20 | Avoiding an unnecessary call |
+| HotpotQA agent answers | 10 / 24 | Exact answer match |
+| HotpotQA complete evidence | 3 / 24 | Correct answer with supporting facts |
+| App advice citations | 25 / 36 | Only supplied reference identifiers; not claim accuracy |
+| App advice response time | 4.73 seconds at the 95th percentile | 36 requests in this benchmark, not a production guarantee |
+
+K2 was unavailable because its service address did not resolve. Its 148 scheduled cases remain in the report. Cost is unknown; the 36 app advice requests used 53,156 tokens. See [raw results and limitations](benchmarks/agentic/2026-11-30/FINDINGS.md) and the [reproduction protocol](docs/AGENTIC_EVALUATION.md).
+
+The software release gate checks **91 policy examples, 5 artifact cases, 6 English/Arabic retrieval probes and 5,760 scenario combinations**. CI also tests access control, failures, reports and desktop/mobile journeys. [Evaluation scope](docs/EVALUATION.md) · [Current CI results](https://github.com/arshad98333/HAFIZAL-GHIDHA/actions)
 
 ## Run locally
 
-Use Python 3.11 or 3.12 and Node.js 20. Create a virtual environment, then:
+Use Python 3.11 or 3.12 and Node.js 20. From a cloned checkout, create and activate a virtual environment, then copy `.env.example` to `.env`.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -32,18 +48,21 @@ npm ci
 npm run dev
 ```
 
-Start with [the local runbook](docs/LOCAL_RUNBOOK.md) for environment settings and Windows commands. Simulation needs no model credentials. Auth0 supports human roles and machine clients; tenant activation requires the [Auth0 setup](docs/AUTH0.md). The current deployment uses the legacy token mode until that setup is complete.
+Open [localhost:5173](http://localhost:5173). Simulation uses the bundled rules. Advice also needs MongoDB, a model provider and access credentials. [Development guide](CONTRIBUTING.md) includes Windows setup, tests and contribution rules; [Auth0 setup](docs/AUTH0.md) covers people and automated assistants.
 
-## Engineering evidence
+## Impact to measure
 
-- [Architecture and tradeoffs](docs/architecture.md): shared Python rules, bounded AI access, deployment and trust boundaries.
-- [Software evaluation](docs/EVALUATION.md): policy goldens, browser journeys and failure cases.
-- [Public-data AI benchmarks](benchmarks/agentic/2026-11-30/FINDINGS.md): Azure results, scoring limits and unavailable K2 cases. [Reproduce the measurements](docs/AGENTIC_EVALUATION.md).
+No customer time savings, waste reduction or ongoing availability measurements are available. A proposed pilot would compare at least 50 paired reviews against a **20% review-time reduction target**, with expert checks on decision quality. Proposed service targets are **99.5% monthly availability**, **95% of answers within 10 seconds** and **fewer than 1% failed answers**. These are targets, not achieved results.
 
-Historical benchmark records identify their source revision and dataset checksums. CI replays those scores against the measured revision and tests current code separately.
+Before a pilot: approve the rules with domain experts, improve evidence quality, make audit storage reliable and establish customer isolation. [Measures, ownership and operating limits](docs/operations.md#pilot-measures)
 
-## Maintain and release
+## Find your way
 
-Use short-lived branches and merge through a green pull request to `main`. The manual **Deploy Web + API** workflow builds a commit-tagged image, checks API readiness and publishes the frontend.
+| Location | Purpose |
+|---|---|
+| `cold_chain/`, `frontend/` | API, shared rules, research CLI and web interface |
+| `guardrails/`, `gcc_food_law_json/` | 85 reference rule entries and six country profiles |
+| `tests/`, `evals/`, `benchmarks/` | Regression tests, evaluation harnesses and dated evidence |
+| `scripts/`, `infra/`, `.github/` | Operator tools, infrastructure and checks |
 
-[Contributing](CONTRIBUTING.md) · [Deployment and rollback](DEPLOYMENT-WEB.md) · [Operations](docs/operations.md) · [Batch research tools](docs/BATCH_PIPELINE.md) · [MIT license](LICENSE)
+[Engineering decisions](docs/architecture.md) · [Deploy and operate](docs/operations.md) · [Optional research pipeline](RESEARCH.md) · [MIT license](LICENSE)

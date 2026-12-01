@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 
 from cold_chain.adapters import logbook as lb
 from cold_chain.domain import curriculum
@@ -73,6 +74,7 @@ def test_build_plan_totals_match_wave_size(monkeypatch):
     assert abs(plan["total"] - 663) <= 5
     assert plan["wave"] == 1
     assert plan["holdout"] is False
+    assert plan["guide_sha"] == hashlib.sha256(curriculum.GUIDE.read_bytes()).hexdigest()[:12]
     # wave 1 only targets in_spec/door_open per WAVE_FOCUS
     fault_modes = {a["fault_mode"] for a in plan["allocations"]}
     assert fault_modes <= {"in_spec", "door_open"}

@@ -1,7 +1,7 @@
 """Run generation, Gate A, export and audit for one research wave.
 
 On a Gate A halt, export and audit still run so the operator can inspect failures.
-See docs/BATCH_PIPELINE.md for setup and stage commands.
+See RESEARCH.md for setup and stage commands.
 """
 
 from __future__ import annotations

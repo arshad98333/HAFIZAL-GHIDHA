@@ -1,24 +1,12 @@
 """World-state synthesis and prompt construction for the generate stage.
 
-Section 4.1 of the PRD: the label exists before the text does, and the renderer
-never sees it. This module produces the ``WorldState`` (ground truth physics),
-hands it to ``rules_engine.label`` for the disposition, and only then builds the
-render prompt — with the disposition field stripped out.
+Create observations, calculate a rule-based label, then build a render prompt
+that excludes the label. These synthetic temperatures support pipeline testing;
+they are not a calibrated refrigeration model.
 
-The temperature-time physics below are a reasonable synthetic approximation for
-pipeline validation, not a calibrated reefer model. HITL 0 (README, "Before wave
-1") is the gate that gets a domain expert to sign off before any wave counts.
-
-Corpus scope is English-language artifacts only (CURRICULUM.md section 2) --
-earlier revisions of this pipeline also generated Arabic MSA / Arabizi /
-code-switched text; that axis is out of scope for the current 5,304-record
-corpus. ``jurisdiction`` is a new covariate instead: each record is tagged
-with one of the six GCC states (``knowledge_base.JURISDICTIONS``), balanced
-the same way as ``artifact_type``. It never touches ``rules_engine.label`` --
-the temperature bands are GSO/regional, not per-country -- but it flows
-through to provenance and lets the guardrail pack's country overlays
-(``guardrails/README.md``, "The country layer") be selected downstream by an
-agent reasoning over a specific record.
+RESEARCH.md defines the English-language corpus. Country and record format
+are balanced within each product/fault cell. Country selects reference context
+but does not change the regional temperature rules.
 """
 
 from __future__ import annotations

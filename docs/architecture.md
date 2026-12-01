@@ -41,4 +41,4 @@ Simulation runs without a model or database. Human staff retain shipment-release
 
 Obtain expert approval for the rule corpus, expand Arabic and grounded-answer tests, and implement authenticated sensor ingestion. Shared rate limits, audit delivery guarantees and customer isolation also need work. [Recorded model results](../benchmarks/agentic/2026-11-30/FINDINGS.md) identify the current accuracy gaps.
 
-[Deployment](../DEPLOYMENT-WEB.md) · [Batch pipeline](BATCH_PIPELINE.md) · [Security boundaries](PRODUCTION_HARDENING.md)
+[Operations and security boundaries](operations.md) · [Research pipeline](../RESEARCH.md)

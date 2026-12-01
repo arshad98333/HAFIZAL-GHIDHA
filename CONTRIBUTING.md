@@ -1,10 +1,38 @@
-# Contributing
+# Development guide
 
-## Branches and pull requests
+## Set up
 
-Keep `main` releasable. Create a short-lived branch such as `fix/citation-parser`, `feat/report-export` or `docs/local-setup`; automated changes use `codex/`. Open a focused pull request, pass the required checks and squash merge. GitHub deletes merged branches. Create another branch for the next change.
+Use Python 3.11 or 3.12 and Node.js 20. Run commands from the repository root unless stated otherwise.
 
-Use the [local runbook](docs/LOCAL_RUNBOOK.md) to install dependencies. Before opening a PR:
+```sh
+python -m venv .venv
+```
+
+Activate with `source .venv/bin/activate` on Linux/macOS or `.\.venv\Scripts\Activate.ps1` in PowerShell. If Windows blocks activation, use `.\.venv\Scripts\python.exe` instead of `python`; no execution-policy change is needed.
+
+```sh
+python -m pip install -r requirements-dev.txt
+```
+
+Copy `.env.example` to `.env`. Simulation needs no database or model credentials. Advice needs MongoDB, a model provider and access credentials. Allow `http://localhost:5173` in `API_CORS_ORIGINS`. See [Auth0 setup](docs/AUTH0.md) for human and machine access.
+
+## Run
+
+```sh
+python -m uvicorn cold_chain.api.app:create_app --factory --port 8080 --reload
+```
+
+In another terminal:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173). Vite proxies `/api` to port 8080; API documentation is at [localhost:8080/docs](http://localhost:8080/docs). Stop the dev server before reinstalling dependencies if Windows reports an npm file lock.
+
+## Check changes
 
 ```sh
 python -m ruff check cold_chain tests scripts evals
@@ -14,18 +42,29 @@ python -m pytest --ignore=tests/integration -q
 python -m evals.benchmark --output out/evaluation --release-gate
 ```
 
-For frontend changes, run `npm run typecheck`, `npm run build` and `npm run test:e2e` from `frontend/`. CI also runs MongoDB integration tests, dependency audits and historical benchmark replay.
+For frontend changes, run these from `frontend/`:
 
-Describe the problem, the changed behavior and the checks you ran. Add regression tests for behavior changes. Preserve failure cases in benchmark reports; a missing provider is not a passing result.
+```sh
+npx playwright install chromium
+npm run typecheck
+npm run build
+npm run test:e2e
+```
 
-## Rule changes
+The browser harness starts its own fixture API and Vite server. Set `EVAL_PYTHON` to the virtual environment's Python executable if needed. Never deploy the fixture server in `evals.server`.
 
-Changes to food-safety thresholds need a primary source, a `RULES_VERSION` update and boundary tests. Identify the jurisdiction and source revision in the PR. Qualified domain reviewers must validate thresholds before operational use.
+For MongoDB integration tests, run `docker compose up -d mongo`, set `MONGODB_URI=mongodb://localhost:27017`, then run `python -m pytest tests/integration -m integration`. CI also checks dependencies, container builds and historical benchmark replay. See [evaluation scope](docs/EVALUATION.md).
 
-## Repository hygiene
+## Submit a change
 
-Keep source code, reference data, tests and reproducible benchmark evidence. Write local output to `out/`; keep credentials in ignored environment files or the deployment secret store. Update dependency locks together with their `.in` inputs. Use comments to explain constraints and tradeoffs that the code cannot express.
+Keep `main` releasable. Use a short-lived branch such as `fix/citation-parser`, `feat/report-export` or `docs/local-setup`; automated changes use `codex/`. Open a focused PR, pass the required checks and squash merge. GitHub deletes merged branches.
 
-Report vulnerabilities through GitHub's private security advisory flow. Rotate exposed credentials at their issuer; deleting a file does not revoke a credential.
+Describe the problem, changed behavior and validation. Add regression tests for behavior changes. Preserve benchmark failures and unavailable providers. A missing result is not a pass.
 
-Contributions use the [MIT license](LICENSE). Discuss the code and evidence with respect for other contributors.
+Food-safety threshold changes need a primary source, jurisdiction, `RULES_VERSION` update and boundary tests. Qualified domain reviewers must approve thresholds before operational use.
+
+## Keep the repository usable
+
+Commit source, reference data, tests and reproducible evidence. Write local output to `out/`; keep credentials in ignored environment files or the deployment secret store. Update dependency locks with their `.in` inputs. Keep shared guidance in this guide, [operations](docs/operations.md) or [research](RESEARCH.md).
+
+Report vulnerabilities through GitHub's private security advisory flow. Revoke exposed credentials at their issuer. Contributions use the [MIT license](LICENSE).
