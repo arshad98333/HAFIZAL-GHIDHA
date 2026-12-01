@@ -17,7 +17,7 @@
     },
     "containerImage": {
       "type": "string",
-      "metadata": { "description": "Full image reference, e.g. ghcr.io/<github-owner>/<repo>:latest. Make the GHCR package public (package Settings -> Change visibility) so Container Apps can pull without registry credentials -- see DEPLOYMENT.md to add a private pull secret instead." }
+      "metadata": { "description": "Full image reference, e.g. ghcr.io/<github-owner>/<repo>:latest. Make the GHCR package public (package Settings -> Change visibility) so Container Apps can pull without registry credentials -- see docs/BATCH_PIPELINE.md to add a private pull secret instead." }
     },
     "mongodbUri": {
       "type": "securestring",

@@ -1,5 +1,7 @@
 # CURRICULUM.md
 
+Research specification for synthetic corpus allocation. The CLI implements allocation and generation; model training is not implemented.
+
 Instruction file for the curriculum agent. Read in full at the start of every wave,
 together with `logs/ledger.jsonl` and `logs/coverage.json`.
 

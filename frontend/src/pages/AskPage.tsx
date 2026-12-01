@@ -1,3 +1,4 @@
+import { PRODUCTS, JURISDICTIONS } from "../lib/constants";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useI18n } from "../i18n/context";
@@ -12,8 +13,6 @@ import {
 import { Markdown } from "../components/Markdown";
 import { PageExplainer } from "../components/PageExplainer";
 
-const JURISDICTIONS = ["AE", "SA", "QA", "BH", "KW", "OM"] as const;
-const PRODUCTS = ["finfish_seafood", "table_eggs", "chilled_dairy", "frozen_goods"] as const;
 
 const STEP_ORDER = ["final_synthesis"] as const;
 type StepId = (typeof STEP_ORDER)[number];

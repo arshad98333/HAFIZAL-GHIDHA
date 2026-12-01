@@ -2,8 +2,7 @@
 
 FROM python:3.11-slim AS base
 
-# System deps: build tools for scientific-Python wheels (numpy/scikit-learn),
-# ca-certificates for Azure AAD/TLS calls, then removed from the final layer.
+# Build dependencies for scientific Python packages and TLS certificates.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential ca-certificates \
     && rm -rf /var/lib/apt/lists/*
@@ -21,7 +20,7 @@ COPY training/ ./training/
 COPY gcc_food_law_json/ ./gcc_food_law_json/
 COPY guardrails/ ./guardrails/
 COPY scripts/ ./scripts/
-COPY pytest.ini CURRICULUM.md AUTORESEARCH.md ./
+COPY CURRICULUM.md AUTORESEARCH.md ./
 
 # Never bake credentials into the image -- these are supplied at run time via
 # `docker run --env-file .env ...` or the orchestrator's secret store.

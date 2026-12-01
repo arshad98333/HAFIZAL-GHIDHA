@@ -4,8 +4,8 @@ import itertools
 
 import pytest
 
-from cold_chain import guardrails as gr
-from cold_chain import rules_engine as re_
+from cold_chain.domain import guardrails as gr
+from cold_chain.domain import rules_engine as re_
 
 
 def test_specs_match_guardrail_bands():

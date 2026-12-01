@@ -58,7 +58,6 @@ def source_manifest():
             "frontend/vite.config.ts",
             "frontend/tsconfig.json",
             "pyproject.toml",
-            "pytest.ini",
         )
     )
     hashes = {

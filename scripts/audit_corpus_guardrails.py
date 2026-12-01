@@ -45,7 +45,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-from cold_chain import guardrails as gr  # noqa: E402
+from cold_chain.domain import guardrails as gr  # noqa: E402
 
 # --------------------------------------------------------------------------- #
 # loading records
@@ -53,8 +53,8 @@ from cold_chain import guardrails as gr  # noqa: E402
 
 
 async def load_from_mongo(wave: int | None) -> list[dict[str, Any]]:
+    from cold_chain.adapters.logbook import Logbook
     from cold_chain.config import get_settings
-    from cold_chain.logbook import Logbook
 
     settings = get_settings()
     async with Logbook(settings, run_id="corpus-audit") as book:

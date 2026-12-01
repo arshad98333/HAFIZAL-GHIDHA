@@ -1,15 +1,16 @@
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { I18nProvider } from "./i18n/context";
 import { LandingPage } from "./pages/LandingPage";
-import { SimulationPage } from "./pages/SimulationPage";
-import { AskPage } from "./pages/AskPage";
-import { LiveOpsPage } from "./pages/LiveOpsPage";
-
-import { WorkspacesPage } from "./pages/WorkspacesPage";
 import { AuthCallbackPage } from "./auth/AuthProvider";
-import { ArchitecturePage } from "./pages/ArchitecturePage";
 import { RequirePermission } from "./auth/RequirePermission";
+
+const SimulationPage = lazy(() => import("./pages/SimulationPage").then(({ SimulationPage }) => ({ default: SimulationPage })));
+const AskPage = lazy(() => import("./pages/AskPage").then(({ AskPage }) => ({ default: AskPage })));
+const LiveOpsPage = lazy(() => import("./pages/LiveOpsPage").then(({ LiveOpsPage }) => ({ default: LiveOpsPage })));
+const WorkspacesPage = lazy(() => import("./pages/WorkspacesPage").then(({ WorkspacesPage }) => ({ default: WorkspacesPage })));
+const ArchitecturePage = lazy(() => import("./pages/ArchitecturePage").then(({ ArchitecturePage }) => ({ default: ArchitecturePage })));
 
 export default function App() {
   return (

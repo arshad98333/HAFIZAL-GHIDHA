@@ -53,7 +53,8 @@ resources: an RBAC API, a public SPA, a dedicated confidential agent, grants,
 four roles and the selected database connection's allowed client list. It keeps
 other applications on that connection. Use `--connection` for a different existing
 connection. Use repeated `--origin` flags to set the complete callback/origin
-allowlist; defaults are the deployed website and localhost port 5173.
+allowlist; defaults include `https://gidha.arshadify.online`, the Azure Static Web
+Apps hostname and localhost port 5173.
 
 The API requires client grants for both user and machine access. The SPA uses
 authorization code with PKCE, no client secret, memory-only access-token caching

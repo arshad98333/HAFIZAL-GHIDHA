@@ -1,83 +1,48 @@
-# Local Runbook
+# Local development
 
-> **Start here:** use the single command. See [README.md](../README.md) for full setup.
+Use Python 3.11 or 3.12 and Node.js 20. Clone the repository and run commands from its root.
 
-## The one command
+## Setup
 
-| Platform | Command |
-|----------|---------|
-| **Windows** | `.\scripts\run.ps1` |
-| **Linux/macOS** | `make run` |
-| **Any** | `python scripts/local_run.py run --wave 1` |
-
-All variants append to `pipeline_logs.json`.
-
-## Profiles
-
-| Profile | When to use |
-|---------|-------------|
-| `rescore` (default) | Data already in MongoDB — re-run gate-a, export, kpi, preflight |
-| `smoke` | First time — 10 records, full validation chain |
-| `wave` | Production — generate ~663 records + evaluate |
-| `full` | CI-style — pytest + full wave |
-
-```powershell
-# Windows examples
-.\scripts\run.ps1 -Wave 1                      # rescore
-.\scripts\run.ps1 -Wave 1 -Profile smoke
-.\scripts\run.ps1 -Wave 1 -Profile wave
+```sh
+python -m venv .venv
 ```
 
-```bash
-# Linux/macOS examples
-make run
-make run-smoke
-make run-wave
-make run-full
+Activate with `source .venv/bin/activate` on Linux/macOS or `.\.venv\Scripts\Activate.ps1` in PowerShell. If Windows blocks activation, call `.\.venv\Scripts\python.exe` in place of `python`; no execution-policy change is needed.
+
+```sh
+python -m pip install -r requirements-dev.txt
 ```
 
-## What each profile runs
+Copy `.env.example` to `.env`. Simulation uses the bundled rules without MongoDB or a model key. For advisory features, configure MongoDB, a model provider and access credentials. Allow `http://localhost:5173` in `API_CORS_ORIGINS` for the frontend. See [Auth0](AUTH0.md) for human and machine access.
 
-**rescore:** gate-a → export → kpi → preflight → log
+## Start the app
 
-**smoke:** tests → health → ready → plan → generate(10) → gate-a → export → audit → kpi → preflight → train dry-run → log
-
-**wave:** health → ready → plan → generate → gate-a → export → audit → kpi → preflight → train dry-run → log
-
-## Prerequisites
-
-1. Python 3.11 or 3.12 venv with `pip install -r requirements-dev.txt`
-2. `.env` configured (copy from `.env.example`)
-3. `az login` before any Azure API stage
-4. Branch: `cursor/local-run-orchestrator-2905`
-
-## Exit codes
-
-| Code | Meaning |
-|------|---------|
-| 0 | Success |
-| 1 | Config / connectivity error |
-| 2 | Gate halted or KPI below 7/10 (expected on smoke) |
-
-## After rescore
-
-```powershell
-type pipeline_logs.json
-python scripts/local_run.py audit --wave 1
+```sh
+python -m uvicorn cold_chain.api.app:create_app --factory --port 8080 --reload
 ```
 
-## Regenerate for better diversity
+In another terminal:
 
-If `near_duplicate_rate` is high, reset and regenerate:
-
-```powershell
-python scripts/reset_pipeline_state.py --dry-run
-python scripts/reset_pipeline_state.py --yes
-.\scripts\run.ps1 -Profile wave
+```sh
+cd frontend
+npm ci
+npm run dev
 ```
 
-## KPI dimensions (12)
+Open [localhost:5173](http://localhost:5173). Vite proxies `/api` to port 8080. API docs are at [localhost:8080/docs](http://localhost:8080/docs).
 
-schema_validity · round_trip_recovery · screener_calibration · corpus_uniqueness · cell_balance · class_balance · leakage_resistance · qualitative_review · guardrail_integrity · training_readiness · inference_gate_b_readiness · operational_maturity
+## Verify changes
 
-Target: all ≥ 7/10
+```sh
+python -m pytest --ignore=tests/integration -q
+python -m evals.benchmark --output out/evaluation --release-gate
+```
+
+From `frontend/`, run `npm run typecheck`, `npm run build` and `npm run test:e2e`. Install the browser once with `npx playwright install chromium`. The browser harness starts its own fixture API and Vite server.
+
+MongoDB integration tests require `docker compose up -d mongo` and `MONGODB_URI=mongodb://localhost:27017`. Then run `python -m pytest tests/integration -m integration`.
+
+If Windows reports an npm file lock, stop the dev server before rerunning `npm ci`. Use `requirements-dev.txt` for tests; the runtime lock excludes test tools. Keep git updates, dependency installation and deployments as separate commands.
+
+See [Contributing](../CONTRIBUTING.md) for checks and [Batch research tools](BATCH_PIPELINE.md) for generation jobs.

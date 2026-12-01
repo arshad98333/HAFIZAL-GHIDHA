@@ -1,3 +1,4 @@
+import { PRODUCTS, JURISDICTIONS } from "../lib/constants";
 import { FormEvent } from "react";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useSimulation } from "../hooks/useSimulation";
@@ -5,9 +6,7 @@ import { useI18n } from "../i18n/context";
 import { TemperatureChart } from "../components/TemperatureChart";
 import { PageExplainer } from "../components/PageExplainer";
 
-const PRODUCTS = ["finfish_seafood", "table_eggs", "chilled_dairy", "frozen_goods"] as const;
 const FAULTS = ["in_spec", "door_open", "compressor_fail", "setpoint_drift", "sensor_artifact"] as const;
-const JURISDICTIONS = ["AE", "SA", "QA", "BH", "KW", "OM"] as const;
 const ARTIFACTS = ["logger_csv", "chat_message", "qc_form_ocr", "voice_note"] as const;
 
 const dispositionColor: Record<string, string> = {

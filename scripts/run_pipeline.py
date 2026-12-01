@@ -1,23 +1,7 @@
-"""Single-command orchestrator: runs plan, generate, Gate A, export, guardrail
-audit, and the tied-together system report for one wave, in order, printing
-each stage's real output as it happens.
+"""Run generation, Gate A, export and audit for one research wave.
 
-This does not reimplement any pipeline logic -- it calls the same, already
-tested entry points (`cold_chain.runner`, `scripts/export_wave.py`,
-`scripts/audit_corpus_guardrails.py`, `scripts/generate_system_report.py`) as
-subprocesses, in the sequence a person would otherwise type by hand from
-MANUAL_TESTING_GUIDE.md. The point is one command and full visibility into
-every step, not a black box.
-
-    python scripts/run_pipeline.py --wave 1 --max-records 10   # cheap smoke run
-    python scripts/run_pipeline.py --wave 1                    # full 663-record wave
-
-Gate A is a real blocking checkpoint. If it halts the wave (exit code 2, the
-existing WaveHalted contract in cold_chain/runner.py), this script does not
-treat that as a crash -- it still runs export and audit so you can see why,
-then stops before generate_system_report reports on the halt. Any other
-non-zero exit code from plan or generate is treated as a real failure and
-stops the run immediately, since nothing after that stage would mean anything.
+On a Gate A halt, export and audit still run so the operator can inspect failures.
+See docs/BATCH_PIPELINE.md for setup and stage commands.
 """
 
 from __future__ import annotations

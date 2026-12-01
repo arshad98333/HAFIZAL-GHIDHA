@@ -1,55 +1,44 @@
 # Architecture
 
-Diagrams: [`architecture_diagrams/package_layers.svg`](../architecture_diagrams/package_layers.svg), [`pipeline_stages.svg`](../architecture_diagrams/pipeline_stages.svg), [`local_dev_flow.svg`](../architecture_diagrams/local_dev_flow.svg).
+The deployed app combines a React/TypeScript frontend on Azure Static Web Apps with a FastAPI container on Azure Container Apps. The API shares its Python domain code with the evaluation harness and batch CLI.
 
-## System shape
+![System architecture](../frontend/public/architecture.svg)
 
-This is a **batch CLI pipeline** deployed as an **Azure Container Apps Job**. There is no long-running HTTP server. Each stage is a separate, resumable invocation:
+The diagram includes the implemented Auth0 design. Tenant activation is pending; the current deployment uses explicit legacy token authentication. See [identity setup](AUTH0.md).
 
-```
-plan → generate → gate-a → train → gate-b
-```
+## Request flow
 
-```mermaid
-flowchart LR
-  CLI[cli runner] --> Domain[domain rules]
-  CLI --> Adapters[adapters]
-  Adapters --> Mongo[(MongoDB Atlas)]
-  Adapters --> Azure[Azure OpenAI]
-  Adapters --> Foundry[Foundry SFT]
-  Domain --> Rules[rules_engine]
-  Domain --> Gates[gates]
-  Domain --> Simulate[simulate]
-  Observability[observability] --> Logs[stdout plus live_logs]
-```
+1. A user selects a synthetic shipment scenario. FastAPI applies temperature, expiry and sensor-integrity rules and returns the disposition with a rule ID.
+2. For advisory questions, the API checks access permissions, retrieves matching reference rules and calls the configured Azure or K2 provider.
+3. The API checks citation identifiers, attempts an audit write to MongoDB and returns events over SSE. Identifier matching cannot establish whether a claim is correct.
 
-## Layer responsibilities
+Simulation runs without a model or database. Human staff retain shipment-release authority.
 
-| Layer | Modules | Rule |
+## Design decisions
+
+| Choice | Alternative | Reason and cost |
 |---|---|---|
-| **config** | `cold_chain/config.py` | Load and validate env once at startup |
-| **domain** | `rules_engine`, `gates`, `curriculum`, `knowledge_base`, `guardrails`, `simulate` | Business rules; no network or database |
-| **adapters** | `logbook`, `clients`, training submitter | Implement ports; translate library errors |
-| **cli** | `runner` | Parse args, wire dependencies, run stages |
-| **observability** | `telemetry` | Structured logs, correlation ids |
-| **ports** | `cold_chain/ports.py` | Interfaces for logbook, LLM, content safety, training |
+| Deterministic Python rules | Model-generated dispositions | Repeatable outcomes and testable precedence; experts must maintain thresholds |
+| Lexical retrieval | Vector database | Inspectable matching for a small bilingual corpus; vocabulary gaps limit recall |
+| FastAPI and a shared domain package | Separate JavaScript backend | One implementation for API, CLI and tests; CPU-heavy jobs need separate workers |
+| Auth0 with endpoint scopes | Custom password storage | Standard human and machine flows; tenant setup and availability remain dependencies |
+| SSE | WebSockets | One request followed by progress and an answer; proxies still need timeout handling |
+| Container Apps and Static Web Apps | AKS | Less infrastructure to operate for this workload; cold starts and platform limits remain |
+| MongoDB audit documents | Relational workflow | Flexible request traces; current writes are best effort and need stronger delivery guarantees for a pilot |
 
-## Request / job flow (generate stage)
+## Code map
 
-1. CLI loads `Settings` and opens `Logbook` adapter.
-2. Reads `plan.json` from wave artifacts (written by `plan` stage).
-3. For each allocation cell: `simulate` builds `WorldState` → `rules_engine.label` assigns disposition.
-4. `AzureClient` renders artifact text (disposition stripped from prompt).
-5. Content safety screen (optional) → guardrail check.
-6. Records written to `generation_log`; coverage updated.
-7. Gate A evaluates aggregate metrics; may halt pipeline.
+| Directory | Responsibility |
+|---|---|
+| `cold_chain/domain` | Rules, simulation, retrieval and evaluation gates |
+| `cold_chain/api` | Request validation, authentication, streaming and reports |
+| `cold_chain/adapters` | Model providers, MongoDB and training boundary |
+| `cold_chain/cli` | Batch stage orchestration |
+| `frontend/src` | English/Arabic interface and engineering case study |
+| `evals`, `tests`, `benchmarks` | Harnesses, regression tests and historical evidence |
 
-## Data stores
+## Before a customer pilot
 
-MongoDB collections (default database `cold_chain`): `ledger`, `coverage_state`, `generation_log`, `wave_artifacts`, `decisions`, `live_logs` (30d TTL). Golden set lives in a **separate database** with no grant to the pipeline user.
+Obtain expert approval for the rule corpus, expand Arabic and grounded-answer tests, and implement authenticated sensor ingestion. Shared rate limits, audit delivery guarantees and customer isolation also need work. [Recorded model results](../benchmarks/agentic/2026-11-30/FINDINGS.md) identify the current accuracy gaps.
 
-## Deployment
-
-- **Image:** `Dockerfile` → GHCR via CD workflow.
-- **Runtime:** ACA Job with system-assigned managed identity for Azure OpenAI (AAD).
-- **Secrets:** Mongo URI via env / Key Vault reference (Phase 3).
+[Deployment](../DEPLOYMENT-WEB.md) · [Batch pipeline](BATCH_PIPELINE.md) · [Security boundaries](PRODUCTION_HARDENING.md)

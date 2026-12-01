@@ -24,8 +24,8 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
+from cold_chain.adapters.logbook import Logbook  # noqa: E402
 from cold_chain.config import get_settings  # noqa: E402
-from cold_chain.logbook import Logbook  # noqa: E402
 
 
 async def main() -> int:

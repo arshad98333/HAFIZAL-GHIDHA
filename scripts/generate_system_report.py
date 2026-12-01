@@ -42,8 +42,8 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 import azure_review  # noqa: E402 -- sibling script, same scripts/ directory
 
+from cold_chain.adapters.logbook import Logbook  # noqa: E402
 from cold_chain.config import get_settings  # noqa: E402
-from cold_chain.logbook import Logbook  # noqa: E402
 
 
 async def gather_pipeline_data(wave: int) -> dict[str, Any]:

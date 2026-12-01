@@ -40,8 +40,8 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
+from cold_chain.adapters.logbook import Logbook  # noqa: E402
 from cold_chain.config import get_settings  # noqa: E402
-from cold_chain.logbook import Logbook  # noqa: E402
 
 # access_audit is deliberately excluded -- compliance trail, never cleared by this tool.
 FULL_RESET_COLLECTIONS = [

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from cold_chain import knowledge_base as kb
-from cold_chain import logbook as lb
+from cold_chain.adapters import logbook as lb
+from cold_chain.domain import knowledge_base as kb
 
 
 def test_languages_is_english_only():

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const python = process.env.EVAL_PYTHON || (process.platform === "win32" ? "venv/Scripts/python.exe" : "python");
+const python = process.env.EVAL_PYTHON || "python";
 
 export default defineConfig({
   testDir: "./e2e",

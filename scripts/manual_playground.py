@@ -20,10 +20,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from cold_chain import guardrails as gr
-from cold_chain import knowledge_base as kb
-from cold_chain.gates import GATE_A, evaluate
-from cold_chain.rules_engine import WorldState, label
+from cold_chain.domain import guardrails as gr
+from cold_chain.domain import knowledge_base as kb
+from cold_chain.domain.gates import GATE_A, evaluate
+from cold_chain.domain.rules_engine import WorldState, label
 
 # %% 1. Rules engine -- a normal in-spec chilled shipment
 state = WorldState(

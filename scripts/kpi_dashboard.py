@@ -23,10 +23,10 @@ from dotenv import load_dotenv
 
 load_dotenv(ROOT / ".env")
 
+from cold_chain.adapters.logbook import Logbook  # noqa: E402
 from cold_chain.adapters.training import preflight_check  # noqa: E402
 from cold_chain.config import get_settings  # noqa: E402
 from cold_chain.domain import kpi  # noqa: E402
-from cold_chain.logbook import Logbook  # noqa: E402
 
 
 def _holdout_count(rows: list[dict]) -> int:

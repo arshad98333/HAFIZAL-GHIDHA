@@ -1,13 +1,6 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/context";
 
-/**
- * A collapsible "what is this page" panel written for a food-safety
- * compliance officer, not a developer: what the page is for, what to type
- * in, and what comes back out. Every page that a compliance officer will
- * actually use (Ask, Simulation, LiveOps) carries one of these so nobody
- * has to guess the tool's purpose from a UI alone.
- */
 export function PageExplainer({
   whatKey,
   inputKey,

@@ -1,94 +1,33 @@
 {
   "nav": {
     "home": "Home",
-    "dashboard": "Dashboard",
     "simulation": "Simulation",
-    "pipeline": "Pipeline",
-    "guide": "Setup Guide",
-    "jobs": "Jobs",
-    "apiDocs": "API Docs",
     "ask": "Ask",
     "liveops": "LiveOps"
   },
   "landing": {
-    "badge": "GSO-aligned | Six GCC jurisdictions",
-    "title": "Cold-chain compliance AI for the Gulf",
-    "subtitle": "Explore synthetic shipment records and ask about the loaded GCC food-safety rules. The rules engine calculates shipment assessments; a qualified QA officer must review real cases.",
+    "title": "Review cold-chain shipments",
+    "subtitle": "Review shipment scenarios and food-safety rules for the Gulf. Inspect the assessment, ask a question and share a report with your quality team.",
     "ctaPrimary": "Ask a compliance question",
     "ctaSimulation": "Try simulation",
-    "ctaGuide": "Setup in one command",
     "valueTitle": "Tools for shipment review",
     "value1Title": "GCC reference rules",
     "value1Body": "Look up the loaded food-safety rules for six GCC jurisdictions.",
-    "value2Title": "Record provenance",
-    "value2Body": "Trace each generated record to its wave, rules-engine hash, and screening result.",
-    "value3Title": "Dataset checks",
-    "value3Body": "Review data quality and model evaluation scores before approving a training dataset.",
+    "value2Title": "Shipment scenarios",
+    "value2Body": "Explore temperature excursions, missing readings and expiry with repeatable test cases.",
+    "value3Title": "Advisory reports",
+    "value3Body": "Share the scenario, explanation and cited rule identifiers in a PDF.",
     "value4Title": "English and Arabic interface",
     "value4Body": "Use either interface language to inspect scenarios or ask an advisory question.",
     "jurisdictions": "SA | AE | QA | BH | KW | OM",
-    "seoTitle": "GCC Cold-Chain Compliance AI | GSO Food Safety",
-    "seoDesc": "AI-assisted cold-chain compliance for GCC food operators. GSO-aligned, rules-engine labels, Gate A/B quality gates."
-  },
-  "dashboard": {
-    "title": "Operations Dashboard",
-    "wave": "Wave",
-    "refresh": "Refresh",
-    "health": "API Health",
-    "ready": "MongoDB Ready",
-    "records": "Records",
-    "kept": "Kept",
-    "gateA": "Gate A",
-    "passed": "Passed",
-    "failed": "Failed",
-    "metrics": "Gate A Metrics",
-    "viewPipeline": "Run pipeline",
-    "apiBase": "Backend URL"
-  },
-  "pipeline": {
-    "title": "Pipeline Control",
-    "subtitle": "Trigger stages via the API. Long jobs run in the background. Poll the Jobs page for status.",
-    "plan": "Plan wave",
-    "generate": "Generate corpus",
-    "gateA": "Run Gate A",
-    "preflight": "Preflight check",
-    "rescoreHint": "For rescore only (no regenerate), use the CLI: .\\scripts\\run.ps1",
-    "started": "Job started",
-    "viewJob": "View job"
-  },
-  "guide": {
-    "title": "Setup Guide",
-    "subtitle": "One command per goal. Copy, paste, run.",
-    "prereq": "Prerequisites",
-    "prereqList": "Python 3.11+, Git, MongoDB Atlas URI, Azure OpenAI endpoint, Azure CLI authentication",
-    "windows": "Windows (PowerShell)",
-    "linux": "Linux / macOS",
-    "goals": "One command per goal",
-    "goalUpdateAll": "Update GitHub, local copy, deps, and deploy to Azure",
-    "goalRescore": "Re-score existing wave 1 data",
-    "goalSmoke": "First-time 10-record test",
-    "goalWave": "Full wave regenerate (~663 records)",
-    "goalApi": "Start API server",
-    "goalUi": "Start web UI (this app)",
-    "goalSync": "Sync to HAFIZAL-GHIDHA-main folder",
-    "backendLink": "Backend connects to",
-    "troubleshoot": "Troubleshooting",
-    "t1": "API ModuleNotFoundError uvicorn: run .\\scripts\\api_server.ps1",
-    "t2": "Gate A fails on rescore: reset MongoDB then run wave profile",
-    "t3": "PowerShell parse error: git pull main for ASCII-only scripts"
-  },
-  "jobs": {
-    "title": "Background Jobs",
-    "empty": "No jobs yet. Start a stage from Pipeline.",
-    "status": "Status",
-    "name": "Stage",
-    "wave": "Wave"
+    "seoTitle": "GCC Cold-Chain Advisory | HAFIZAL-GHIDHA",
+    "seoDesc": "Shipment simulations and advisory food-safety guidance for quality teams in six Gulf countries."
   },
   "simulation": {
     "seoTitle": "Cold-Chain Simulation | GCC Compliance AI",
     "seoDesc": "Interactive demo: synthesize temperature logs, run the rules engine, and preview field artifacts.",
-    "title": "How the simulation works",
-    "subtitle": "Pick a product, fault scenario, and jurisdiction. The rules engine labels the shipment before any LLM sees the data, exactly like the production pipeline.",
+    "title": "Shipment simulation",
+    "subtitle": "Choose a product, fault and country to inspect a synthetic shipment assessment.",
     "inputs": "Scenario inputs",
     "product": "Product",
     "fault": "Fault mode",
@@ -96,7 +35,7 @@
     "artifact": "Artifact type",
     "seed": "Random seed",
     "run": "Run simulation",
-    "empty": "Configure inputs and run to see temperature physics, disposition, and pipeline steps.",
+    "empty": "Run a scenario to see temperature readings and the rule behind its assessment.",
     "pipeline": "Pipeline steps",
     "artifactPreview": "Artifact preview (template)",
     "renderPrompt": "Render prompt (disposition stripped)",
@@ -113,9 +52,9 @@
       "qc_form_ocr": "QC form (OCR)",
       "voice_note": "Voice note transcript"
     },
-    "explainWhat": "This is a sandbox that walks through one synthetic shipment record end to end, exactly the way the automated pipeline would: it builds a temperature history, applies the deterministic rules engine (never an AI guess) to decide accept / hold-for-QA / reject, and previews what a field report about it might look like.",
-    "explainInput": "Choose the product, fault, jurisdiction, artifact format, and random seed for the synthetic shipment.",
-    "explainOutput": "The generated temperature readings on a chart, the rules-engine disposition and which rule decided it, the excursion time and remaining shelf life, a preview artifact, and any guardrail issues found in that preview text."
+    "explainWhat": "Practise a shipment review using generated temperature readings and configured rules.",
+    "explainInput": "Choose a product, fault, country and report format. Reuse the seed to repeat a scenario.",
+    "explainOutput": "Inspect the temperature chart, assessment, rule ID and sample field report."
   },
   "common": {
     "loading": "Loading...",
@@ -127,8 +66,8 @@
     "exporting": "Exporting..."
   },
   "ask": {
-    "title": "Ask the Compliance Engine",
-    "subtitle": "Ask about the loaded cold-chain rules. Answers are advisory and may need correction; citation matching does not verify their claims.",
+    "title": "Ask about the rules",
+    "subtitle": "Ask about the loaded food-safety rules. Check the cited sources before acting.",
     "seoTitle": "Compliance Q&A | GCC Cold-Chain AI",
     "seoDesc": "Advisory answers about loaded GCC cold-chain rules, with explicit evidence limitations.",
     "jurisdiction": "Jurisdiction (optional)",
@@ -139,7 +78,7 @@
     "sending": "Thinking...",
     "notConfigured": "Advisory answers are unavailable. Contact the operator.",
     "disclaimer": "A qualified QA or compliance officer makes the final decision. This tool provides advisory information.",
-    "groundedIn": "Grounded in",
+    "groundedIn": "Reference country",
     "rulesMatched": "guardrail rule(s) matched",
     "noCitation": "no jurisdiction citation loaded",
     "steps": {
@@ -167,15 +106,15 @@
     "unverifiedWarning": "The answer has missing or unknown citation identifiers. Check the source rules before acting.",
     "unverifiedRuleIds": "Unverified rule IDs",
     "unverifiedGsoCodes": "Unverified GSO clause numbers",
-    "explainWhat": "Ask about the loaded GCC cold-chain rules. One advisory response explains the available evidence and missing information; it does not authorize a shipment disposition.",
-    "explainInput": "Choose a jurisdiction and product, then enter your question in English or Arabic. Include the temperature readings, duration, and any claimed exemption.",
-    "explainOutput": "An advisory answer with a citation-identifier check. Matching identifiers do not prove that the cited rules support the answer."
+    "explainWhat": "Get an advisory explanation of the loaded cold-chain rules.",
+    "explainInput": "Include the product, country, temperature readings and duration.",
+    "explainOutput": "Read the explanation and check its citation identifiers against the source rules."
   },
   "explainer": {
-    "toggle": "What is this page? (tap to expand)",
-    "whatLabel": "What this page does",
-    "inputLabel": "What you put in",
-    "outputLabel": "What you get back"
+    "toggle": "How to use this page",
+    "whatLabel": "Purpose",
+    "inputLabel": "Inputs",
+    "outputLabel": "Results"
   },
   "liveops": {
     "badge": "Live Simulation",
@@ -198,7 +137,7 @@
     "solution": "Advisory explanation"
   },
   "access": {
-    "advisory": "Decision support only. Synthetic scenarios and configured thresholds require qualified QA review before use with real shipments.",
+    "advisory": "Portfolio demo with synthetic shipments. A qualified QA officer must review real cases.",
     "label": "Access token",
     "apply": "Use token",
     "clear": "Clear token",

@@ -17,25 +17,6 @@ async function authorizationHeaders(): Promise<Record<string, string>> {
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
 
-export type Health = { status: string; environment?: string; error?: string };
-export type Ready = { status: string; mongodb_db?: string; error?: string };
-export type Job = {
-  job_id: string;
-  name: string;
-  status: string;
-  wave?: number;
-  result?: Record<string, unknown>;
-  error?: string;
-};
-export type WaveAudit = {
-  wave: number;
-  generation_log_rows: number;
-  kept_records: number;
-  gate_a_passed: boolean | null;
-  gate_a_metrics?: Record<string, number>;
-  gate_a_failures?: string[];
-};
-
 export type SimulateResult = {
   product: string;
   fault_mode: string;
@@ -87,27 +68,6 @@ async function request<T>(path: string, init?: RequestInit, withAuth = true): Pr
 export const api = {
   baseUrl: API_BASE,
   identity: () => request<{ actor_type: string; permissions: string[]; workspaces: string[] }>("/auth/me"),
-  health: () => request<Health>("/health", undefined, false),
-  ready: () => request<Ready>("/ready", undefined, false),
-  meta: () => request<{ service: string; docs: string }>("/", undefined, false),
-  audit: (wave: number) => request<WaveAudit>(`/waves/${wave}/audit`),
-  gateA: (wave: number) => request<Record<string, unknown>>(`/waves/${wave}/gate-a`),
-  kpi: (wave: number) => request<Record<string, unknown>>(`/waves/${wave}/kpi`),
-  recordsCount: (wave: number) =>
-    request<{ total: number; kept: number; by_outcome: Record<string, number> }>(
-      `/waves/${wave}/records/count`,
-    ),
-  records: (wave: number, limit = 20, offset = 0) =>
-    request<{ total: number; records: Record<string, unknown>[] }>(
-      `/waves/${wave}/records?limit=${limit}&offset=${offset}`,
-    ),
-  jobs: (wave?: number) =>
-    request<Job[]>(`/jobs${wave ? `?wave=${wave}` : ""}`),
-  job: (id: string) => request<Job>(`/jobs/${id}`),
-  coverage: () => request<Record<string, unknown>>("/coverage"),
-  ledger: () => request<Record<string, unknown>[]>("/ledger"),
-  post: (path: string, body?: unknown) =>
-    request<Job>(path, { method: "POST", body: body ? JSON.stringify(body) : undefined }),
   simulate: (body: {
     product: string;
     fault_mode: string;

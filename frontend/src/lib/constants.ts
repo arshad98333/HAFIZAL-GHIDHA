@@ -1,2 +1,2 @@
-/** Shown when a metric or field has no value yet. ASCII only (no em dash). */
-export const EMPTY_VALUE = "n/a";
+export const PRODUCTS = ["finfish_seafood", "table_eggs", "chilled_dairy", "frozen_goods"] as const;
+export const JURISDICTIONS = ["AE", "SA", "QA", "BH", "KW", "OM"] as const;

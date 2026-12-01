@@ -1,38 +1,17 @@
 # Operations
 
-## Weekly rhythm
+## Release and recovery
 
-- Merge dependency update PRs or record why deferred.
-- Review error logs in Log Analytics for top failures.
-- Run `make check` on latest `main`.
+Follow [deployment and rollback](../DEPLOYMENT-WEB.md). Record the source commit, ACR image and ready Container App revision for each release. Confirm `/health`, `/ready`, public simulation, protected API rejection and frontend CORS after deployment.
 
-## Monthly rhythm
+`/health` checks service liveness. `/ready` checks MongoDB connectivity; it does not prove that a model provider can answer requests. Check provider failures and citation-review outcomes separately in application logs.
 
-- **Clean clone check:** fresh machine or container, follow README only, run `make install && make check`.
-- **Atlas backup restore:** operator-owned — restore into scratch environment and verify logbook reads.
-- Raise one automated check (coverage floor, lint rule, type strictness) by one notch.
+## Maintenance
 
-## Rollback
+Review dependency alerts and failed CI runs. Test the documented setup in a clean checkout after dependency changes. Restore MongoDB backups into a scratch environment and verify reads before relying on a recovery plan.
 
-1. Identify the previous GHCR image tag from the last successful CD run (`ghcr.io/arshad98333/hafizal-ghidha:<short-sha>`).
-2. GitHub Actions → CD workflow → Run workflow with the previous image tag (or update the Container Apps Job image manually).
-3. Re-run the failed stage: `az containerapp job start --name <job> --resource-group <rg> --args "<stage>" "--wave" "<n>"`.
+Rotate credentials at their issuer, update the Container App secret reference and restart the affected revision. Preserve authentication and exact CORS origins during recovery.
 
-## Health probes (Container Apps Job)
+## Data
 
-```bash
-# Liveness — config valid
-python -m cold_chain.runner health
-
-# Readiness — MongoDB reachable
-python -m cold_chain.runner ready
-```
-
-## Secrets rotation (Key Vault)
-
-When `mongodbKeyVaultSecretUri` is set in `infra/main.json`, rotate the Mongo credential in Atlas, update the Key Vault secret version, and restart the job — no redeploy required.
-
-## Data retention
-
-- `live_logs` collection: 30-day TTL (Atlas).
-- Synthetic training records: MongoDB `generation_log` per wave; export via `scripts/export_wave.py`.
+MongoDB holds advisory traces and batch generation records. `live_logs` has a 30-day TTL; other collections need an operator-owned retention policy. Advisory audit writes are best effort. Export individual research waves with `scripts/export_wave.py`; keep generated output outside git.
