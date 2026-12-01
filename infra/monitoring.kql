@@ -15,6 +15,17 @@ ContainerAppConsoleLogs_CL
     by route=tostring(e.route), bin(TimeGenerated, 5m)
 | order by TimeGenerated desc
 
+// Retrieval supply and latency. Nonempty results do not establish relevance.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "retrieval_completed"
+| summarize retrievals=count(), empty=countif(toint(e.rule_count) == 0),
+    product_mismatch=countif(e.product_mismatch == true),
+    p50_s=percentile(todouble(e.duration_s), 50), p95_s=percentile(todouble(e.duration_s), 95),
+    p99_s=percentile(todouble(e.duration_s), 99)
+    by kind=tostring(e.kind), bin(TimeGenerated, 5m)
+
 // Azure provider attempts, retries and reported usage. Missing usage is not zero cost.
 ContainerAppConsoleLogs_CL
 | where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"

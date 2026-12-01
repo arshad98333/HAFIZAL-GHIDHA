@@ -32,6 +32,19 @@ jobs:
         run: python -m evals.agentic.datasets
       - name: Replay committed scores against independent upstream metrics
         run: python scripts/verify_agentic_artifacts.py benchmarks/agentic/2026-11-30 --source-root .baseline
+      - name: Check out the domain evaluation source
+        uses: actions/checkout@v4
+        with:
+          ref: d837a5d02f8bf80f8362aaae452ab47c29d3ba14
+          path: .domain-baseline
+      - name: Restore the recorded Windows dataset bytes
+        working-directory: .domain-baseline
+        run: python -c "from pathlib import Path; p=Path('evals/golden/domain.json'); p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))"
+      - name: Replay 250-case domain scores and unchanged candidate evidence
+        working-directory: .domain-baseline
+        run: python -m evals.domain_eval --verify ../benchmarks/domain/2026-12-01
+      - name: Verify the public website summary
+        run: python -m evals.domain_summary benchmarks/domain/2026-12-01 --verify
 
   golden:
     runs-on: ubuntu-24.04

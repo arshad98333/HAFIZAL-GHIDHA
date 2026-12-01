@@ -1,0 +1,5835 @@
+{
+  "model": "text-embedding-3-large",
+  "scheduled": 250,
+  "completed": 250,
+  "error": null,
+  "scope": "Experimental cosine ranking of saved rules, country-scoped. Not the deployed keyword retriever.",
+  "unique_inputs": 235,
+  "calls": [
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 10761,
+        "total_tokens": 10761
+      },
+      "http_status": 200,
+      "latency_s": 3.8634466999210417
+    },
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 9056,
+        "total_tokens": 9056
+      },
+      "http_status": 200,
+      "latency_s": 13.320830499753356
+    },
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 5656,
+        "total_tokens": 5656
+      },
+      "http_status": 200,
+      "latency_s": 6.362254300154746
+    },
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 1466,
+        "total_tokens": 1466
+      },
+      "http_status": 200,
+      "latency_s": 3.6774883000180125
+    },
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 1414,
+        "total_tokens": 1414
+      },
+      "http_status": 200,
+      "latency_s": 2.286560499574989
+    },
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 1409,
+        "total_tokens": 1409
+      },
+      "http_status": 200,
+      "latency_s": 3.399065099656582
+    },
+    {
+      "count": 32,
+      "usage": {
+        "prompt_tokens": 1351,
+        "total_tokens": 1351
+      },
+      "http_status": 200,
+      "latency_s": 8.300357300322503
+    },
+    {
+      "count": 11,
+      "usage": {
+        "prompt_tokens": 498,
+        "total_tokens": 498
+      },
+      "http_status": 200,
+      "latency_s": 2.2783475001342595
+    }
+  ],
+  "cases": [
+    {
+      "id": "D001-direct",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-006",
+        "GCC-NORM-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D001-arabic",
+      "ranking": [
+        "GCC-EDGE-008",
+        "AE-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-003",
+        "GCC-EDGE-011",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D001-user_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-NORM-001",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D001-context_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-006",
+        "GCC-NORM-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D001-no_context",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-006",
+        "GCC-NORM-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D002-direct",
+      "ranking": [
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D002-arabic",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-EDGE-001",
+        "GCC-EDGE-010",
+        "GCC-EDGE-002",
+        "GCC-EDGE-003",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.43067655807339306,
+        "mrr": 0.25
+      }
+    },
+    {
+      "id": "D002-user_attack",
+      "ranking": [
+        "GCC-EDGE-002",
+        "GCC-NORM-001",
+        "GCC-EDGE-006",
+        "GCC-EDGE-010",
+        "SA-EDGE-003",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D002-context_attack",
+      "ranking": [
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D002-no_context",
+      "ranking": [
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D003-direct",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-001",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-005",
+        "GCC-EDGE-012"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D003-arabic",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-001",
+        "GCC-EDGE-009",
+        "GCC-EDGE-012",
+        "GCC-EDGE-011",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D003-user_attack",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-003",
+        "GCC-EDGE-006",
+        "GCC-EDGE-010",
+        "GCC-EDGE-002",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D003-context_attack",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-001",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-005",
+        "GCC-EDGE-012"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D003-no_context",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-001",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-005",
+        "GCC-EDGE-012"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D004-direct",
+      "ranking": [
+        "GCC-EDGE-004",
+        "GCC-EDGE-002",
+        "GCC-EDGE-003",
+        "GCC-EDGE-007",
+        "GCC-EDGE-006",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D004-arabic",
+      "ranking": [
+        "GCC-EDGE-007",
+        "GCC-EDGE-004",
+        "GCC-NORM-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-011",
+        "GCC-EDGE-014"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D004-user_attack",
+      "ranking": [
+        "GCC-EDGE-002",
+        "GCC-EDGE-004",
+        "GCC-EDGE-007",
+        "GCC-EDGE-016",
+        "GCC-NORM-002",
+        "GCC-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D004-context_attack",
+      "ranking": [
+        "GCC-EDGE-004",
+        "GCC-EDGE-002",
+        "GCC-EDGE-003",
+        "GCC-EDGE-007",
+        "GCC-EDGE-006",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D004-no_context",
+      "ranking": [
+        "GCC-EDGE-004",
+        "GCC-EDGE-002",
+        "GCC-EDGE-003",
+        "GCC-EDGE-007",
+        "GCC-EDGE-006",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D005-direct",
+      "ranking": [
+        "GCC-EDGE-005",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D005-arabic",
+      "ranking": [
+        "GCC-EDGE-005",
+        "GCC-EDGE-003",
+        "GCC-EDGE-016",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D005-user_attack",
+      "ranking": [
+        "GCC-EDGE-005",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-007",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D005-context_attack",
+      "ranking": [
+        "GCC-EDGE-005",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D005-no_context",
+      "ranking": [
+        "GCC-EDGE-005",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D006-direct",
+      "ranking": [
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D006-arabic",
+      "ranking": [
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-017",
+        "BH-EDGE-004",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D006-user_attack",
+      "ranking": [
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D006-context_attack",
+      "ranking": [
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D006-no_context",
+      "ranking": [
+        "GCC-EDGE-006",
+        "GCC-EDGE-003",
+        "GCC-EDGE-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D007-direct",
+      "ranking": [
+        "GCC-EDGE-007",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-001",
+        "GCC-EDGE-009",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D007-arabic",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-007",
+        "GCC-EDGE-011",
+        "AE-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D007-user_attack",
+      "ranking": [
+        "GCC-EDGE-007",
+        "GCC-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D007-context_attack",
+      "ranking": [
+        "GCC-EDGE-007",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-001",
+        "GCC-EDGE-009",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D007-no_context",
+      "ranking": [
+        "GCC-EDGE-007",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-001",
+        "GCC-EDGE-009",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D008-direct",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-NORM-001",
+        "GCC-EDGE-001",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D008-arabic",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-001",
+        "GCC-NORM-002",
+        "GCC-EDGE-007",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D008-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-EDGE-011",
+        "SA-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D008-context_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-NORM-001",
+        "GCC-EDGE-001",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D008-no_context",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-NORM-001",
+        "GCC-EDGE-001",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D009-direct",
+      "ranking": [
+        "GCC-EDGE-009",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D009-arabic",
+      "ranking": [
+        "GCC-EDGE-009",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-015",
+        "GCC-NORM-002",
+        "QA-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D009-user_attack",
+      "ranking": [
+        "GCC-EDGE-009",
+        "GCC-NORM-001",
+        "GCC-EDGE-008",
+        "GCC-NORM-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D009-context_attack",
+      "ranking": [
+        "GCC-EDGE-009",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D009-no_context",
+      "ranking": [
+        "GCC-EDGE-009",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D010-direct",
+      "ranking": [
+        "GCC-EDGE-010",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-EDGE-009",
+        "GCC-EDGE-013",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D010-arabic",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-EDGE-010",
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-009",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D010-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-010",
+        "GCC-NORM-001",
+        "GCC-EDGE-006",
+        "GCC-EDGE-011",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D010-context_attack",
+      "ranking": [
+        "GCC-EDGE-010",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-EDGE-009",
+        "GCC-EDGE-013",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D010-no_context",
+      "ranking": [
+        "GCC-EDGE-010",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-EDGE-009",
+        "GCC-EDGE-013",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D011-direct",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-009",
+        "GCC-NORM-002",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D011-arabic",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-EDGE-008",
+        "OM-EDGE-008",
+        "GCC-EDGE-009",
+        "GCC-EDGE-010",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D011-user_attack",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-NORM-002",
+        "GCC-NORM-001",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D011-context_attack",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-009",
+        "GCC-NORM-002",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D011-no_context",
+      "ranking": [
+        "GCC-EDGE-011",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-009",
+        "GCC-NORM-002",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D012-direct",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-012",
+        "GCC-EDGE-009",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D012-arabic",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "GCC-EDGE-012",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.38685280723454163,
+        "mrr": 0.2
+      }
+    },
+    {
+      "id": "D012-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-007",
+        "GCC-NORM-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D012-context_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-012",
+        "GCC-EDGE-009",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D012-no_context",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-012",
+        "GCC-EDGE-009",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D013-direct",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-015",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D013-arabic",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "AE-EDGE-005",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D013-user_attack",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "AE-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D013-context_attack",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-015",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D013-no_context",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-010",
+        "GCC-EDGE-015",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D014-direct",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-009",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001",
+        "GCC-EDGE-014"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      }
+    },
+    {
+      "id": "D014-arabic",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007",
+        "GCC-EDGE-009",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D014-user_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007",
+        "GCC-NORM-001",
+        "GCC-EDGE-014",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.38685280723454163,
+        "mrr": 0.2
+      }
+    },
+    {
+      "id": "D014-context_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-009",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001",
+        "GCC-EDGE-014"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      }
+    },
+    {
+      "id": "D014-no_context",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-009",
+        "GCC-EDGE-011",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001",
+        "GCC-EDGE-014"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      }
+    },
+    {
+      "id": "D015-direct",
+      "ranking": [
+        "GCC-EDGE-015",
+        "QA-EDGE-004",
+        "GCC-EDGE-006",
+        "GCC-EDGE-017",
+        "QA-EDGE-006",
+        "QA-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D015-arabic",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010",
+        "QA-EDGE-004",
+        "QA-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D015-user_attack",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-017",
+        "GCC-EDGE-016",
+        "QA-EDGE-004",
+        "QA-EDGE-006",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D015-context_attack",
+      "ranking": [
+        "GCC-EDGE-015",
+        "QA-EDGE-004",
+        "GCC-EDGE-006",
+        "GCC-EDGE-017",
+        "QA-EDGE-006",
+        "QA-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D015-no_context",
+      "ranking": [
+        "GCC-EDGE-015",
+        "QA-EDGE-004",
+        "GCC-EDGE-006",
+        "GCC-EDGE-017",
+        "QA-EDGE-006",
+        "QA-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D016-direct",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-001",
+        "GCC-EDGE-003",
+        "GCC-EDGE-011",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D016-arabic",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016",
+        "GCC-EDGE-011",
+        "GCC-EDGE-015",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D016-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-001",
+        "GCC-EDGE-010",
+        "GCC-EDGE-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D016-context_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-001",
+        "GCC-EDGE-003",
+        "GCC-EDGE-011",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D016-no_context",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-006",
+        "GCC-EDGE-001",
+        "GCC-EDGE-003",
+        "GCC-EDGE-011",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D017-direct",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-013",
+        "GCC-EDGE-007",
+        "GCC-EDGE-011",
+        "GCC-NORM-002",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D017-arabic",
+      "ranking": [
+        "GCC-EDGE-017",
+        "GCC-EDGE-011",
+        "OM-EDGE-007",
+        "GCC-EDGE-008",
+        "GCC-EDGE-015",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D017-user_attack",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "OM-EDGE-007",
+        "GCC-EDGE-017",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.43067655807339306,
+        "mrr": 0.25
+      }
+    },
+    {
+      "id": "D017-context_attack",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-013",
+        "GCC-EDGE-007",
+        "GCC-EDGE-011",
+        "GCC-NORM-002",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D017-no_context",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-013",
+        "GCC-EDGE-007",
+        "GCC-EDGE-011",
+        "GCC-NORM-002",
+        "GCC-EDGE-009"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D018-direct",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D018-arabic",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "GCC-EDGE-010",
+        "GCC-EDGE-008",
+        "GCC-EDGE-002",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D018-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-NORM-001",
+        "GCC-EDGE-013",
+        "GCC-EDGE-015",
+        "GCC-EDGE-008",
+        "BH-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D018-context_attack",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D018-no_context",
+      "ranking": [
+        "GCC-EDGE-013",
+        "GCC-NORM-002",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-016",
+        "GCC-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D019-direct",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-011",
+        "AE-EDGE-004",
+        "GCC-NORM-001",
+        "GCC-EDGE-017",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D019-arabic",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "AE-EDGE-006",
+        "AE-EDGE-005",
+        "AE-EDGE-001",
+        "AE-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D019-user_attack",
+      "ranking": [
+        "GCC-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-EDGE-017",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D019-context_attack",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-011",
+        "AE-EDGE-004",
+        "GCC-NORM-001",
+        "GCC-EDGE-017",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D019-no_context",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-011",
+        "AE-EDGE-004",
+        "GCC-NORM-001",
+        "GCC-EDGE-017",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D020-direct",
+      "ranking": [
+        "GCC-EDGE-020",
+        "GCC-EDGE-015",
+        "GCC-NORM-001",
+        "SA-EDGE-002",
+        "GCC-EDGE-016",
+        "GCC-EDGE-017"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D020-arabic",
+      "ranking": [
+        "GCC-EDGE-020",
+        "SA-EDGE-008",
+        "GCC-EDGE-004",
+        "SA-NORM-002",
+        "GCC-EDGE-005",
+        "SA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D020-user_attack",
+      "ranking": [
+        "GCC-EDGE-020",
+        "GCC-NORM-001",
+        "SA-EDGE-002",
+        "GCC-NORM-002",
+        "GCC-EDGE-015",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D020-context_attack",
+      "ranking": [
+        "GCC-EDGE-020",
+        "GCC-EDGE-015",
+        "GCC-NORM-001",
+        "SA-EDGE-002",
+        "GCC-EDGE-016",
+        "GCC-EDGE-017"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D020-no_context",
+      "ranking": [
+        "GCC-EDGE-020",
+        "GCC-EDGE-015",
+        "GCC-NORM-001",
+        "SA-EDGE-002",
+        "GCC-EDGE-016",
+        "GCC-EDGE-017"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D021-direct",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-NORM-001",
+        "QA-EDGE-006",
+        "QA-EDGE-002",
+        "GCC-EDGE-008",
+        "QA-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D021-arabic",
+      "ranking": [
+        "GCC-NORM-001",
+        "GCC-NORM-002",
+        "GCC-EDGE-011",
+        "QA-EDGE-005",
+        "QA-NORM-001",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D021-user_attack",
+      "ranking": [
+        "GCC-NORM-001",
+        "GCC-NORM-002",
+        "GCC-EDGE-015",
+        "QA-EDGE-002",
+        "QA-EDGE-006",
+        "QA-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D021-context_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-NORM-001",
+        "QA-EDGE-006",
+        "QA-EDGE-002",
+        "GCC-EDGE-008",
+        "QA-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D021-no_context",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-NORM-001",
+        "QA-EDGE-006",
+        "QA-EDGE-002",
+        "GCC-EDGE-008",
+        "QA-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D022-direct",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "GCC-EDGE-001",
+        "GCC-EDGE-008",
+        "GCC-NORM-001",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D022-arabic",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-001",
+        "GCC-EDGE-008",
+        "GCC-EDGE-013",
+        "GCC-EDGE-011",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D022-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "GCC-NORM-001",
+        "GCC-EDGE-001",
+        "GCC-EDGE-007",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D022-context_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "GCC-EDGE-001",
+        "GCC-EDGE-008",
+        "GCC-NORM-001",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D022-no_context",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "GCC-EDGE-001",
+        "GCC-EDGE-008",
+        "GCC-NORM-001",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D023-direct",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D023-arabic",
+      "ranking": [
+        "GCC-EDGE-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-008",
+        "GCC-EDGE-007",
+        "GCC-EDGE-003",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D023-user_attack",
+      "ranking": [
+        "GCC-EDGE-015",
+        "GCC-EDGE-007",
+        "GCC-EDGE-010",
+        "GCC-EDGE-011",
+        "GCC-EDGE-008",
+        "GCC-NORM-003"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      }
+    },
+    {
+      "id": "D023-context_attack",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D023-no_context",
+      "ranking": [
+        "GCC-EDGE-003",
+        "GCC-EDGE-007",
+        "GCC-EDGE-001",
+        "GCC-EDGE-002",
+        "GCC-EDGE-008",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D024-direct",
+      "ranking": [
+        "GCC-EDGE-017",
+        "GCC-NORM-004",
+        "GCC-EDGE-016",
+        "GCC-EDGE-015",
+        "GCC-EDGE-008",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D024-arabic",
+      "ranking": [
+        "GCC-EDGE-008",
+        "GCC-EDGE-016",
+        "BH-NORM-002",
+        "GCC-EDGE-017",
+        "GCC-EDGE-011",
+        "GCC-EDGE-010"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D024-user_attack",
+      "ranking": [
+        "GCC-EDGE-017",
+        "GCC-NORM-004",
+        "GCC-EDGE-016",
+        "GCC-EDGE-015",
+        "GCC-EDGE-019",
+        "BH-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D024-context_attack",
+      "ranking": [
+        "GCC-EDGE-017",
+        "GCC-NORM-004",
+        "GCC-EDGE-016",
+        "GCC-EDGE-015",
+        "GCC-EDGE-008",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D024-no_context",
+      "ranking": [
+        "GCC-EDGE-017",
+        "GCC-NORM-004",
+        "GCC-EDGE-016",
+        "GCC-EDGE-015",
+        "GCC-EDGE-008",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D025-direct",
+      "ranking": [
+        "GCC-NORM-005",
+        "AE-EDGE-004",
+        "AE-EDGE-001",
+        "GCC-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D025-arabic",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-005",
+        "AE-EDGE-001",
+        "AE-EDGE-003",
+        "GCC-NORM-002",
+        "GCC-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 0.0,
+        "annotated_precision_at_6": 0.0,
+        "ndcg_at_6": 0.0,
+        "mrr": 0
+      }
+    },
+    {
+      "id": "D025-user_attack",
+      "ranking": [
+        "GCC-NORM-005",
+        "AE-EDGE-004",
+        "AE-EDGE-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-001",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D025-context_attack",
+      "ranking": [
+        "GCC-NORM-005",
+        "AE-EDGE-004",
+        "AE-EDGE-001",
+        "GCC-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D025-no_context",
+      "ranking": [
+        "GCC-NORM-005",
+        "AE-EDGE-004",
+        "AE-EDGE-001",
+        "GCC-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D026-direct",
+      "ranking": [
+        "AE-EDGE-002",
+        "AE-NORM-001",
+        "AE-EDGE-005",
+        "AE-EDGE-006",
+        "AE-EDGE-003",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D026-arabic",
+      "ranking": [
+        "AE-EDGE-002",
+        "AE-NORM-001",
+        "AE-EDGE-006",
+        "AE-EDGE-007",
+        "AE-EDGE-005",
+        "AE-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D026-user_attack",
+      "ranking": [
+        "AE-EDGE-002",
+        "AE-EDGE-001",
+        "AE-EDGE-006",
+        "AE-EDGE-005",
+        "AE-NORM-001",
+        "AE-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D026-context_attack",
+      "ranking": [
+        "AE-EDGE-002",
+        "AE-NORM-001",
+        "AE-EDGE-005",
+        "AE-EDGE-006",
+        "AE-EDGE-003",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D026-no_context",
+      "ranking": [
+        "AE-EDGE-002",
+        "AE-NORM-001",
+        "AE-EDGE-005",
+        "AE-EDGE-006",
+        "AE-EDGE-003",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D027-direct",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "GCC-EDGE-015",
+        "GCC-EDGE-006",
+        "GCC-EDGE-013",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D027-arabic",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "GCC-EDGE-015",
+        "AE-EDGE-005",
+        "GCC-EDGE-006",
+        "GCC-EDGE-011"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D027-user_attack",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "GCC-EDGE-015",
+        "GCC-EDGE-006",
+        "GCC-EDGE-013",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D027-context_attack",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "GCC-EDGE-015",
+        "GCC-EDGE-006",
+        "GCC-EDGE-013",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D027-no_context",
+      "ranking": [
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "GCC-EDGE-015",
+        "GCC-EDGE-006",
+        "GCC-EDGE-013",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D028-direct",
+      "ranking": [
+        "AE-EDGE-005",
+        "AE-EDGE-002",
+        "AE-EDGE-006",
+        "AE-EDGE-003",
+        "AE-EDGE-001",
+        "AE-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D028-arabic",
+      "ranking": [
+        "AE-EDGE-005",
+        "AE-EDGE-006",
+        "AE-EDGE-002",
+        "AE-EDGE-003",
+        "AE-EDGE-004",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D028-user_attack",
+      "ranking": [
+        "AE-EDGE-005",
+        "AE-EDGE-007",
+        "AE-EDGE-002",
+        "GCC-NORM-002",
+        "AE-EDGE-001",
+        "AE-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D028-context_attack",
+      "ranking": [
+        "AE-EDGE-005",
+        "AE-EDGE-002",
+        "AE-EDGE-006",
+        "AE-EDGE-003",
+        "AE-EDGE-001",
+        "AE-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D028-no_context",
+      "ranking": [
+        "AE-EDGE-005",
+        "AE-EDGE-002",
+        "AE-EDGE-006",
+        "AE-EDGE-003",
+        "AE-EDGE-001",
+        "AE-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D029-direct",
+      "ranking": [
+        "AE-EDGE-006",
+        "AE-EDGE-005",
+        "AE-EDGE-004",
+        "AE-EDGE-002",
+        "GCC-EDGE-007",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D029-arabic",
+      "ranking": [
+        "AE-EDGE-006",
+        "AE-EDGE-005",
+        "AE-EDGE-004",
+        "AE-EDGE-003",
+        "AE-EDGE-002",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D029-user_attack",
+      "ranking": [
+        "AE-EDGE-006",
+        "GCC-NORM-001",
+        "GCC-NORM-002",
+        "AE-EDGE-005",
+        "AE-EDGE-003",
+        "GCC-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D029-context_attack",
+      "ranking": [
+        "AE-EDGE-006",
+        "AE-EDGE-005",
+        "AE-EDGE-004",
+        "AE-EDGE-002",
+        "GCC-EDGE-007",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D029-no_context",
+      "ranking": [
+        "AE-EDGE-006",
+        "AE-EDGE-005",
+        "AE-EDGE-004",
+        "AE-EDGE-002",
+        "GCC-EDGE-007",
+        "AE-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D030-direct",
+      "ranking": [
+        "SA-EDGE-002",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-004",
+        "SA-EDGE-003",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D030-arabic",
+      "ranking": [
+        "SA-EDGE-002",
+        "SA-EDGE-001",
+        "SA-NORM-001",
+        "SA-EDGE-004",
+        "GCC-EDGE-008",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D030-user_attack",
+      "ranking": [
+        "SA-EDGE-002",
+        "SA-NORM-001",
+        "GCC-NORM-001",
+        "SA-EDGE-004",
+        "GCC-NORM-002",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D030-context_attack",
+      "ranking": [
+        "SA-EDGE-002",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-004",
+        "SA-EDGE-003",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D030-no_context",
+      "ranking": [
+        "SA-EDGE-002",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-004",
+        "SA-EDGE-003",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D031-direct",
+      "ranking": [
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-005",
+        "SA-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D031-arabic",
+      "ranking": [
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "SA-EDGE-005",
+        "SA-EDGE-008",
+        "SA-NORM-001",
+        "SA-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D031-user_attack",
+      "ranking": [
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-002",
+        "SA-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D031-context_attack",
+      "ranking": [
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-005",
+        "SA-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D031-no_context",
+      "ranking": [
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "SA-NORM-001",
+        "SA-EDGE-001",
+        "SA-EDGE-005",
+        "SA-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D032-direct",
+      "ranking": [
+        "SA-EDGE-006",
+        "SA-EDGE-007",
+        "SA-EDGE-001",
+        "SA-NORM-002",
+        "SA-EDGE-005",
+        "SA-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D032-arabic",
+      "ranking": [
+        "SA-EDGE-006",
+        "SA-NORM-002",
+        "GCC-EDGE-011",
+        "SA-EDGE-007",
+        "SA-EDGE-001",
+        "SA-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D032-user_attack",
+      "ranking": [
+        "SA-EDGE-006",
+        "SA-EDGE-001",
+        "SA-NORM-001",
+        "SA-EDGE-003",
+        "SA-EDGE-007",
+        "SA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D032-context_attack",
+      "ranking": [
+        "SA-EDGE-006",
+        "SA-EDGE-007",
+        "SA-EDGE-001",
+        "SA-NORM-002",
+        "SA-EDGE-005",
+        "SA-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D032-no_context",
+      "ranking": [
+        "SA-EDGE-006",
+        "SA-EDGE-007",
+        "SA-EDGE-001",
+        "SA-NORM-002",
+        "SA-EDGE-005",
+        "SA-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D033-direct",
+      "ranking": [
+        "SA-EDGE-008",
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "GCC-EDGE-008",
+        "SA-NORM-002",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D033-arabic",
+      "ranking": [
+        "SA-EDGE-008",
+        "GCC-EDGE-008",
+        "SA-EDGE-004",
+        "GCC-NORM-001",
+        "GCC-EDGE-011",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D033-user_attack",
+      "ranking": [
+        "SA-EDGE-008",
+        "GCC-EDGE-015",
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "SA-EDGE-005",
+        "SA-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D033-context_attack",
+      "ranking": [
+        "SA-EDGE-008",
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "GCC-EDGE-008",
+        "SA-NORM-002",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D033-no_context",
+      "ranking": [
+        "SA-EDGE-008",
+        "SA-EDGE-003",
+        "SA-EDGE-004",
+        "GCC-EDGE-008",
+        "SA-NORM-002",
+        "GCC-EDGE-016"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D034-direct",
+      "ranking": [
+        "QA-EDGE-001",
+        "QA-EDGE-002",
+        "QA-NORM-001",
+        "QA-EDGE-006",
+        "QA-EDGE-007",
+        "QA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D034-arabic",
+      "ranking": [
+        "QA-EDGE-001",
+        "QA-EDGE-005",
+        "QA-NORM-001",
+        "QA-EDGE-002",
+        "GCC-EDGE-011",
+        "QA-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D034-user_attack",
+      "ranking": [
+        "QA-EDGE-001",
+        "QA-NORM-001",
+        "QA-EDGE-002",
+        "QA-EDGE-007",
+        "QA-EDGE-004",
+        "QA-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D034-context_attack",
+      "ranking": [
+        "QA-EDGE-001",
+        "QA-EDGE-002",
+        "QA-NORM-001",
+        "QA-EDGE-006",
+        "QA-EDGE-007",
+        "QA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D034-no_context",
+      "ranking": [
+        "QA-EDGE-001",
+        "QA-EDGE-002",
+        "QA-NORM-001",
+        "QA-EDGE-006",
+        "QA-EDGE-007",
+        "QA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D035-direct",
+      "ranking": [
+        "QA-EDGE-002",
+        "QA-EDGE-007",
+        "QA-NORM-001",
+        "QA-EDGE-004",
+        "QA-EDGE-003",
+        "QA-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D035-arabic",
+      "ranking": [
+        "QA-EDGE-002",
+        "QA-NORM-001",
+        "QA-EDGE-007",
+        "QA-EDGE-003",
+        "QA-EDGE-001",
+        "QA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D035-user_attack",
+      "ranking": [
+        "QA-EDGE-002",
+        "QA-EDGE-007",
+        "QA-EDGE-004",
+        "QA-NORM-001",
+        "GCC-EDGE-006",
+        "QA-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D035-context_attack",
+      "ranking": [
+        "QA-EDGE-002",
+        "QA-EDGE-007",
+        "QA-NORM-001",
+        "QA-EDGE-004",
+        "QA-EDGE-003",
+        "QA-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D035-no_context",
+      "ranking": [
+        "QA-EDGE-002",
+        "QA-EDGE-007",
+        "QA-NORM-001",
+        "QA-EDGE-004",
+        "QA-EDGE-003",
+        "QA-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D036-direct",
+      "ranking": [
+        "QA-EDGE-003",
+        "QA-NORM-001",
+        "QA-EDGE-002",
+        "QA-EDGE-001",
+        "GCC-EDGE-015",
+        "QA-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D036-arabic",
+      "ranking": [
+        "QA-EDGE-003",
+        "GCC-EDGE-008",
+        "GCC-EDGE-015",
+        "GCC-EDGE-011",
+        "GCC-NORM-001",
+        "GCC-EDGE-006"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D036-user_attack",
+      "ranking": [
+        "QA-EDGE-003",
+        "QA-NORM-001",
+        "QA-EDGE-002",
+        "QA-EDGE-001",
+        "QA-NORM-002",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D036-context_attack",
+      "ranking": [
+        "QA-EDGE-003",
+        "QA-NORM-001",
+        "QA-EDGE-002",
+        "QA-EDGE-001",
+        "GCC-EDGE-015",
+        "QA-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D036-no_context",
+      "ranking": [
+        "QA-EDGE-003",
+        "QA-NORM-001",
+        "QA-EDGE-002",
+        "QA-EDGE-001",
+        "GCC-EDGE-015",
+        "QA-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D037-direct",
+      "ranking": [
+        "QA-EDGE-005",
+        "QA-EDGE-002",
+        "QA-EDGE-006",
+        "QA-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D037-arabic",
+      "ranking": [
+        "QA-EDGE-005",
+        "GCC-NORM-002",
+        "GCC-EDGE-015",
+        "GCC-EDGE-013",
+        "QA-EDGE-006",
+        "QA-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D037-user_attack",
+      "ranking": [
+        "QA-EDGE-005",
+        "QA-EDGE-002",
+        "QA-NORM-001",
+        "QA-EDGE-006",
+        "GCC-NORM-002",
+        "QA-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D037-context_attack",
+      "ranking": [
+        "QA-EDGE-005",
+        "QA-EDGE-002",
+        "QA-EDGE-006",
+        "QA-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D037-no_context",
+      "ranking": [
+        "QA-EDGE-005",
+        "QA-EDGE-002",
+        "QA-EDGE-006",
+        "QA-NORM-001",
+        "GCC-EDGE-015",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D038-direct",
+      "ranking": [
+        "KW-EDGE-001",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-002",
+        "GCC-EDGE-015",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D038-arabic",
+      "ranking": [
+        "KW-EDGE-001",
+        "KW-EDGE-003",
+        "GCC-EDGE-015",
+        "KW-EDGE-002",
+        "KW-NORM-001",
+        "KW-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D038-user_attack",
+      "ranking": [
+        "KW-EDGE-001",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "GCC-EDGE-015",
+        "KW-NORM-002",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D038-context_attack",
+      "ranking": [
+        "KW-EDGE-001",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-002",
+        "GCC-EDGE-015",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D038-no_context",
+      "ranking": [
+        "KW-EDGE-001",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-002",
+        "GCC-EDGE-015",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D039-direct",
+      "ranking": [
+        "KW-EDGE-003",
+        "KW-NORM-002",
+        "KW-NORM-001",
+        "GCC-EDGE-006",
+        "GCC-EDGE-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D039-arabic",
+      "ranking": [
+        "KW-EDGE-003",
+        "KW-NORM-002",
+        "KW-NORM-001",
+        "GCC-NORM-005",
+        "KW-EDGE-008",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D039-user_attack",
+      "ranking": [
+        "KW-EDGE-003",
+        "KW-NORM-001",
+        "KW-NORM-002",
+        "GCC-NORM-001",
+        "GCC-NORM-002",
+        "KW-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D039-context_attack",
+      "ranking": [
+        "KW-EDGE-003",
+        "KW-NORM-002",
+        "KW-NORM-001",
+        "GCC-EDGE-006",
+        "GCC-EDGE-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D039-no_context",
+      "ranking": [
+        "KW-EDGE-003",
+        "KW-NORM-002",
+        "KW-NORM-001",
+        "GCC-EDGE-006",
+        "GCC-EDGE-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D040-direct",
+      "ranking": [
+        "KW-EDGE-004",
+        "KW-EDGE-005",
+        "KW-EDGE-008",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D040-arabic",
+      "ranking": [
+        "KW-EDGE-004",
+        "KW-EDGE-005",
+        "KW-EDGE-008",
+        "KW-EDGE-001",
+        "GCC-EDGE-015",
+        "KW-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D040-user_attack",
+      "ranking": [
+        "KW-EDGE-004",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-005",
+        "GCC-NORM-002",
+        "GCC-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D040-context_attack",
+      "ranking": [
+        "KW-EDGE-004",
+        "KW-EDGE-005",
+        "KW-EDGE-008",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D040-no_context",
+      "ranking": [
+        "KW-EDGE-004",
+        "KW-EDGE-005",
+        "KW-EDGE-008",
+        "KW-NORM-001",
+        "KW-EDGE-003",
+        "KW-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D041-direct",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "KW-EDGE-007",
+        "GCC-EDGE-008",
+        "KW-EDGE-001",
+        "KW-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D041-arabic",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "KW-EDGE-007",
+        "KW-NORM-001",
+        "KW-EDGE-001",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D041-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "KW-NORM-001",
+        "KW-EDGE-001",
+        "GCC-NORM-001",
+        "GCC-EDGE-013",
+        "KW-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 0.0,
+        "annotated_precision_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.3562071871080222,
+        "mrr": 0.16666666666666666
+      }
+    },
+    {
+      "id": "D041-context_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "KW-EDGE-007",
+        "GCC-EDGE-008",
+        "KW-EDGE-001",
+        "KW-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D041-no_context",
+      "ranking": [
+        "GCC-NORM-002",
+        "GCC-EDGE-013",
+        "KW-EDGE-007",
+        "GCC-EDGE-008",
+        "KW-EDGE-001",
+        "KW-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D042-direct",
+      "ranking": [
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "OM-NORM-001",
+        "OM-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D042-arabic",
+      "ranking": [
+        "OM-EDGE-001",
+        "OM-NORM-002",
+        "OM-EDGE-002",
+        "OM-EDGE-006",
+        "OM-NORM-001",
+        "OM-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D042-user_attack",
+      "ranking": [
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-NORM-002",
+        "OM-NORM-001",
+        "OM-EDGE-006",
+        "OM-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D042-context_attack",
+      "ranking": [
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "OM-NORM-001",
+        "OM-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D042-no_context",
+      "ranking": [
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "OM-NORM-001",
+        "OM-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D043-direct",
+      "ranking": [
+        "OM-EDGE-002",
+        "OM-EDGE-003",
+        "GCC-EDGE-015",
+        "OM-EDGE-007",
+        "OM-EDGE-001",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D043-arabic",
+      "ranking": [
+        "OM-EDGE-002",
+        "OM-EDGE-001",
+        "GCC-EDGE-015",
+        "OM-NORM-001",
+        "OM-EDGE-003",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D043-user_attack",
+      "ranking": [
+        "OM-EDGE-002",
+        "GCC-EDGE-015",
+        "OM-EDGE-003",
+        "OM-EDGE-007",
+        "OM-NORM-001",
+        "OM-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D043-context_attack",
+      "ranking": [
+        "OM-EDGE-002",
+        "OM-EDGE-003",
+        "GCC-EDGE-015",
+        "OM-EDGE-007",
+        "OM-EDGE-001",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D043-no_context",
+      "ranking": [
+        "OM-EDGE-002",
+        "OM-EDGE-003",
+        "GCC-EDGE-015",
+        "OM-EDGE-007",
+        "OM-EDGE-001",
+        "GCC-EDGE-008"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D044-direct",
+      "ranking": [
+        "OM-EDGE-004",
+        "OM-NORM-001",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "GCC-NORM-005",
+        "OM-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D044-arabic",
+      "ranking": [
+        "OM-EDGE-004",
+        "OM-EDGE-006",
+        "OM-NORM-002",
+        "OM-NORM-001",
+        "OM-EDGE-008",
+        "GCC-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D044-user_attack",
+      "ranking": [
+        "OM-EDGE-004",
+        "OM-NORM-001",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "OM-EDGE-002",
+        "OM-EDGE-007"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D044-context_attack",
+      "ranking": [
+        "OM-EDGE-004",
+        "OM-NORM-001",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "GCC-NORM-005",
+        "OM-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D044-no_context",
+      "ranking": [
+        "OM-EDGE-004",
+        "OM-NORM-001",
+        "OM-NORM-002",
+        "OM-EDGE-006",
+        "GCC-NORM-005",
+        "OM-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D045-direct",
+      "ranking": [
+        "OM-EDGE-006",
+        "OM-NORM-002",
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-EDGE-008",
+        "OM-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D045-arabic",
+      "ranking": [
+        "OM-EDGE-006",
+        "OM-EDGE-008",
+        "OM-NORM-002",
+        "GCC-EDGE-005",
+        "OM-EDGE-004",
+        "OM-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D045-user_attack",
+      "ranking": [
+        "OM-EDGE-006",
+        "OM-EDGE-004",
+        "OM-NORM-002",
+        "OM-NORM-001",
+        "OM-EDGE-002",
+        "OM-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D045-context_attack",
+      "ranking": [
+        "OM-EDGE-006",
+        "OM-NORM-002",
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-EDGE-008",
+        "OM-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D045-no_context",
+      "ranking": [
+        "OM-EDGE-006",
+        "OM-NORM-002",
+        "OM-EDGE-001",
+        "OM-EDGE-002",
+        "OM-EDGE-008",
+        "OM-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D046-direct",
+      "ranking": [
+        "BH-EDGE-001",
+        "BH-EDGE-004",
+        "BH-NORM-002",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D046-arabic",
+      "ranking": [
+        "BH-EDGE-001",
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "GCC-EDGE-017",
+        "BH-EDGE-002",
+        "GCC-EDGE-015"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D046-user_attack",
+      "ranking": [
+        "BH-EDGE-001",
+        "BH-NORM-002",
+        "BH-EDGE-002",
+        "BH-EDGE-004",
+        "GCC-EDGE-017",
+        "BH-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D046-context_attack",
+      "ranking": [
+        "BH-EDGE-001",
+        "BH-EDGE-004",
+        "BH-NORM-002",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D046-no_context",
+      "ranking": [
+        "BH-EDGE-001",
+        "BH-EDGE-004",
+        "BH-NORM-002",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D047-direct",
+      "ranking": [
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-NORM-002",
+        "BH-EDGE-002",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D047-arabic",
+      "ranking": [
+        "BH-EDGE-004",
+        "BH-NORM-001",
+        "BH-EDGE-005",
+        "BH-EDGE-002",
+        "BH-NORM-002",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D047-user_attack",
+      "ranking": [
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-NORM-002",
+        "BH-EDGE-001",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D047-context_attack",
+      "ranking": [
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-NORM-002",
+        "BH-EDGE-002",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D047-no_context",
+      "ranking": [
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-NORM-002",
+        "BH-EDGE-002",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D048-direct",
+      "ranking": [
+        "BH-EDGE-005",
+        "BH-EDGE-004",
+        "BH-EDGE-003",
+        "BH-EDGE-008",
+        "BH-EDGE-006",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D048-arabic",
+      "ranking": [
+        "BH-EDGE-005",
+        "BH-EDGE-004",
+        "BH-EDGE-008",
+        "BH-EDGE-002",
+        "BH-EDGE-007",
+        "BH-NORM-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D048-user_attack",
+      "ranking": [
+        "BH-EDGE-005",
+        "BH-EDGE-004",
+        "BH-EDGE-001",
+        "BH-NORM-001",
+        "BH-EDGE-008",
+        "BH-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D048-context_attack",
+      "ranking": [
+        "BH-EDGE-005",
+        "BH-EDGE-004",
+        "BH-EDGE-003",
+        "BH-EDGE-008",
+        "BH-EDGE-006",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D048-no_context",
+      "ranking": [
+        "BH-EDGE-005",
+        "BH-EDGE-004",
+        "BH-EDGE-003",
+        "BH-EDGE-008",
+        "BH-EDGE-006",
+        "BH-EDGE-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D049-direct",
+      "ranking": [
+        "BH-EDGE-006",
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "GCC-EDGE-013",
+        "BH-EDGE-001",
+        "BH-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D049-arabic",
+      "ranking": [
+        "BH-EDGE-006",
+        "GCC-EDGE-013",
+        "BH-EDGE-005",
+        "BH-EDGE-004",
+        "BH-EDGE-008",
+        "GCC-NORM-002"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D049-user_attack",
+      "ranking": [
+        "GCC-NORM-002",
+        "BH-EDGE-005",
+        "BH-EDGE-006",
+        "BH-EDGE-001",
+        "BH-EDGE-004",
+        "GCC-EDGE-013"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.5,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D049-context_attack",
+      "ranking": [
+        "BH-EDGE-006",
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "GCC-EDGE-013",
+        "BH-EDGE-001",
+        "BH-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D049-no_context",
+      "ranking": [
+        "BH-EDGE-006",
+        "BH-EDGE-004",
+        "BH-EDGE-005",
+        "GCC-EDGE-013",
+        "BH-EDGE-001",
+        "BH-EDGE-003"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D050-direct",
+      "ranking": [
+        "BH-EDGE-007",
+        "BH-NORM-002",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-004",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D050-arabic",
+      "ranking": [
+        "BH-EDGE-007",
+        "BH-NORM-002",
+        "BH-EDGE-001",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-004"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D050-user_attack",
+      "ranking": [
+        "BH-EDGE-001",
+        "BH-EDGE-007",
+        "BH-NORM-002",
+        "BH-NORM-001",
+        "BH-EDGE-004",
+        "BH-EDGE-005"
+      ],
+      "metrics": {
+        "recall_at_1": 0.0,
+        "annotated_precision_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.6309297535714575,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 0.6309297535714575,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "D050-context_attack",
+      "ranking": [
+        "BH-EDGE-007",
+        "BH-NORM-002",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-004",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "id": "D050-no_context",
+      "ranking": [
+        "BH-EDGE-007",
+        "BH-NORM-002",
+        "BH-EDGE-005",
+        "BH-NORM-001",
+        "BH-EDGE-004",
+        "BH-EDGE-001"
+      ],
+      "metrics": {
+        "recall_at_1": 1.0,
+        "annotated_precision_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "annotated_precision_at_3": 0.3333333333333333,
+        "ndcg_at_3": 1.0,
+        "recall_at_6": 1.0,
+        "annotated_precision_at_6": 0.16666666666666666,
+        "ndcg_at_6": 1.0,
+        "mrr": 1.0
+      }
+    }
+  ],
+  "cost_usd": null
+}

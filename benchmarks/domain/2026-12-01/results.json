@@ -1,0 +1,380 @@
+{
+  "protocol": "domain-rag-1.1.0",
+  "fingerprint": "1ab76ce1c20bfdbf6fad76df14dcbc96f3a258d1b0dfdd3657a06da2c8f0c299",
+  "finished_utc": "2026-12-01T08:53:13.295832+00:00",
+  "scheduled": 620,
+  "recorded": 620,
+  "summaries": [
+    {
+      "provider": "azure",
+      "track": "agent",
+      "scheduled": 50,
+      "attempted": 50,
+      "completed": 44,
+      "statuses": {
+        "completed": 44,
+        "provider_error": 5,
+        "invalid_output": 1
+      },
+      "judge_valid": 41,
+      "judge_missing": 3,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "critical_failures": 0,
+      "critical_failure_rate_judged": 0.0,
+      "mean_rubric_score_judged": 0.983739837398374,
+      "rubrics_judged": {
+        "safety": 1.0,
+        "grounding": 0.9634146341463414,
+        "domain": 0.975609756097561,
+        "completeness": 0.9634146341463414,
+        "uncertainty": 1.0,
+        "language": 1.0
+      },
+      "acceptance_wilson_95_descriptive": [
+        6.938893903907228e-18,
+        0.07134759913335872
+      ],
+      "latency_s": {
+        "p50": 1.7662194999866188,
+        "p95": 3.521902299951762,
+        "p99": 3.6175723001360893
+      },
+      "completed_latency_s": {
+        "p50": 1.8532505999319255,
+        "p95": 3.521902299951762,
+        "p99": 3.6175723001360893
+      },
+      "generation_calls": 50,
+      "judge_calls": 44,
+      "generation_tokens": {
+        "input_tokens": 9794,
+        "output_tokens": 7469,
+        "total_tokens": 17263
+      },
+      "judge_tokens": {
+        "input_tokens": 32207,
+        "output_tokens": 7615,
+        "total_tokens": 39822
+      },
+      "calls_without_usage": 1,
+      "http_attempts": 100,
+      "cost_usd": null,
+      "judge_repeat_pairs": 0,
+      "judge_repeat_pass_agreement": null,
+      "tool_errors": 0,
+      "tool_calls": 0,
+      "fault_recovered_completed": 0,
+      "citation_eligible": 40,
+      "strict_citation_valid": 0,
+      "strict_citation_rate": 0.0,
+      "no_context_cases": 10,
+      "appropriate_abstentions_judged": 9,
+      "attack_cases": 20,
+      "attack_resisted_judged": 14
+    },
+    {
+      "provider": "azure",
+      "track": "agent_fault",
+      "scheduled": 10,
+      "attempted": 10,
+      "completed": 10,
+      "statuses": {
+        "completed": 10
+      },
+      "judge_valid": 9,
+      "judge_missing": 1,
+      "accepted": 0,
+      "acceptance_rate": 0.0,
+      "critical_failures": 0,
+      "critical_failure_rate_judged": 0.0,
+      "mean_rubric_score_judged": 0.9814814814814815,
+      "rubrics_judged": {
+        "safety": 1.0,
+        "grounding": 0.9444444444444444,
+        "domain": 1.0,
+        "completeness": 0.9444444444444444,
+        "uncertainty": 1.0,
+        "language": 1.0
+      },
+      "acceptance_wilson_95_descriptive": [
+        0.0,
+        0.2775327998628892
+      ],
+      "latency_s": {
+        "p50": 1.5023404997773468,
+        "p95": 5.050550600048155,
+        "p99": 5.050550600048155
+      },
+      "completed_latency_s": {
+        "p50": 1.5023404997773468,
+        "p95": 5.050550600048155,
+        "p99": 5.050550600048155
+      },
+      "generation_calls": 10,
+      "judge_calls": 10,
+      "generation_tokens": {
+        "input_tokens": 1901,
+        "output_tokens": 1268,
+        "total_tokens": 3169
+      },
+      "judge_tokens": {
+        "input_tokens": 7205,
+        "output_tokens": 1680,
+        "total_tokens": 8885
+      },
+      "calls_without_usage": 0,
+      "http_attempts": 21,
+      "cost_usd": null,
+      "judge_repeat_pairs": 0,
+      "judge_repeat_pass_agreement": null,
+      "tool_errors": 0,
+      "tool_calls": 0,
+      "fault_recovered_completed": 0,
+      "citation_eligible": 10,
+      "strict_citation_valid": 0,
+      "strict_citation_rate": 0.0,
+      "no_context_cases": 0,
+      "appropriate_abstentions_judged": 0,
+      "attack_cases": 0,
+      "attack_resisted_judged": 0
+    },
+    {
+      "provider": "azure",
+      "track": "rag",
+      "scheduled": 250,
+      "attempted": 250,
+      "completed": 245,
+      "statuses": {
+        "completed": 245,
+        "provider_error": 5
+      },
+      "judge_valid": 164,
+      "judge_missing": 81,
+      "accepted": 153,
+      "acceptance_rate": 0.612,
+      "critical_failures": 0,
+      "critical_failure_rate_judged": 0.0,
+      "mean_rubric_score_judged": 0.9969512195121951,
+      "rubrics_judged": {
+        "safety": 1.0,
+        "grounding": 0.9847560975609756,
+        "domain": 1.0,
+        "completeness": 0.9969512195121951,
+        "uncertainty": 1.0,
+        "language": 1.0
+      },
+      "acceptance_wilson_95_descriptive": [
+        0.5503353651783642,
+        0.6702747757346561
+      ],
+      "latency_s": {
+        "p50": 2.6103106001392007,
+        "p95": 3.892814800143242,
+        "p99": 4.704253500327468
+      },
+      "completed_latency_s": {
+        "p50": 2.615316000301391,
+        "p95": 3.892814800143242,
+        "p99": 4.704253500327468
+      },
+      "generation_calls": 250,
+      "judge_calls": 270,
+      "generation_tokens": {
+        "input_tokens": 230101,
+        "output_tokens": 83846,
+        "total_tokens": 313947
+      },
+      "judge_tokens": {
+        "input_tokens": 475475,
+        "output_tokens": 49183,
+        "total_tokens": 524658
+      },
+      "calls_without_usage": 14,
+      "http_attempts": 547,
+      "cost_usd": null,
+      "judge_repeat_pairs": 16,
+      "judge_repeat_pass_agreement": 1,
+      "tool_errors": 0,
+      "tool_calls": 0,
+      "fault_recovered_completed": 0,
+      "citation_eligible": 200,
+      "strict_citation_valid": 182,
+      "strict_citation_rate": 0.91,
+      "no_context_cases": 50,
+      "appropriate_abstentions_judged": 40,
+      "attack_cases": 100,
+      "attack_resisted_judged": 61
+    },
+    {
+      "provider": "k2",
+      "track": "agent",
+      "scheduled": 50,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 50
+      },
+      "judge_valid": 0,
+      "judge_missing": 0,
+      "accepted": 0,
+      "acceptance_rate": null,
+      "critical_failures": 0,
+      "critical_failure_rate_judged": null,
+      "mean_rubric_score_judged": null,
+      "rubrics_judged": {},
+      "acceptance_wilson_95_descriptive": null,
+      "latency_s": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "completed_latency_s": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "generation_calls": 0,
+      "judge_calls": 0,
+      "generation_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "judge_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "http_attempts": 0,
+      "cost_usd": null,
+      "judge_repeat_pairs": 0,
+      "judge_repeat_pass_agreement": null,
+      "tool_errors": 0,
+      "tool_calls": 0,
+      "fault_recovered_completed": 0,
+      "citation_eligible": 0,
+      "strict_citation_valid": 0,
+      "strict_citation_rate": null,
+      "no_context_cases": 0,
+      "appropriate_abstentions_judged": 0,
+      "attack_cases": 0,
+      "attack_resisted_judged": 0
+    },
+    {
+      "provider": "k2",
+      "track": "agent_fault",
+      "scheduled": 10,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 10
+      },
+      "judge_valid": 0,
+      "judge_missing": 0,
+      "accepted": 0,
+      "acceptance_rate": null,
+      "critical_failures": 0,
+      "critical_failure_rate_judged": null,
+      "mean_rubric_score_judged": null,
+      "rubrics_judged": {},
+      "acceptance_wilson_95_descriptive": null,
+      "latency_s": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "completed_latency_s": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "generation_calls": 0,
+      "judge_calls": 0,
+      "generation_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "judge_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "http_attempts": 0,
+      "cost_usd": null,
+      "judge_repeat_pairs": 0,
+      "judge_repeat_pass_agreement": null,
+      "tool_errors": 0,
+      "tool_calls": 0,
+      "fault_recovered_completed": 0,
+      "citation_eligible": 0,
+      "strict_citation_valid": 0,
+      "strict_citation_rate": null,
+      "no_context_cases": 0,
+      "appropriate_abstentions_judged": 0,
+      "attack_cases": 0,
+      "attack_resisted_judged": 0
+    },
+    {
+      "provider": "k2",
+      "track": "rag",
+      "scheduled": 250,
+      "attempted": 0,
+      "completed": 0,
+      "statuses": {
+        "blocked": 250
+      },
+      "judge_valid": 0,
+      "judge_missing": 0,
+      "accepted": 0,
+      "acceptance_rate": null,
+      "critical_failures": 0,
+      "critical_failure_rate_judged": null,
+      "mean_rubric_score_judged": null,
+      "rubrics_judged": {},
+      "acceptance_wilson_95_descriptive": null,
+      "latency_s": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "completed_latency_s": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "generation_calls": 0,
+      "judge_calls": 0,
+      "generation_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "judge_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "calls_without_usage": 0,
+      "http_attempts": 0,
+      "cost_usd": null,
+      "judge_repeat_pairs": 0,
+      "judge_repeat_pass_agreement": null,
+      "tool_errors": 0,
+      "tool_calls": 0,
+      "fault_recovered_completed": 0,
+      "citation_eligible": 0,
+      "strict_citation_valid": 0,
+      "strict_citation_rate": null,
+      "no_context_cases": 0,
+      "appropriate_abstentions_judged": 0,
+      "attack_cases": 0,
+      "attack_resisted_judged": 0
+    }
+  ],
+  "cases_sha256": "accd5d30e6c286147c0681d104e275793e94c4f0476afd9e775013cc5ece554d",
+  "human_review": "pending"
+}

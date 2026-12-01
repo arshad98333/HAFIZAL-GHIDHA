@@ -45,6 +45,34 @@ Update the Container App to the previous recorded ACR `api:<commit-sha>` image. 
 
 Keep HTTP pipeline execution disabled in production; use the CLI for batch work. Auth0 verification failures cannot fall back to legacy credentials. Test coverage is described in [evaluation scope](EVALUATION.md).
 
+## Monitoring
+
+The API emits structured console events into the existing Container Apps Log Analytics workspace. [`infra/monitoring.kql`](../infra/monitoring.kql) answers four operating questions: did the request finish, did the provider fail or slow down, did citation checks require review, and did the audit record save?
+
+| Event | Fields and use |
+|---|---|
+| `http_request` | Server-generated request ID, route template, HTTP status, completion, duration and advisory outcome. A failed or unfinished HTTP-200 stream counts as failed |
+| `retrieval_completed` | Retrieval duration, supplied rule IDs/count and product mismatch. Nonempty results do not prove relevance |
+| `provider_attempt` | Azure model, attempt, HTTP status, duration and provider-reported tokens. Missing usage remains unknown |
+| `audit_write` | Saved/failed status and exception type; no database URI or raw error message |
+
+`X-Request-ID` connects the browser response, provider attempt and audit document. Telemetry excludes question text, answers, identities, query strings and access credentials. MongoDB advice records still contain the submitted question and answer; apply the agreed retention and access policy there. IDs belong in logs, not metric labels. Route and model labels have bounded values.
+
+The first-answer measure records the first visible answer chunk. Azure currently buffers its provider response, so this is **not token-stream time-to-first-token**. Full-response latency includes the audit attempt. The runtime citation check recognizes identifiers; the stricter offline evaluation also checks GSO codes against the supplied context. Neither proves the advice correct.
+
+Review five-minute error and latency windows, daily missing-audit counts, and weekly country/language quality slices against the frozen domain baseline. Investigate a source-pack change before changing expected answers. Keep input-distribution and source-freshness checks on the pilot plan until trusted shipment ingestion and an approved reference-update process exist.
+
+**Proposed alerts, not enabled paging:**
+
+| Trigger | First response | Owner |
+|---|---|---|
+| More than 1% failed valid advice requests over 15 minutes, minimum 100 requests | Query HTTP and semantic outcomes; correlate provider failures and recent deployment; roll back a confirmed regression | Service operator |
+| Complete-answer p95 above 10 seconds for 15 minutes, minimum 100 requests | Compare provider latency, retries and request volume; reduce load or investigate the provider | Service operator |
+| Any failed or unaccounted audit write in a five-minute window | Locate the request ID, check MongoDB access/readiness, reconcile records; do not claim durable audit delivery | Service operator |
+| Any expert-confirmed unsafe release answer | Preserve the case, stop the affected advisory use, have the QA lead review the evidence and add a regression | QA lead and maintainer |
+
+These thresholds come from the proposed pilot targets, not an established production baseline. Automated paging, an independent scheduled end-to-end availability probe and distributed OpenTelemetry spans are not configured. Console correlation and queryable percentiles provide the current operating evidence. Test delivery to a named owner before enabling alerts; no-traffic windows cannot establish availability.
+
 ## Pilot measures
 
 These are **proposed targets**, not measured service commitments. Arshad maintains the software today. Before a customer pilot, name a service operator and customer QA lead, agree the workload and exclusions, and approve these definitions. No customer savings or ongoing service KPI series has been published.
@@ -59,7 +87,7 @@ These are **proposed targets**, not measured service commitments. Arshad maintai
 | Cost | Establish baseline | Operator: provider-billed cost including failures / completed answers; track unallocated usage and dated account pricing; review spending weekly |
 | Waste | Establish baseline | QA lead: weigh verified disposals and compare like-for-like shipments; record disposition and human approval before attributing a change to this app |
 
-The 30 November model benchmark measured 4.73-second p95 across 36 app requests and 53,156 tokens. It does not establish production latency or cost. Dollar pricing, business impact and the pilot measures above remain unmeasured. [Recorded evidence](../benchmarks/agentic/2026-11-30/FINDINGS.md)
+The [1 December domain evaluation](../benchmarks/domain/2026-12-01/FINDINGS.md) records 250 RAG cases per configured provider, agent checks, answer grades, retrieval results and token usage. The [30 November public-data baseline](../benchmarks/agentic/2026-11-30/FINDINGS.md) remains available. Neither establishes production latency or cost. Dollar pricing, business impact and the pilot measures above remain unmeasured.
 
 Before a pilot, approve the reference rules, improve answer grounding, connect authenticated readings, complete individual sign-in, establish customer isolation and reliable audit delivery. These are readiness gaps, not completed features.
 

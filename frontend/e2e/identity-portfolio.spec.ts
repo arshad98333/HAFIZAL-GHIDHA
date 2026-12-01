@@ -10,7 +10,9 @@ test("portfolio explains architecture, tradeoffs and measured limitations", asyn
   await page.keyboard.press("Enter");
   await expect(advice).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#journey-explanation")).toContainText("Enter a question");
-  await expect(page.getByText("3 / 24", { exact: true })).toBeVisible();
+  await expect(page.getByText("153 / 250", { exact: true })).toBeVisible();
+  await expect(page.getByText("11 / 50", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Expert review is pending/)).toBeVisible();
   await expect(page.getByText(/Proposed pilot targets, not achieved outcomes/)).toBeVisible();
   await page.getByRole("button", { name: "Finding evidence", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Match words and phrases" })).toBeVisible();

@@ -6,6 +6,7 @@ Audit persistence is attempted after the final answer is sent."""
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import AsyncIterator
 from typing import Annotated, Any
 
@@ -34,8 +35,24 @@ async def _run_chain(
     book: lb.Logbook,
     actor: dict[str, str] | None = None,
 ) -> AsyncIterator[str]:
+    retrieval_started = time.perf_counter()
     ctx = qa.retrieve(req.question, jurisdiction=req.jurisdiction, product=req.product)
     context_block = qa.format_context_block(ctx)
+    log.info(
+        "retrieval_completed",
+        extra={
+            "extra_fields": {
+                "event": "retrieval_completed",
+                "entry_point": "api",
+                "kind": "ask",
+                "duration_s": round(time.perf_counter() - retrieval_started, 6),
+                "rule_count": len(ctx.rules),
+                "rule_ids": [rule["rule_id"] for rule in ctx.rules],
+                "has_citation": ctx.citation is not None,
+                "product_mismatch": ctx.product_mismatch,
+            }
+        },
+    )
 
     yield _sse(
         "context",
