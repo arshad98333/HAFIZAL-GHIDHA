@@ -8,6 +8,47 @@
   }
 }
 
+.journey-track {
+  @apply my-6 grid gap-3 lg:grid-cols-6 lg:gap-6;
+}
+.journey-track li {
+  @apply relative;
+}
+.journey-track button {
+  @apply relative flex h-full w-full items-center gap-4 overflow-hidden rounded-md border border-slate-300 bg-white p-3 text-left text-sm font-semibold text-gcc-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gcc-teal lg:min-h-28 lg:flex-col lg:items-start lg:gap-2;
+}
+.journey-number {
+  @apply shrink-0 text-xs font-normal text-slate-600;
+}
+.journey-track .current button {
+  @apply border-gcc-teal bg-gcc-sand;
+}
+.journey-track .playing button::after {
+  content: "";
+  @apply absolute bottom-0 left-0 h-1 w-full origin-left bg-gcc-teal;
+  animation: journey-progress 2.5s linear;
+}
+.journey-arrow {
+  @apply absolute -bottom-4 left-1/2 z-10 rotate-90 text-gcc-teal lg:-right-5 lg:bottom-auto lg:left-auto lg:top-1/2 lg:-translate-y-1/2 lg:rotate-0;
+}
+.choice-branches {
+  @apply relative grid gap-5 pt-7 sm:grid-cols-2 sm:gap-8;
+}
+.choice-route {
+  @apply relative border-l-2 border-gcc-teal pl-5;
+}
+.choice-route::before {
+  content: "↓";
+  @apply absolute -top-7 -left-2 text-lg text-gcc-teal;
+}
+@keyframes journey-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-track .playing button::after { animation: none; }
+}
+
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center rounded-md bg-gcc-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gcc-teal focus:outline-none focus:ring-2 focus:ring-gcc-gold focus:ring-offset-2;
