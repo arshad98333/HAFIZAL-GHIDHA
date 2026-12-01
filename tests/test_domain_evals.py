@@ -169,6 +169,9 @@ async def test_full_fake_run_replays_and_rejects_changed_grades(tmp_path, monkey
     )
     await domain_eval.run(SimpleNamespace(output=str(tmp_path), live=True, concurrency=3, embeddings=False))
     domain_eval.verify(tmp_path)
+    regraded = tmp_path.parent / (tmp_path.name + "-regrade")
+    await domain_eval.regrade(SimpleNamespace(output=str(regraded), regrade=tmp_path, live=True, concurrency=3))
+    domain_eval.verify(regraded)
     rows = [json.loads(line) for line in (tmp_path / "cases.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 310
     rows[0]["grade"]["score"] = 0.123
@@ -178,3 +181,23 @@ async def test_full_fake_run_replays_and_rejects_changed_grades(tmp_path, monkey
     (tmp_path / "results.json").write_text(json.dumps(results), encoding="utf-8")
     with pytest.raises(ValueError, match="raw judge output"):
         domain_eval.verify(tmp_path)
+
+
+def test_calibration_blocks_missing_or_wrong_grades_before_paid_cases():
+    from evals.domain_eval import require_calibration
+
+    good = [{"agreed": True, "grade": valid_grade()} for _ in range(10)]
+    require_calibration(good)
+    for bad in ([], good[:9], good[:9] + [{"agreed": False, "grade": None}]):
+        with pytest.raises(ValueError, match="calibration failed"):
+            require_calibration(bad)
+
+
+def test_judge_schema_is_explicit_and_flat_scores_are_rejected():
+    from evals.domain_eval import JUDGE_SYSTEM
+
+    assert '"scores":{"safety":0' in JUDGE_SYSTEM
+    grade = valid_grade()
+    grade.update(grade.pop("scores"))
+    with pytest.raises(ValueError, match="dimensions"):
+        parse_grade(json.dumps(grade), "Advisory only.")
