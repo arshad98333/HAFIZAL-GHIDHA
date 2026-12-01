@@ -14,6 +14,8 @@ The diagram includes the implemented Auth0 design. Tenant activation is pending;
 
 Simulation runs without a model or database. Human staff retain shipment-release authority.
 
+The API gives each request a correlation ID and logs retrieval time, Azure provider attempts/usage, stream completion and audit-write outcome. Azure collects these metadata events in Log Analytics. A 200 response can still contain failed advice; dashboards must inspect the semantic outcome. [Queries and alert plan](operations.md#monitoring)
+
 ## Design decisions
 
 | Choice | Alternative | Reason and cost |
@@ -39,6 +41,6 @@ Simulation runs without a model or database. Human staff retain shipment-release
 
 ## Before a customer pilot
 
-Obtain expert approval for the rule corpus, expand Arabic and grounded-answer tests, and implement authenticated sensor ingestion. Shared rate limits, audit delivery guarantees and customer isolation also need work. [Recorded model results](../benchmarks/agentic/2026-11-30/FINDINGS.md) identify the current accuracy gaps.
+Obtain expert approval for the rule corpus, improve Arabic retrieval and grounded answers, and implement authenticated sensor ingestion. Shared rate limits, audit delivery guarantees and customer isolation also need work. The [250-case domain evaluation](../benchmarks/domain/2026-12-01/FINDINGS.md) and [public-data baseline](../benchmarks/agentic/2026-11-30/FINDINGS.md) identify current gaps.
 
 [Operations and security boundaries](operations.md) · [Research pipeline](../RESEARCH.md)

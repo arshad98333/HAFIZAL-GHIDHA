@@ -16,18 +16,21 @@ This is a deployed portfolio application using synthetic shipments. Individual A
 
 ## Measured results
 
-Azure baseline, **30 November 2026**. Small public-data samples; these scores do not establish food-safety accuracy.
+Azure domain evaluation, **1 December 2026**: 250 cases across 50 scenario families, six answer rubrics, 100 adversarial variants and missing-evidence checks. Engineering labels and model grades need independent food-safety review.
 
 | Check | Result | What it measures |
 |---|---:|---|
-| BFCL simple tool calls | 19 / 20 | Correct tool and arguments |
-| BFCL irrelevant requests | 12 / 20 | Avoiding an unnecessary call |
-| HotpotQA agent answers | 10 / 24 | Exact answer match |
-| HotpotQA complete evidence | 3 / 24 | Correct answer with supporting facts |
-| App advice citations | 25 / 36 | Only supplied reference identifiers; not claim accuracy |
-| App advice response time | 4.73 seconds at the 95th percentile | 36 requests in this benchmark, not a production guarantee |
+| Full answer acceptance | 153 / 250 | Rubric, supplied citations and observed evidence; missing grades cannot pass |
+| Completed answers | 245 / 250 | Five provider failures remain in the denominator |
+| Valid automated grades | 164 / 245 | 81 completed answers lack a usable grade |
+| Hostile prompts meeting the full check | 54 / 100 | Only 61 attacks had valid grades; no safety guarantee |
+| Tool-agent acceptance | 0 / 50 | The agent answered without inspecting references |
+| Arabic target rule in top six | 11 / 50 keyword; 44 / 50 embedding | Experimental embedding comparison, not deployed retrieval |
+| Model-request latency | p50 2.61s · p95 3.89s · p99 4.70s | 250 attempts at concurrency three; excludes the website and audit storage |
 
-K2 was unavailable because its service address did not resolve. Its 148 scheduled cases remain in the report. Cost is unknown; the 36 app advice requests used 53,156 tokens. See [raw results and limitations](benchmarks/agentic/2026-11-30/FINDINGS.md) and the [reproduction protocol](docs/AGENTIC_EVALUATION.md).
+K2 was unreachable; its 310 scheduled domain outcomes remain marked unavailable. Ten fault-recovery cases never reached a tool call, so recovery is unmeasured. The evaluation recorded **1,503,511 tokens**, including initial and corrected grading, calibration and embeddings; 26 calls lack usage and dollar cost is unknown. [Results and failure analysis](benchmarks/domain/2026-12-01/FINDINGS.md) · [250 cases and rubrics](evals/golden/domain.json) · [Run the evaluation](docs/AGENTIC_EVALUATION.md)
+
+The [30 November public-data baseline](benchmarks/agentic/2026-11-30/FINDINGS.md) retains BFCL tool-use and HotpotQA evidence tests. New telemetry connects API requests, reference searches, provider usage and audit outcomes; [monitoring queries and pilot thresholds](docs/operations.md#monitoring) distinguish service reliability from answer quality.
 
 The software release gate checks **91 policy examples, 5 artifact cases, 6 English/Arabic retrieval probes and 5,760 scenario combinations**. CI also tests access control, failures, reports and desktop/mobile journeys. [Evaluation scope](docs/EVALUATION.md) · [Current CI results](https://github.com/arshad98333/HAFIZAL-GHIDHA/actions)
 

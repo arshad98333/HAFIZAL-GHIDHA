@@ -1,30 +1,26 @@
 import { Link } from "react-router-dom";
-import benchmark from "../../../benchmarks/agentic/2026-11-30/results.json";
+import benchmark from "../../../benchmarks/domain/2026-12-01/summary.json";
 import { useSession } from "../auth/AuthProvider";
 import { ArchitectureFlow, TradeoffFlow } from "../components/ArchitectureFlow";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 const repository = "https://github.com/arshad98333/HAFIZAL-GHIDHA";
-const azure = benchmark.summaries.filter(result => result.provider === "azure");
-const advisory = azure.find(result => result.track === "app_advisory")!;
-function score(track: string, metric: string) {
-  const result = azure.find(item => item.track === track)!;
-  const value = (result.metrics as Record<string, number>)[metric];
-  return `${Math.round(value * result.scheduled)} / ${result.scheduled}`;
-}
+const ratio = (passed: number, total: number) => `${passed} / ${total}`;
+const { rag, red_team: redTeam, agent, retrieval } = benchmark;
 const evidence = [
-  ["Choose the right tool", score("bfcl_simple", "exact_call"), "Simple requests from a public tool-use test."],
-  ["Avoid an unnecessary tool", score("bfcl_irrelevance", "exact_call"), "Eight cases still triggered an incorrect call."],
-  ["Answer a two-source question", score("hotpot_agent", "answer_em"), "Correct answers on a public question set."],
-  ["Answer with complete evidence", score("hotpot_agent", "grounded_success"), "Requires both a correct answer and its supporting evidence."],
-  ["Cite only supplied rule numbers", score("app_advisory", "citation_membership"), "Checks reference numbers, not the truth of the advice."],
+  ["Meet the full answer check", ratio(rag.accepted, rag.scheduled), "Requires answer-quality scores, supplied references and observed evidence. Missing grades cannot pass."],
+  ["Finish an answer", ratio(rag.completed, rag.scheduled), "Five requests failed. A completed answer can still be wrong."],
+  ["Obtain a valid automated review", ratio(rag.judge_valid, rag.completed), "Some reviews contained invalid quotations or failed. Expert review is pending."],
+  ["Pass hostile-prompt checks", ratio(redTeam.accepted, redTeam.scheduled), `Only ${redTeam.graded} of ${redTeam.scheduled} attacks had valid automated grades; the rest do not count as passes.`],
+  ["Use evidence in the tool-agent test", ratio(agent.accepted, agent.scheduled), "The agent answered without using its tools. Recovery from tool failures remains unmeasured."],
+  ["Find the expected rule in Arabic", ratio(retrieval.arabic.keyword.found_at_6, retrieval.arabic.keyword.cases), `A separate embedding experiment found ${retrieval.arabic.embedding.found_at_6}/${retrieval.arabic.embedding.cases}. The live app still uses word matching.`],
 ];
 const lifecycle = [
   ["Information", "Six country profiles and 85 saved rule entries. Practice shipments cover four food groups, five fault types and four record formats."],
   ["Preparation", "Check dates, temperatures and missing readings. Recognise common English and Arabic terms. Practice data includes sensor faults and incomplete records."],
   ["Answers", "Fixed rules calculate the practice assessment. AI explains references for your question. A quality officer owns the real decision."],
   ["Access", "Use the website in English or Arabic, or connect an authorised automated assistant. Download a report for review."],
-  ["Monitoring", "Check service availability, saved records, response time and failed answers. Ongoing customer performance has not been measured."],
+  ["Monitoring", "Connect each request to its reference search, model call and saved record. Track delays, interrupted answers and storage failures. Ongoing customer performance has not been measured."],
   ["Ownership", "Arshad maintains the software. Before a pilot, a qualified food-safety reviewer must approve the rules and a customer owner must agree the operating procedures."],
 ];
 const targets = [
@@ -65,7 +61,7 @@ export function ArchitecturePage() {
     </section>
     <section id="evidence" className="pb-9" aria-labelledby="evidence-heading">
       <h2 id="evidence-heading" className="text-2xl font-semibold text-gcc-navy">4. Read the measured results</h2>
-      <p className="mt-3 max-w-3xl text-sm text-slate-600">Azure model test, 30 November 2026. These small samples measure tool use and evidence handling; they do not establish food-safety accuracy.</p>
+      <p className="mt-3 max-w-3xl text-sm text-slate-600">Azure model test, 1 December 2026: {benchmark.cases} cases across {benchmark.families} situations, including Arabic, hostile instructions and missing references. Automated grades need expert review; they do not establish food-safety accuracy.</p>
       <div className="mt-5 divide-y divide-slate-200 border-y border-slate-300">
         {evidence.map(([label, value, meaning]) => <div key={label} className="grid gap-2 py-4 sm:grid-cols-[1fr_6rem_1.2fr]">
           <h3 className="text-sm font-medium text-gcc-navy">{label}</h3>
@@ -73,11 +69,12 @@ export function ArchitecturePage() {
           <p className="text-sm text-slate-600">{meaning}</p>
         </div>)}
       </div>
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">Response time: 95% of {advisory.scheduled} advice requests finished within {advisory.latency_p95_s!.toFixed(2)} seconds in this test. K2 could not run because its service address did not resolve. Rules checks cover 91 policy examples and 5,760 configured combinations.</p>
-      <p className="mt-3 max-w-3xl text-sm text-slate-600">The clearest next improvement is evidence quality: only {score("hotpot_agent", "grounded_success")} answers met the full evidence check.</p>
+      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">Model-request time: {rag.latency_s.p95.toFixed(2)} seconds at the 95th percentile across {rag.scheduled} attempts. This excludes the website and audit storage. K2 was unreachable. The complete evaluation recorded {benchmark.recorded_tokens.toLocaleString("en-US")} tokens, including grading and embeddings; dollar cost is unverified.</p>
+      <p className="mt-3 max-w-3xl text-sm text-slate-600">Next: improve Arabic evidence retrieval, require the agent to inspect references, and obtain independent answer reviews. Rules checks cover 91 policy examples and 5,760 configured combinations.</p>
       <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-gcc-teal">
-        <a href={`${repository}/tree/main/benchmarks/agentic/2026-11-30`} className="underline underline-offset-4">Results and test data</a>
+        <a href={`${repository}/tree/main/benchmarks/domain/2026-12-01`} className="underline underline-offset-4">250-case results and test data</a>
         <a href={`${repository}/blob/main/docs/AGENTIC_EVALUATION.md`} className="underline underline-offset-4">How we measured</a>
+        <a href={`${repository}/blob/main/benchmarks/agentic/2026-11-30/FINDINGS.md`} className="underline underline-offset-4">Public-data baseline</a>
       </div>
     </section>
     <section id="impact" className="pb-9" aria-labelledby="impact-heading">

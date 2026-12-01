@@ -1,7 +1,13 @@
-name: Public-data AI evaluations (manual)
+name: Live AI evaluations (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Paid evaluation suite'
+        type: choice
+        default: domain
+        options: [domain, public, both]
 
 permissions:
   contents: read
@@ -9,7 +15,7 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 120
     env:
       AZURE_OPENAI_ENDPOINT: ${{ vars.AZURE_OPENAI_ENDPOINT }}
       AZURE_OPENAI_DEPLOYMENT: ${{ vars.AZURE_OPENAI_DEPLOYMENT || 'gpt-5.4-mini' }}
@@ -26,26 +32,42 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt -r evals/agentic/requirements.txt
       - name: Offline harness regression tests
-        run: python -m pytest tests/test_agentic_benchmarks.py -q
+        id: regression
+        run: python -m pytest tests/test_agentic_benchmarks.py tests/test_domain_evals.py -q
       - name: Download and verify pinned public datasets
+        if: inputs.suite != 'domain'
         run: python -m evals.agentic.datasets
       - name: Live generative and advisory benchmark
+        if: inputs.suite != 'domain'
         run: python -m evals.agentic.run --output benchmarks/live
       - name: Embedding retrieval benchmark
-        if: always()
+        if: always() && inputs.suite != 'domain'
         run: python -m evals.agentic.embeddings --output benchmarks/live/embeddings.json
       - name: Replay scores and compare to upstream Hotpot metrics
+        if: success() && inputs.suite != 'domain'
         run: python scripts/verify_agentic_artifacts.py benchmarks/live
       - name: Require complete provider coverage
+        if: success() && inputs.suite != 'domain'
         run: |
           python -c "import json; r=json.load(open('benchmarks/live/results.json')); assert all(s['attempted']==s['scheduled'] for s in r['summaries']), 'Provider unavailable; report is incomplete'"
           python -c "import json; r=json.load(open('benchmarks/live/embeddings.json')); assert r['error'] is None, 'Embedding provider unavailable'"
+      - name: Live domain RAG, agent and red-team evaluation
+        if: ${{ !cancelled() && inputs.suite != 'public' && steps.regression.outcome == 'success' }}
+        run: python -m evals.domain_eval --live --embeddings --output benchmarks/live/domain
+      - name: Replay domain evidence and require complete coverage
+        if: ${{ !cancelled() && inputs.suite != 'public' && steps.regression.outcome == 'success' }}
+        run: |
+          python -m evals.domain_eval --verify benchmarks/live/domain
+          python -c "import json; r=json.load(open('benchmarks/live/domain/results.json')); assert all(s['attempted']==s['scheduled'] and s['judge_missing']==0 for s in r['summaries']), 'Provider or judge coverage incomplete; inspect artifacts'"
+          python -c "import json; r=json.load(open('benchmarks/live/domain/embeddings.json')); assert r['error'] is None, 'Embedding provider unavailable'"
       - name: Publish report
         if: always()
-        run: test ! -f benchmarks/live/REPORT.md || cat benchmarks/live/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          test ! -f benchmarks/live/REPORT.md || cat benchmarks/live/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          test ! -f benchmarks/live/domain/REPORT.md || cat benchmarks/live/domain/REPORT.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: public-ai-evaluation-${{ github.run_id }}
+          name: ai-evaluation-${{ github.run_id }}
           path: benchmarks/live/
           retention-days: 90

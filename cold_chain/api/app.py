@@ -18,6 +18,7 @@ from cold_chain.api.security import (
     require_export,
     require_pipeline,
 )
+from cold_chain.observability.api import RequestTelemetryMiddleware, configure_api_logging
 
 
 def create_app() -> FastAPI:
@@ -25,6 +26,7 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        configure_api_logging()
         yield
         client = getattr(app.state, "azure_advisory", None)
         if client:
@@ -47,8 +49,10 @@ def create_app() -> FastAPI:
         allow_credentials=False,
         allow_methods=["GET", "POST"],
         allow_headers=["Authorization", "Content-Type"],
+        expose_headers=["X-Request-ID"],
     )
     app.add_middleware(RequestBoundaryMiddleware, max_body_bytes=settings.max_body_bytes)
+    app.add_middleware(RequestTelemetryMiddleware)
     app.state.api_settings = settings
     app.state.paid_requests = deque()
     if settings.auth_mode == "auth0":

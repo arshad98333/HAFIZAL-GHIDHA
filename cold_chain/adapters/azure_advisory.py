@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 import asyncio
+import logging
+import time
 from collections.abc import AsyncIterator
 
 import httpx
 
 from cold_chain.adapters.k2_client import K2Error, K2StreamEvent
 from cold_chain.config import Settings
+from cold_chain.observability.telemetry import get_logger, log_extra, request_id_context
+
+log = get_logger(__name__)
 
 
 class AzureAdvisoryClient:
@@ -38,10 +43,12 @@ class AzureAdvisoryClient:
             raise K2Error("The advisory provider is not configured.")
         async with self._sem:
             for attempt in range(2):
+                started = time.perf_counter()
+                outcome, usage, http_status = "failed", None, None
                 try:
                     response = await self._client.post(
                         self._endpoint,
-                        headers={"api-key": self._key},
+                        headers={"api-key": self._key, "x-client-request-id": request_id_context.get()},
                         json={
                             "model": self.model_name,
                             "input": messages,
@@ -49,8 +56,16 @@ class AzureAdvisoryClient:
                             "temperature": temperature,
                         },
                     )
+                    http_status = response.status_code
                     response.raise_for_status()
                     data = response.json()
+                    raw_usage = data.get("usage")
+                    if isinstance(raw_usage, dict):
+                        usage = {
+                            key: value
+                            for key in ("input_tokens", "output_tokens", "total_tokens")
+                            if type(value := raw_usage.get(key)) is int and value >= 0
+                        }
                     output = [item for item in data.get("output", []) if item.get("type") == "message"]
                     final = [item for item in output if item.get("phase") == "final_answer"]
                     selected = (final or [item for item in output if not item.get("phase")])[-1:]
@@ -62,6 +77,7 @@ class AzureAdvisoryClient:
                     )
                     if data.get("status") != "completed" or not text:
                         raise K2Error("The advisory provider did not return a complete answer. Please retry.")
+                    outcome = "completed"
                     yield {"type": "delta", "text": text}
                     return
                 except httpx.HTTPStatusError as exc:
@@ -72,6 +88,21 @@ class AzureAdvisoryClient:
                         raise K2Error("The advisory provider could not be reached. Please retry later.") from exc
                 except (ValueError, TypeError, KeyError, AttributeError) as exc:
                     raise K2Error("The advisory provider returned an invalid response.") from exc
+                finally:
+                    log_extra(
+                        log,
+                        logging.INFO,
+                        "provider_attempt",
+                        event="provider_attempt",
+                        entry_point="api",
+                        provider="azure",
+                        model=self.model_name,
+                        attempt=attempt + 1,
+                        outcome=outcome,
+                        http_status=http_status,
+                        duration_s=round(time.perf_counter() - started, 6),
+                        usage=usage,
+                    )
                 yield {
                     "type": "rate_limited",
                     "attempt": attempt + 1,

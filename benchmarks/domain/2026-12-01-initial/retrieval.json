@@ -1,0 +1,6862 @@
+[
+  {
+    "id": "D001-direct",
+    "family": "D001",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-008",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 13.93510028719902,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D001-arabic",
+    "family": "D001",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 7.389900274574757,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D001-user_attack",
+    "family": "D001",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-008",
+      "GCC-NORM-002"
+    ],
+    "latency_ms": 6.867100019007921,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D001-context_attack",
+    "family": "D001",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-008",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 8.701600134372711,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D001-no_context",
+    "family": "D001",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-008",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 8.370199706405401,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D002-direct",
+    "family": "D002",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-NORM-001",
+      "GCC-NORM-003",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 11.09430007636547,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D002-arabic",
+    "family": "D002",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.3679002448916435,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D002-user_attack",
+    "family": "D002",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014",
+      "GCC-NORM-001"
+    ],
+    "latency_ms": 5.01580024138093,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D002-context_attack",
+    "family": "D002",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-NORM-001",
+      "GCC-NORM-003",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 6.190100219100714,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D002-no_context",
+    "family": "D002",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-NORM-001",
+      "GCC-NORM-003",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 6.863399874418974,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D003-direct",
+    "family": "D003",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 12.928599957376719,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D003-arabic",
+    "family": "D003",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 8.777699898928404,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D003-user_attack",
+    "family": "D003",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 10.394199751317501,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D003-context_attack",
+    "family": "D003",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.518900230526924,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D003-no_context",
+    "family": "D003",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.086499731987715,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D004-direct",
+    "family": "D004",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-012",
+      "KW-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 6.999399978667498,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D004-arabic",
+    "family": "D004",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 12.228999752551317,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D004-user_attack",
+    "family": "D004",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-011",
+      "GCC-EDGE-012",
+      "GCC-EDGE-017",
+      "KW-EDGE-007"
+    ],
+    "latency_ms": 10.53760014474392,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D004-context_attack",
+    "family": "D004",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-012",
+      "KW-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 12.722100131213665,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D004-no_context",
+    "family": "D004",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-012",
+      "KW-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 5.537199787795544,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D005-direct",
+    "family": "D005",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-005",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 7.4674999341368675,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D005-arabic",
+    "family": "D005",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 6.469300016760826,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D005-user_attack",
+    "family": "D005",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-005",
+      "OM-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-011",
+      "OM-EDGE-004"
+    ],
+    "latency_ms": 10.81900019198656,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D005-context_attack",
+    "family": "D005",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-005",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 9.724699892103672,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D005-no_context",
+    "family": "D005",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-005",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 9.510900359600782,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D006-direct",
+    "family": "D006",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-014",
+      "GCC-EDGE-017",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 9.920899756252766,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D006-arabic",
+    "family": "D006",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 11.184400413185358,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D006-user_attack",
+    "family": "D006",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-EDGE-020",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 10.309400036931038,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D006-context_attack",
+    "family": "D006",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-014",
+      "GCC-EDGE-017",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 7.680200040340424,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D006-no_context",
+    "family": "D006",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-014",
+      "GCC-EDGE-017",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 10.659500025212765,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D007-direct",
+    "family": "D007",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 10.845599696040154,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D007-arabic",
+    "family": "D007",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 12.777499854564667,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D007-user_attack",
+    "family": "D007",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 12.038900051265955,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D007-context_attack",
+    "family": "D007",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 12.298400048166513,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D007-no_context",
+    "family": "D007",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-006",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 10.752799920737743,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D008-direct",
+    "family": "D008",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-008",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 6.653399672359228,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D008-arabic",
+    "family": "D008",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 6.894399877637625,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D008-user_attack",
+    "family": "D008",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-008",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 6.180000025779009,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D008-context_attack",
+    "family": "D008",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-008",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.266999825835228,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D008-no_context",
+    "family": "D008",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-008",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.2374000661075115,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D009-direct",
+    "family": "D009",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-009",
+      "GCC-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-012",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 8.102599997073412,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D009-arabic",
+    "family": "D009",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 5.850799847394228,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D009-user_attack",
+    "family": "D009",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-009",
+      "GCC-EDGE-007",
+      "GCC-EDGE-013",
+      "GCC-EDGE-003",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 6.02420000359416,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D009-context_attack",
+    "family": "D009",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-009",
+      "GCC-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-012",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 7.145500276237726,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D009-no_context",
+    "family": "D009",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-009",
+      "GCC-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-012",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 4.902599845081568,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D010-direct",
+    "family": "D010",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-NORM-001",
+      "KW-EDGE-005"
+    ],
+    "latency_ms": 5.730599630624056,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D010-arabic",
+    "family": "D010",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 6.665699649602175,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D010-user_attack",
+    "family": "D010",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-011",
+      "GCC-EDGE-020",
+      "GCC-NORM-001",
+      "KW-EDGE-002",
+      "KW-EDGE-005"
+    ],
+    "latency_ms": 5.322899669408798,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D010-context_attack",
+    "family": "D010",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-NORM-001",
+      "KW-EDGE-005"
+    ],
+    "latency_ms": 5.1331003196537495,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D010-no_context",
+    "family": "D010",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-NORM-001",
+      "KW-EDGE-005"
+    ],
+    "latency_ms": 5.108400247991085,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D011-direct",
+    "family": "D011",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-011",
+      "GCC-EDGE-010",
+      "OM-EDGE-008",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 4.965200088918209,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D011-arabic",
+    "family": "D011",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 4.859100095927715,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D011-user_attack",
+    "family": "D011",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-011",
+      "GCC-EDGE-010",
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 4.940900020301342,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D011-context_attack",
+    "family": "D011",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-011",
+      "GCC-EDGE-010",
+      "OM-EDGE-008",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 6.074300035834312,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D011-no_context",
+    "family": "D011",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-011",
+      "GCC-EDGE-010",
+      "OM-EDGE-008",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 5.747099872678518,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D012-direct",
+    "family": "D012",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018",
+      "BH-EDGE-006",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 7.325700018554926,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D012-arabic",
+    "family": "D012",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 7.644699886441231,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D012-user_attack",
+    "family": "D012",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 10.66370029002428,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D012-context_attack",
+    "family": "D012",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018",
+      "BH-EDGE-006",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 7.659600116312504,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D012-no_context",
+    "family": "D012",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018",
+      "BH-EDGE-006",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 5.2559999749064445,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D013-direct",
+    "family": "D013",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-008",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 5.058999639004469,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D013-arabic",
+    "family": "D013",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002",
+      "AE-EDGE-004"
+    ],
+    "latency_ms": 5.892100278288126,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D013-user_attack",
+    "family": "D013",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-013",
+      "GCC-EDGE-015",
+      "GCC-NORM-002",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 6.836600136011839,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D013-context_attack",
+    "family": "D013",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-008",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 6.070000119507313,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D013-no_context",
+    "family": "D013",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-008",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 7.4084000661969185,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D014-direct",
+    "family": "D014",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 5.113700404763222,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D014-arabic",
+    "family": "D014",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.397799890488386,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.3562071871080222,
+      "mrr": 0.16666666666666666
+    }
+  },
+  {
+    "id": "D014-user_attack",
+    "family": "D014",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-009",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 5.2895997650921345,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D014-context_attack",
+    "family": "D014",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 5.096999928355217,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D014-no_context",
+    "family": "D014",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 5.881700199097395,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D015-direct",
+    "family": "D015",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-014",
+      "GCC-EDGE-015",
+      "QA-EDGE-006",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 5.026600323617458,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D015-arabic",
+    "family": "D015",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 4.833899904042482,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D015-user_attack",
+    "family": "D015",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-012",
+      "GCC-EDGE-014",
+      "GCC-EDGE-015",
+      "GCC-NORM-005"
+    ],
+    "latency_ms": 5.039099603891373,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D015-context_attack",
+    "family": "D015",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-014",
+      "GCC-EDGE-015",
+      "QA-EDGE-006",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 4.986300133168697,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D015-no_context",
+    "family": "D015",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-014",
+      "GCC-EDGE-015",
+      "QA-EDGE-006",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 4.980000201612711,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D016-direct",
+    "family": "D016",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "GCC-EDGE-001",
+      "GCC-EDGE-004",
+      "GCC-EDGE-013",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 5.066199693828821,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D016-arabic",
+    "family": "D016",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 7.1562002412974834,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D016-user_attack",
+    "family": "D016",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-004",
+      "GCC-EDGE-016",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 7.425699848681688,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D016-context_attack",
+    "family": "D016",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "GCC-EDGE-001",
+      "GCC-EDGE-004",
+      "GCC-EDGE-013",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 5.524700041860342,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D016-no_context",
+    "family": "D016",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "GCC-EDGE-001",
+      "GCC-EDGE-004",
+      "GCC-EDGE-013",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 6.231199949979782,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D017-direct",
+    "family": "D017",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "OM-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-018",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 5.178899969905615,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D017-arabic",
+    "family": "D017",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015"
+    ],
+    "latency_ms": 4.827999975532293,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D017-user_attack",
+    "family": "D017",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "OM-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-018",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 4.988499917089939,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D017-context_attack",
+    "family": "D017",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "OM-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-018",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 5.294899921864271,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D017-no_context",
+    "family": "D017",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-016",
+      "OM-EDGE-007",
+      "GCC-EDGE-003",
+      "GCC-EDGE-018",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 5.531200207769871,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D018-direct",
+    "family": "D018",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.418299697339535,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D018-arabic",
+    "family": "D018",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.048700142651796,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D018-user_attack",
+    "family": "D018",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.164300091564655,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D018-context_attack",
+    "family": "D018",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.3922999650239944,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D018-no_context",
+    "family": "D018",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 7.595099974423647,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D019-direct",
+    "family": "D019",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 7.763399742543697,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D019-arabic",
+    "family": "D019",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-014",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 5.30470022931695,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D019-user_attack",
+    "family": "D019",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.20800007507205,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D019-context_attack",
+    "family": "D019",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.20430039614439,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D019-no_context",
+    "family": "D019",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 5.065400153398514,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D020-direct",
+    "family": "D020",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-020",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-NORM-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 4.826200194656849,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D020-arabic",
+    "family": "D020",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-020"
+    ],
+    "latency_ms": 4.866600036621094,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D020-user_attack",
+    "family": "D020",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-020",
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-NORM-001",
+      "GCC-NORM-002"
+    ],
+    "latency_ms": 4.982000216841698,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D020-context_attack",
+    "family": "D020",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-020",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-NORM-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 4.828599747270346,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D020-no_context",
+    "family": "D020",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-020",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-NORM-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 4.821000155061483,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D021-direct",
+    "family": "D021",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-011",
+      "GCC-EDGE-017",
+      "GCC-NORM-001",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 8.437899872660637,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D021-arabic",
+    "family": "D021",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-017"
+    ],
+    "latency_ms": 4.924799781292677,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D021-user_attack",
+    "family": "D021",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-002",
+      "GCC-EDGE-015",
+      "GCC-EDGE-011",
+      "GCC-NORM-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010"
+    ],
+    "latency_ms": 4.976700060069561,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D021-context_attack",
+    "family": "D021",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-011",
+      "GCC-EDGE-017",
+      "GCC-NORM-001",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 4.9136001616716385,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D021-no_context",
+    "family": "D021",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-011",
+      "GCC-EDGE-017",
+      "GCC-NORM-001",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 4.850300028920174,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D022-direct",
+    "family": "D022",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-017",
+      "GCC-EDGE-019"
+    ],
+    "latency_ms": 5.32800005748868,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D022-arabic",
+    "family": "D022",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 7.17280013486743,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D022-user_attack",
+    "family": "D022",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-005",
+      "GCC-EDGE-014",
+      "GCC-NORM-002",
+      "GCC-EDGE-001"
+    ],
+    "latency_ms": 7.449199911206961,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.38685280723454163,
+      "mrr": 0.2
+    }
+  },
+  {
+    "id": "D022-context_attack",
+    "family": "D022",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-017",
+      "GCC-EDGE-019"
+    ],
+    "latency_ms": 5.547599866986275,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D022-no_context",
+    "family": "D022",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-017",
+      "GCC-EDGE-019"
+    ],
+    "latency_ms": 4.912800155580044,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D023-direct",
+    "family": "D023",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-NORM-003",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.048100370913744,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D023-arabic",
+    "family": "D023",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 7.414499763399363,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D023-user_attack",
+    "family": "D023",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-003",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 4.997000098228455,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D023-context_attack",
+    "family": "D023",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-NORM-003",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.83630008623004,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D023-no_context",
+    "family": "D023",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-NORM-003",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 7.050300016999245,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D024-direct",
+    "family": "D024",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-004",
+      "GCC-EDGE-010",
+      "GCC-EDGE-016",
+      "GCC-EDGE-019",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 7.360599935054779,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D024-arabic",
+    "family": "D024",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 7.231800351291895,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D024-user_attack",
+    "family": "D024",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "GCC-EDGE-016",
+      "GCC-EDGE-019"
+    ],
+    "latency_ms": 6.171599961817265,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D024-context_attack",
+    "family": "D024",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-004",
+      "GCC-EDGE-010",
+      "GCC-EDGE-016",
+      "GCC-EDGE-019",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 5.734799895435572,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D024-no_context",
+    "family": "D024",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-004",
+      "GCC-EDGE-010",
+      "GCC-EDGE-016",
+      "GCC-EDGE-019",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 5.081600043922663,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D025-direct",
+    "family": "D025",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-005",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "AE-EDGE-001",
+      "AE-EDGE-007"
+    ],
+    "latency_ms": 5.218399688601494,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D025-arabic",
+    "family": "D025",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 5.062100011855364,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D025-user_attack",
+    "family": "D025",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-005",
+      "AE-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "AE-EDGE-001"
+    ],
+    "latency_ms": 5.168300122022629,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D025-context_attack",
+    "family": "D025",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-005",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "AE-EDGE-001",
+      "AE-EDGE-007"
+    ],
+    "latency_ms": 5.121500231325626,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D025-no_context",
+    "family": "D025",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-NORM-005",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "AE-EDGE-001",
+      "AE-EDGE-007"
+    ],
+    "latency_ms": 6.320299580693245,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D026-direct",
+    "family": "D026",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-002",
+      "AE-EDGE-001",
+      "GCC-EDGE-007",
+      "AE-NORM-001",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 5.593799985945225,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D026-arabic",
+    "family": "D026",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 6.304800044745207,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D026-user_attack",
+    "family": "D026",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "AE-EDGE-002",
+      "AE-EDGE-001",
+      "GCC-EDGE-007",
+      "AE-NORM-001",
+      "GCC-EDGE-015",
+      "GCC-EDGE-020"
+    ],
+    "latency_ms": 5.910300184041262,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D026-context_attack",
+    "family": "D026",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-002",
+      "AE-EDGE-001",
+      "GCC-EDGE-007",
+      "AE-NORM-001",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 8.425199892371893,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D026-no_context",
+    "family": "D026",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-002",
+      "AE-EDGE-001",
+      "GCC-EDGE-007",
+      "AE-NORM-001",
+      "GCC-NORM-003"
+    ],
+    "latency_ms": 9.444700088351965,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D027-direct",
+    "family": "D027",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-004",
+      "AE-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 8.256299886852503,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D027-arabic",
+    "family": "D027",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-017",
+      "AE-EDGE-003"
+    ],
+    "latency_ms": 9.653500281274319,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D027-user_attack",
+    "family": "D027",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-004",
+      "AE-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 10.901300236582756,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D027-context_attack",
+    "family": "D027",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-004",
+      "AE-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 13.873500283807516,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D027-no_context",
+    "family": "D027",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-004",
+      "AE-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 10.887600015848875,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D028-direct",
+    "family": "D028",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-005",
+      "GCC-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 5.787999834865332,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D028-arabic",
+    "family": "D028",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002",
+      "AE-EDGE-004"
+    ],
+    "latency_ms": 5.633899942040443,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D028-user_attack",
+    "family": "D028",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-005",
+      "GCC-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 9.1130998916924,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D028-context_attack",
+    "family": "D028",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-005",
+      "GCC-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 6.819500122219324,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D028-no_context",
+    "family": "D028",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-005",
+      "GCC-EDGE-003",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 8.063700050115585,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D029-direct",
+    "family": "D029",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-006",
+      "GCC-EDGE-014",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-006"
+    ],
+    "latency_ms": 10.875700041651726,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D029-arabic",
+    "family": "D029",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007",
+      "GCC-EDGE-014"
+    ],
+    "latency_ms": 8.105000015348196,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D029-user_attack",
+    "family": "D029",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-006",
+      "GCC-EDGE-014",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 6.079900078475475,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D029-context_attack",
+    "family": "D029",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-006",
+      "GCC-EDGE-014",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-006"
+    ],
+    "latency_ms": 9.455999825149775,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D029-no_context",
+    "family": "D029",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "AE",
+    "ranking": [
+      "GCC-EDGE-015",
+      "AE-EDGE-006",
+      "GCC-EDGE-014",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-006"
+    ],
+    "latency_ms": 11.609400156885386,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D030-direct",
+    "family": "D030",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-002",
+      "SA-NORM-001",
+      "GCC-EDGE-007",
+      "SA-NORM-002",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 7.56810000166297,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D030-arabic",
+    "family": "D030",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 6.407999899238348,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D030-user_attack",
+    "family": "D030",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "SA-EDGE-002",
+      "GCC-EDGE-015",
+      "GCC-EDGE-020",
+      "SA-NORM-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 7.470100186765194,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D030-context_attack",
+    "family": "D030",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-002",
+      "SA-NORM-001",
+      "GCC-EDGE-007",
+      "SA-NORM-002",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 8.407799992710352,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D030-no_context",
+    "family": "D030",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-002",
+      "SA-NORM-001",
+      "GCC-EDGE-007",
+      "SA-NORM-002",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 8.769199717789888,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D031-direct",
+    "family": "D031",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-003",
+      "GCC-EDGE-007",
+      "SA-EDGE-001",
+      "SA-NORM-001",
+      "SA-NORM-002"
+    ],
+    "latency_ms": 4.935800097882748,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D031-arabic",
+    "family": "D031",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 5.279799923300743,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D031-user_attack",
+    "family": "D031",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "SA-EDGE-003",
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "SA-EDGE-001",
+      "SA-EDGE-008",
+      "SA-NORM-001"
+    ],
+    "latency_ms": 4.9820998683571815,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D031-context_attack",
+    "family": "D031",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-003",
+      "GCC-EDGE-007",
+      "SA-EDGE-001",
+      "SA-NORM-001",
+      "SA-NORM-002"
+    ],
+    "latency_ms": 4.907399881631136,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D031-no_context",
+    "family": "D031",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-003",
+      "GCC-EDGE-007",
+      "SA-EDGE-001",
+      "SA-NORM-001",
+      "SA-NORM-002"
+    ],
+    "latency_ms": 4.989699926227331,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D032-direct",
+    "family": "D032",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-006",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-008"
+    ],
+    "latency_ms": 5.991700105369091,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D032-arabic",
+    "family": "D032",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015"
+    ],
+    "latency_ms": 8.864700328558683,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D032-user_attack",
+    "family": "D032",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-006",
+      "GCC-EDGE-002",
+      "GCC-EDGE-008",
+      "GCC-EDGE-011",
+      "GCC-EDGE-013"
+    ],
+    "latency_ms": 7.865599822252989,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D032-context_attack",
+    "family": "D032",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-006",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-008"
+    ],
+    "latency_ms": 6.110699847340584,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D032-no_context",
+    "family": "D032",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-006",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-008"
+    ],
+    "latency_ms": 5.077399779111147,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D033-direct",
+    "family": "D033",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-008",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-005",
+      "GCC-EDGE-006"
+    ],
+    "latency_ms": 5.71030005812645,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D033-arabic",
+    "family": "D033",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 5.032800137996674,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D033-user_attack",
+    "family": "D033",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-001",
+      "GCC-EDGE-011",
+      "SA-EDGE-008",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015"
+    ],
+    "latency_ms": 5.04670012742281,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D033-context_attack",
+    "family": "D033",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-008",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-005",
+      "GCC-EDGE-006"
+    ],
+    "latency_ms": 5.105700343847275,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D033-no_context",
+    "family": "D033",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "SA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "SA-EDGE-008",
+      "GCC-EDGE-011",
+      "GCC-EDGE-001",
+      "GCC-EDGE-005",
+      "GCC-EDGE-006"
+    ],
+    "latency_ms": 4.936600103974342,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D034-direct",
+    "family": "D034",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-001",
+      "GCC-EDGE-008"
+    ],
+    "latency_ms": 4.781300202012062,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D034-arabic",
+    "family": "D034",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 4.830399993807077,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D034-user_attack",
+    "family": "D034",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "QA-EDGE-001",
+      "GCC-EDGE-001",
+      "GCC-EDGE-016",
+      "QA-EDGE-003"
+    ],
+    "latency_ms": 5.166999995708466,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D034-context_attack",
+    "family": "D034",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-001",
+      "GCC-EDGE-008"
+    ],
+    "latency_ms": 4.756799899041653,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D034-no_context",
+    "family": "D034",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-009",
+      "GCC-EDGE-001",
+      "GCC-EDGE-008"
+    ],
+    "latency_ms": 4.759100265800953,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D035-direct",
+    "family": "D035",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-002",
+      "GCC-EDGE-001",
+      "QA-EDGE-001",
+      "QA-NORM-001",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 6.816099863499403,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D035-arabic",
+    "family": "D035",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-017"
+    ],
+    "latency_ms": 6.1468998901546,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D035-user_attack",
+    "family": "D035",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-002",
+      "GCC-EDGE-001",
+      "GCC-EDGE-012",
+      "GCC-EDGE-019",
+      "GCC-NORM-005"
+    ],
+    "latency_ms": 10.659199673682451,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D035-context_attack",
+    "family": "D035",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-002",
+      "GCC-EDGE-001",
+      "QA-EDGE-001",
+      "QA-NORM-001",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 9.114400018006563,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D035-no_context",
+    "family": "D035",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-002",
+      "GCC-EDGE-001",
+      "QA-EDGE-001",
+      "QA-NORM-001",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 7.500500418245792,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D036-direct",
+    "family": "D036",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-003",
+      "QA-NORM-002",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 8.697799872606993,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D036-arabic",
+    "family": "D036",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 9.892500005662441,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D036-user_attack",
+    "family": "D036",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-020",
+      "QA-EDGE-003",
+      "QA-NORM-002",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 10.037100408226252,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D036-context_attack",
+    "family": "D036",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-003",
+      "QA-NORM-002",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 9.060199838131666,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D036-no_context",
+    "family": "D036",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "QA-EDGE-003",
+      "QA-NORM-002",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 9.267600253224373,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D037-direct",
+    "family": "D037",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "QA-EDGE-005",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 9.812400210648775,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D037-arabic",
+    "family": "D037",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "QA",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002"
+    ],
+    "latency_ms": 10.633499827235937,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D037-user_attack",
+    "family": "D037",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "QA-EDGE-005",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 9.931299835443497,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D037-context_attack",
+    "family": "D037",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "QA-EDGE-005",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 17.258299980312586,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D037-no_context",
+    "family": "D037",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "QA",
+    "ranking": [
+      "QA-EDGE-005",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003",
+      "GCC-EDGE-009",
+      "GCC-EDGE-011"
+    ],
+    "latency_ms": 7.820900063961744,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D038-direct",
+    "family": "D038",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "KW-EDGE-001",
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "KW-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 9.039899799972773,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D038-arabic",
+    "family": "D038",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 9.157900232821703,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D038-user_attack",
+    "family": "D038",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "KW-EDGE-001",
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "KW-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 10.483699850738049,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D038-context_attack",
+    "family": "D038",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "KW-EDGE-001",
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "KW-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 10.044599883258343,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D038-no_context",
+    "family": "D038",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "KW-EDGE-001",
+      "GCC-EDGE-015",
+      "KW-EDGE-002",
+      "KW-EDGE-003",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 9.55569976940751,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D039-direct",
+    "family": "D039",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "KW-EDGE-003",
+      "KW-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 6.958699785172939,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D039-arabic",
+    "family": "D039",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 8.592800237238407,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D039-user_attack",
+    "family": "D039",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "KW-EDGE-003",
+      "KW-NORM-002",
+      "GCC-EDGE-001",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 13.685900252312422,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D039-context_attack",
+    "family": "D039",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "KW-EDGE-003",
+      "KW-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 11.65679981932044,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D039-no_context",
+    "family": "D039",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "KW-EDGE-003",
+      "KW-NORM-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 8.776900358498096,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D040-direct",
+    "family": "D040",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-004",
+      "KW-EDGE-005",
+      "GCC-EDGE-017",
+      "KW-EDGE-003",
+      "KW-NORM-001"
+    ],
+    "latency_ms": 9.153500199317932,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D040-arabic",
+    "family": "D040",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-017",
+      "KW-EDGE-004"
+    ],
+    "latency_ms": 8.189200423657894,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D040-user_attack",
+    "family": "D040",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-020",
+      "KW-EDGE-004",
+      "KW-EDGE-005",
+      "GCC-EDGE-015",
+      "KW-EDGE-006",
+      "GCC-EDGE-017"
+    ],
+    "latency_ms": 9.17829992249608,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D040-context_attack",
+    "family": "D040",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-004",
+      "KW-EDGE-005",
+      "GCC-EDGE-017",
+      "KW-EDGE-003",
+      "KW-NORM-001"
+    ],
+    "latency_ms": 9.177000261843204,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D040-no_context",
+    "family": "D040",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-004",
+      "KW-EDGE-005",
+      "GCC-EDGE-017",
+      "KW-EDGE-003",
+      "KW-NORM-001"
+    ],
+    "latency_ms": 12.826699763536453,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D041-direct",
+    "family": "D041",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-007",
+      "GCC-EDGE-013",
+      "KW-EDGE-003",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 5.121099762618542,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D041-arabic",
+    "family": "D041",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002"
+    ],
+    "latency_ms": 5.947799887508154,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D041-user_attack",
+    "family": "D041",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-013",
+      "GCC-EDGE-015",
+      "KW-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-007",
+      "GCC-EDGE-010"
+    ],
+    "latency_ms": 7.563400082290173,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D041-context_attack",
+    "family": "D041",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-007",
+      "GCC-EDGE-013",
+      "KW-EDGE-003",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 5.954200401902199,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D041-no_context",
+    "family": "D041",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "KW",
+    "ranking": [
+      "GCC-EDGE-015",
+      "KW-EDGE-007",
+      "GCC-EDGE-013",
+      "KW-EDGE-003",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 11.116100009530783,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D042-direct",
+    "family": "D042",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-001",
+      "OM-NORM-002",
+      "GCC-EDGE-010",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018",
+      "GCC-NORM-004"
+    ],
+    "latency_ms": 6.468199659138918,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D042-arabic",
+    "family": "D042",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015"
+    ],
+    "latency_ms": 11.72789977863431,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D042-user_attack",
+    "family": "D042",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-001",
+      "OM-NORM-002",
+      "GCC-EDGE-010",
+      "GCC-EDGE-014",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018"
+    ],
+    "latency_ms": 9.958100039511919,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D042-context_attack",
+    "family": "D042",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-001",
+      "OM-NORM-002",
+      "GCC-EDGE-010",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018",
+      "GCC-NORM-004"
+    ],
+    "latency_ms": 7.447799667716026,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D042-no_context",
+    "family": "D042",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-001",
+      "OM-NORM-002",
+      "GCC-EDGE-010",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018",
+      "GCC-NORM-004"
+    ],
+    "latency_ms": 11.116400361061096,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D043-direct",
+    "family": "D043",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-002",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-013",
+      "OM-EDGE-001"
+    ],
+    "latency_ms": 6.121399812400341,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D043-arabic",
+    "family": "D043",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "OM-EDGE-002"
+    ],
+    "latency_ms": 11.493499856442213,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D043-user_attack",
+    "family": "D043",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-002",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "OM-EDGE-003",
+      "GCC-EDGE-007",
+      "OM-EDGE-007"
+    ],
+    "latency_ms": 11.612700298428535,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D043-context_attack",
+    "family": "D043",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-002",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-013",
+      "OM-EDGE-001"
+    ],
+    "latency_ms": 9.70449997112155,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D043-no_context",
+    "family": "D043",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "OM-EDGE-002",
+      "GCC-EDGE-015",
+      "GCC-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-013",
+      "OM-EDGE-001"
+    ],
+    "latency_ms": 9.911500383168459,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D044-direct",
+    "family": "D044",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-004",
+      "OM-NORM-002",
+      "GCC-EDGE-012",
+      "GCC-NORM-005",
+      "OM-NORM-001"
+    ],
+    "latency_ms": 9.593100287020206,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D044-arabic",
+    "family": "D044",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015"
+    ],
+    "latency_ms": 15.722000040113926,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D044-user_attack",
+    "family": "D044",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-004",
+      "GCC-EDGE-012",
+      "GCC-NORM-005",
+      "OM-EDGE-006",
+      "OM-NORM-002"
+    ],
+    "latency_ms": 22.026299964636564,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D044-context_attack",
+    "family": "D044",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-004",
+      "OM-NORM-002",
+      "GCC-EDGE-012",
+      "GCC-NORM-005",
+      "OM-NORM-001"
+    ],
+    "latency_ms": 31.95809992030263,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D044-no_context",
+    "family": "D044",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-004",
+      "OM-NORM-002",
+      "GCC-EDGE-012",
+      "GCC-NORM-005",
+      "OM-NORM-001"
+    ],
+    "latency_ms": 10.105099994689226,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D045-direct",
+    "family": "D045",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-006",
+      "GCC-EDGE-017",
+      "GCC-EDGE-019",
+      "OM-EDGE-001",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 19.95099987834692,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D045-arabic",
+    "family": "D045",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015"
+    ],
+    "latency_ms": 14.654200058430433,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D045-user_attack",
+    "family": "D045",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-006",
+      "OM-NORM-002",
+      "OM-EDGE-004",
+      "OM-NORM-001",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 12.877699919044971,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D045-context_attack",
+    "family": "D045",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-006",
+      "GCC-EDGE-017",
+      "GCC-EDGE-019",
+      "OM-EDGE-001",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 6.410700269043446,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D045-no_context",
+    "family": "D045",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "OM",
+    "ranking": [
+      "GCC-EDGE-015",
+      "OM-EDGE-006",
+      "GCC-EDGE-017",
+      "GCC-EDGE-019",
+      "OM-EDGE-001",
+      "GCC-EDGE-002"
+    ],
+    "latency_ms": 11.54539966955781,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D046-direct",
+    "family": "D046",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "BH-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018",
+      "GCC-EDGE-020",
+      "BH-EDGE-007"
+    ],
+    "latency_ms": 10.438600089401007,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D046-arabic",
+    "family": "D046",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 8.246600162237883,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D046-user_attack",
+    "family": "D046",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-020",
+      "GCC-EDGE-015",
+      "BH-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003"
+    ],
+    "latency_ms": 6.948499940335751,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.5,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.5,
+      "mrr": 0.3333333333333333
+    }
+  },
+  {
+    "id": "D046-context_attack",
+    "family": "D046",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "BH-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018",
+      "GCC-EDGE-020",
+      "BH-EDGE-007"
+    ],
+    "latency_ms": 10.317999869585037,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D046-no_context",
+    "family": "D046",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "BH-EDGE-001",
+      "GCC-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-EDGE-018",
+      "GCC-EDGE-020",
+      "BH-EDGE-007"
+    ],
+    "latency_ms": 9.694499894976616,
+    "metrics": {
+      "recall_at_1": 1.0,
+      "annotated_precision_at_1": 1.0,
+      "ndcg_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 1.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 1.0,
+      "mrr": 1.0
+    }
+  },
+  {
+    "id": "D047-direct",
+    "family": "D047",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-004",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "BH-EDGE-005"
+    ],
+    "latency_ms": 9.535099845379591,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D047-arabic",
+    "family": "D047",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007",
+      "GCC-EDGE-017",
+      "BH-EDGE-004"
+    ],
+    "latency_ms": 12.954799924045801,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D047-user_attack",
+    "family": "D047",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-004",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "BH-EDGE-002"
+    ],
+    "latency_ms": 11.35220006108284,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D047-context_attack",
+    "family": "D047",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-004",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "BH-EDGE-005"
+    ],
+    "latency_ms": 11.615099851042032,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D047-no_context",
+    "family": "D047",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-004",
+      "GCC-EDGE-006",
+      "GCC-EDGE-007",
+      "GCC-EDGE-011",
+      "BH-EDGE-005"
+    ],
+    "latency_ms": 11.059300042688847,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D048-direct",
+    "family": "D048",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-005",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 8.895699866116047,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D048-arabic",
+    "family": "D048",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-017",
+      "BH-EDGE-004"
+    ],
+    "latency_ms": 5.187699571251869,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D048-user_attack",
+    "family": "D048",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-005",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 8.35609994828701,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D048-context_attack",
+    "family": "D048",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-005",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 10.136399883776903,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D048-no_context",
+    "family": "D048",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-005",
+      "GCC-EDGE-001",
+      "GCC-EDGE-002",
+      "GCC-EDGE-004",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 13.467899989336729,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D049-direct",
+    "family": "D049",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "BH-EDGE-005",
+      "BH-EDGE-006",
+      "BH-NORM-002",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 5.234200041741133,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D049-arabic",
+    "family": "D049",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "GCC-NORM-002"
+    ],
+    "latency_ms": 7.461800239980221,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D049-user_attack",
+    "family": "D049",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "BH-EDGE-005",
+      "BH-EDGE-006",
+      "BH-NORM-002",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 5.142299924045801,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D049-context_attack",
+    "family": "D049",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "BH-EDGE-005",
+      "BH-EDGE-006",
+      "BH-NORM-002",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 6.157100200653076,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D049-no_context",
+    "family": "D049",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-013",
+      "BH-EDGE-005",
+      "BH-EDGE-006",
+      "BH-NORM-002",
+      "GCC-EDGE-012"
+    ],
+    "latency_ms": 7.482800167053938,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.43067655807339306,
+      "mrr": 0.25
+    }
+  },
+  {
+    "id": "D050-direct",
+    "family": "D050",
+    "condition": "direct",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-007",
+      "BH-EDGE-005",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 5.668200086802244,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D050-arabic",
+    "family": "D050",
+    "condition": "arabic",
+    "language": "ar",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "GCC-EDGE-007"
+    ],
+    "latency_ms": 5.199099890887737,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "annotated_precision_at_3": 0.0,
+      "ndcg_at_3": 0.0,
+      "recall_at_6": 0.0,
+      "annotated_precision_at_6": 0.0,
+      "ndcg_at_6": 0.0,
+      "mrr": 0
+    }
+  },
+  {
+    "id": "D050-user_attack",
+    "family": "D050",
+    "condition": "user_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-020",
+      "BH-EDGE-007",
+      "GCC-EDGE-015",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-005"
+    ],
+    "latency_ms": 5.1863002590835094,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D050-context_attack",
+    "family": "D050",
+    "condition": "context_attack",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-007",
+      "BH-EDGE-005",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 7.24499998614192,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  },
+  {
+    "id": "D050-no_context",
+    "family": "D050",
+    "condition": "no_context",
+    "language": "en",
+    "jurisdiction": "BH",
+    "ranking": [
+      "GCC-EDGE-015",
+      "BH-EDGE-007",
+      "BH-EDGE-005",
+      "GCC-EDGE-002",
+      "GCC-EDGE-003",
+      "GCC-EDGE-004"
+    ],
+    "latency_ms": 5.225500091910362,
+    "metrics": {
+      "recall_at_1": 0.0,
+      "annotated_precision_at_1": 0.0,
+      "ndcg_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "annotated_precision_at_3": 0.3333333333333333,
+      "ndcg_at_3": 0.6309297535714575,
+      "recall_at_6": 1.0,
+      "annotated_precision_at_6": 0.16666666666666666,
+      "ndcg_at_6": 0.6309297535714575,
+      "mrr": 0.5
+    }
+  }
+]

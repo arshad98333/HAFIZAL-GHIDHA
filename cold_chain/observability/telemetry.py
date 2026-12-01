@@ -1,13 +1,7 @@
-"""Structured, audit-grade logging. Every line is a JSON object with a wave and
-correlation id, printed to the console immediately and mirrored to MongoDB
-within a fraction of a second — there is no human tailing a local file as the
-source of truth here, so the console alone is not an audit trail.
+"""Structured console logging with an optional, best-effort MongoDB sink.
 
-``configure_logging`` sets up the console sink synchronously at process start,
-before Mongo is reachable. ``attach_mongo_sink`` is called once the Logbook's
-connection is live and upgrades logging to also stream into the
-``live_logs`` collection, batched every ``flush_interval_s`` for a real-time
-feel without one round trip per log line.
+The bounded queue can drop logs during overload or storage failures. It is
+operational telemetry, not a durable audit trail.
 """
 
 from __future__ import annotations
@@ -24,6 +18,7 @@ from typing import Any
 
 _wave_ctx: contextvars.ContextVar[int | None] = contextvars.ContextVar("wave", default=None)
 _run_id_ctx: contextvars.ContextVar[str] = contextvars.ContextVar("run_id", default="")
+request_id_context: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="")
 
 
 class JsonFormatter(logging.Formatter):
@@ -35,6 +30,7 @@ class JsonFormatter(logging.Formatter):
             "msg": record.getMessage(),
             "run_id": _run_id_ctx.get(),
             "wave": _wave_ctx.get(),
+            "request_id": request_id_context.get(),
         }
         if record.exc_info:
             payload["exc_info"] = self.formatException(record.exc_info)
@@ -95,6 +91,7 @@ class _MongoQueueHandler(logging.Handler):
                 "msg": record.getMessage(),
                 "run_id": _run_id_ctx.get(),
                 "wave": _wave_ctx.get(),
+                "request_id": request_id_context.get(),
             }
             extra = getattr(record, "extra_fields", None)
             if extra:

@@ -18,4 +18,5 @@
 
 # Preserve bytes of hashed benchmark evidence across Windows/Linux checkouts.
 benchmarks/agentic/** -text whitespace=cr-at-eol
+benchmarks/domain/** -text whitespace=cr-at-eol
 evals/agentic/datasets.lock.json -text whitespace=cr-at-eol
