@@ -360,6 +360,7 @@ class Logbook:
         retry_count: int = 0,
         kind: str = "ask",
         scenario: dict[str, Any] | None = None,
+        actor: dict[str, str] | None = None,
     ) -> None:
         assert self._db is not None
         await self._db.qa_log.insert_one(
@@ -369,6 +370,7 @@ class Logbook:
                 # trail, not two, since both are K2 chains grounded the same
                 # way and reviewed the same way.
                 "kind": kind,
+                "actor": actor,
                 "question": question,
                 "jurisdiction": jurisdiction,
                 "product": product,

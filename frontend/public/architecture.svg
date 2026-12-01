@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" role="img" aria-labelledby="title desc">
+  <title id="title">HAFIZAL-GHIDHA application architecture</title>
+  <desc id="desc">People use the React site on Azure Static Web Apps and sign in through Auth0 with PKCE. Agents use client credentials. FastAPI on Azure Container Apps verifies the access token, then serves deterministic rules or a retrieval and AI advisory path. Advisory records go to MongoDB. GitHub Actions uses Azure OIDC to build an ACR image and deploy the site and API.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#526477"/></marker></defs>
+  <style>text{font-family:system-ui,sans-serif;fill:#163047} .title{font-size:18px;font-weight:650}.body{font-size:14px}.label{font-size:12px;fill:#526477}.box{fill:#fff;stroke:#9eacb5;stroke-width:1.5}.line{fill:none;stroke:#526477;stroke-width:1.5;marker-end:url(#arrow)}</style>
+  <rect width="1080" height="540" fill="#f8fafb" rx="8"/>
+  <rect x="300" y="150" width="740" height="278" rx="8" fill="#eef4f3" stroke="#9cbbb7" stroke-dasharray="5 5"/>
+  <text x="320" y="176" class="label">SERVER TRUST BOUNDARY · secrets and authorization stay here</text>
+  <rect class="box" x="35" y="40" width="220" height="90" rx="6"/><text x="53" y="68" class="title">React browser app</text><text x="53" y="92" class="body">Azure Static Web Apps</text><text x="53" y="114" class="label">Human sign-in · memory tokens</text>
+  <rect class="box" x="355" y="40" width="235" height="90" rx="6"/><text x="373" y="69" class="title">Auth0</text><text x="373" y="94" class="body">Universal Login · API grants</text><text x="373" y="115" class="label">RS256 keys · roles and scopes</text>
+  <path class="line" d="M255 72H355"/><text x="270" y="62" class="label">PKCE</text>
+  <rect class="box" x="35" y="224" width="220" height="86" rx="6"/><text x="53" y="251" class="title">External agent</text><text x="53" y="275" class="body">Dedicated machine client</text><text x="53" y="297" class="label">Client secret in agent environment</text>
+  <path class="line" d="M145 224V159H325V113H355"/><text x="165" y="150" class="label">Client credentials</text>
+  <rect class="box" x="355" y="222" width="235" height="104" rx="6"/><text x="373" y="250" class="title">FastAPI</text><text x="373" y="274" class="body">Azure Container Apps</text><text x="373" y="295" class="label">JWT validation → scope check</text><text x="373" y="313" class="label">Public simulation · protected AI</text>
+  <path class="line" d="M255 270H355"/><text x="267" y="260" class="label">Bearer JWT</text>
+  <path class="line" d="M255 112H280V209H408V222"/><text x="285" y="198" class="label">HTTPS API / SSE</text>
+  <path class="line" d="M470 130V222"/><text x="482" y="201" class="label">Public JWKS</text>
+  <rect class="box" x="685" y="193" width="305" height="76" rx="6"/><text x="703" y="221" class="title">Deterministic rules + corpus</text><text x="703" y="245" class="body">Simulation / lexical advisory retrieval</text>
+  <path class="line" d="M590 242H685"/>
+  <rect class="box" x="685" y="310" width="305" height="80" rx="6"/><text x="703" y="338" class="title">Advisory provider</text><text x="703" y="362" class="body">Azure OpenAI / optional K2 adapter</text><text x="703" y="380" class="label">Generated advice cannot approve a shipment</text>
+  <path class="line" d="M590 292H641V350H685"/>
+  <rect class="box" x="355" y="353" width="235" height="57" rx="6"/><text x="373" y="377" class="title">MongoDB logbook</text><text x="373" y="397" class="label">Verified actor · advisory audit records</text><path class="line" d="M470 326V353"/>
+  <rect class="box" x="35" y="458" width="220" height="57" rx="6"/><text x="53" y="483" class="title">GitHub Actions</text><text x="53" y="504" class="label">Tests · goldens · public-data evals</text>
+  <rect class="box" x="355" y="458" width="235" height="57" rx="6"/><text x="373" y="483" class="title">Azure deployment</text><text x="373" y="504" class="label">ACR commit image · revision readiness</text>
+  <path class="line" d="M255 486H355"/><text x="273" y="475" class="label">OIDC</text>
+  <text x="685" y="481" class="body">Release gates validate software behavior.</text><text x="685" y="505" class="label">Model benchmarks are reported separately with limitations.</text>
+</svg>

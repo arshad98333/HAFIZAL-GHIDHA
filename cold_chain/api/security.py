@@ -3,18 +3,33 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import secrets
 import time
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends, HTTPException, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from starlette.responses import JSONResponse
 
+from cold_chain.api.auth0 import Principal
+
+bearer_scheme = HTTPBearer(
+    auto_error=False,
+    scheme_name="AccessToken",
+    description="Auth0 API access token; endpoint permissions are enforced by the server.",
+)
+
 
 class ApiSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", populate_by_name=True)
+
+    auth_mode: Literal["legacy", "auth0"] = Field("legacy", alias="AUTH_MODE")
+    auth0_domain: str = Field("", alias="AUTH0_DOMAIN")
+    auth0_audience: str = Field("", alias="AUTH0_AUDIENCE")
+    auth0_spa_client_id: str = Field("", alias="AUTH0_SPA_CLIENT_ID")
 
     access_token: SecretStr | None = Field(None, alias="API_ACCESS_TOKEN")
     admin_token: SecretStr | None = Field(None, alias="API_ADMIN_TOKEN")
@@ -25,7 +40,12 @@ class ApiSettings(BaseSettings):
     requests_per_minute: int = Field(30, ge=1, le=1000, alias="API_PAID_REQUESTS_PER_MINUTE")
 
     @model_validator(mode="after")
-    def distinct_roles(self):
+    def validate_identity_configuration(self):
+        if self.auth_mode == "auth0":
+            if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", self.auth0_domain):
+                raise ValueError("AUTH0_DOMAIN must be a tenant hostname without a scheme or path")
+            if not self.auth0_audience or not self.auth0_spa_client_id:
+                raise ValueError("Auth0 requires an API audience and a separate SPA client ID")
         if self.access_token and self.admin_token and self.access_token == self.admin_token:
             raise ValueError("Access and operator credentials must be different")
         return self
@@ -56,26 +76,49 @@ class ApiSettings(BaseSettings):
         return origins
 
 
-def _authorize(request: Request, *, admin: bool) -> None:
+async def authenticate(
+    request: Request, _: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)] = None
+) -> Principal:
+    if getattr(request.state, "principal", None):
+        return request.state.principal
     settings: ApiSettings = request.app.state.api_settings
-    operator = settings.admin_token.get_secret_value() if settings.admin_token else None
-    reader = settings.access_token.get_secret_value() if settings.access_token else None
-    if not operator and (admin or not reader):
+    if settings.auth_mode == "legacy" and not settings.admin_token and not settings.access_token:
         raise HTTPException(503, "This feature is not configured.")
     scheme, _, supplied = request.headers.get("Authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not supplied:
         raise HTTPException(401, "Authentication required.", headers={"WWW-Authenticate": "Bearer"})
-    if operator and secrets.compare_digest(supplied.encode(), operator.encode()):
-        return
-    if reader and secrets.compare_digest(supplied.encode(), reader.encode()):
-        if admin:
-            raise HTTPException(403, "Operator access required.")
-        return
-    raise HTTPException(401, "Invalid credentials.", headers={"WWW-Authenticate": "Bearer"})
+    if settings.auth_mode == "auth0":
+        principal = await request.app.state.auth0_verifier.verify(supplied)
+    else:
+        operator = settings.admin_token.get_secret_value() if settings.admin_token else None
+        reader = settings.access_token.get_secret_value() if settings.access_token else None
+        if operator and secrets.compare_digest(supplied.encode(), operator.encode()):
+            principal = Principal("legacy-operator", "legacy", frozenset({"*"}))
+        elif reader and secrets.compare_digest(supplied.encode(), reader.encode()):
+            principal = Principal(
+                "legacy-reader", "legacy", frozenset({"ask:compliance", "explain:scenarios", "export:reports"})
+            )
+        else:
+            raise HTTPException(401, "Invalid credentials.", headers={"WWW-Authenticate": "Bearer"})
+    request.state.principal = principal
+    return principal
 
 
-async def require_access(request: Request) -> None:
-    _authorize(request, admin=False)
+async def _authorize(request: Request, *, permission: str) -> None:
+    settings: ApiSettings = request.app.state.api_settings
+    if (
+        settings.auth_mode == "legacy"
+        and not settings.admin_token
+        and (permission in {"read:operations", "run:pipeline"} or not settings.access_token)
+    ):
+        raise HTTPException(503, "This feature is not configured.")
+    principal = await authenticate(request)
+    legacy_operator = principal.actor_type == "legacy" and "*" in principal.permissions
+    if permission not in principal.permissions and not legacy_operator:
+        raise HTTPException(403, "Your account does not have permission for this action.")
+
+
+def _admit_paid_request(request: Request) -> None:
     recent = request.app.state.paid_requests
     now = time.monotonic()
     while recent and recent[0] <= now - 60:
@@ -85,11 +128,27 @@ async def require_access(request: Request) -> None:
     recent.append(now)
 
 
-def require_admin(request: Request) -> None:
-    _authorize(request, admin=True)
+async def require_access(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
+    await _authorize(request, permission="ask:compliance")
+    _admit_paid_request(request)
 
 
-def require_pipeline(request: Request, _: Annotated[None, Depends(require_admin)]) -> None:
+async def require_export(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
+    await _authorize(request, permission="export:reports")
+    _admit_paid_request(request)
+
+
+async def require_narration(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
+    await _authorize(request, permission="explain:scenarios")
+    _admit_paid_request(request)
+
+
+async def require_admin(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
+    await _authorize(request, permission="read:operations")
+
+
+async def require_pipeline(request: Request, _: Annotated[Principal, Depends(authenticate)]) -> None:
+    await _authorize(request, permission="run:pipeline")
     settings: ApiSettings = request.app.state.api_settings
     if not settings.enable_pipeline or settings.environment not in {"development", "test"}:
         raise HTTPException(503, "HTTP pipeline execution is disabled. Use the batch CLI.")

@@ -1,11 +1,18 @@
 let accessToken = "";
+let tokenProvider: (() => Promise<string>) | null = null;
+
+export function setTokenProvider(provider: (() => Promise<string>) | null): void {
+  tokenProvider = provider;
+  accessToken = "";
+}
 
 export function setAccessToken(token: string): void {
   accessToken = token.trim();
 }
 
-function authorizationHeaders(): Record<string, string> {
-  return accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+async function authorizationHeaders(): Promise<Record<string, string>> {
+  const token = tokenProvider ? await tokenProvider() : accessToken;
+  return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
@@ -62,12 +69,12 @@ async function responseError(response: Response): Promise<Error> {
   return new Error(typeof payload?.detail === "string" ? payload.detail : `Request failed (HTTP ${response.status}).`);
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, withAuth = true): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
-      ...authorizationHeaders(),
+      ...(withAuth ? await authorizationHeaders() : {}),
       ...(init?.headers || {}),
     },
   });
@@ -79,9 +86,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   baseUrl: API_BASE,
-  health: () => request<Health>("/health"),
-  ready: () => request<Ready>("/ready"),
-  meta: () => request<{ service: string; docs: string }>("/"),
+  identity: () => request<{ actor_type: string; permissions: string[]; workspaces: string[] }>("/auth/me"),
+  health: () => request<Health>("/health", undefined, false),
+  ready: () => request<Ready>("/ready", undefined, false),
+  meta: () => request<{ service: string; docs: string }>("/", undefined, false),
   audit: (wave: number) => request<WaveAudit>(`/waves/${wave}/audit`),
   gateA: (wave: number) => request<Record<string, unknown>>(`/waves/${wave}/gate-a`),
   kpi: (wave: number) => request<Record<string, unknown>>(`/waves/${wave}/kpi`),
@@ -108,7 +116,7 @@ export const api = {
     seed: number;
     is_adversarial?: boolean;
     is_abstention?: boolean;
-  }) => request<SimulateResult>("/simulate", { method: "POST", body: JSON.stringify(body) }),
+  }) => request<SimulateResult>("/simulate", { method: "POST", body: JSON.stringify(body) }, false),
 };
 
 // -- compliance Q&A chat (SSE) ---------------------------------------------- //
@@ -170,7 +178,7 @@ async function streamSse(
 ): Promise<void> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...authorizationHeaders() },
+    headers: { "Content-Type": "application/json", ...await authorizationHeaders() },
     body: JSON.stringify(body),
     signal,
   });
@@ -303,7 +311,7 @@ export type LiveOpsContextEvent = {
 export type LiveOpsEventHandlers = ReasoningEventHandlers<LiveOpsContextEvent>;
 
 export async function fetchLiveOpsScenario(signal?: AbortSignal): Promise<LiveOpsScenario> {
-  return request<LiveOpsScenario>("/liveops/scenario", { method: "POST", signal });
+  return request<LiveOpsScenario>("/liveops/scenario", { method: "POST", signal }, false);
 }
 
 /**
@@ -362,7 +370,7 @@ export function downloadBlob(blob: Blob, filename: string): void {
 export async function exportDecisionTracePdf(payload: DecisionTraceExport): Promise<Blob> {
   const res = await fetch(`${API_BASE}/export/decision-trace.pdf`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...authorizationHeaders() },
+    headers: { "Content-Type": "application/json", ...await authorizationHeaders() },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {

@@ -21,6 +21,10 @@
       "metadata": { "description": "Container image for FastAPI, e.g. ghcr.io/owner/repo-api:latest" }
     },
     "mongodbUri": { "type": "securestring" },
+    "authMode": { "type": "string", "defaultValue": "legacy", "allowedValues": ["legacy", "auth0"] },
+    "auth0Domain": { "type": "string", "defaultValue": "" },
+    "auth0Audience": { "type": "string", "defaultValue": "" },
+    "auth0SpaClientId": { "type": "string", "defaultValue": "" },
     "apiAccessToken": { "type": "securestring", "minLength": 32 },
     "apiAdminToken": { "type": "securestring", "minLength": 32 },
     "apiCorsOrigins": { "type": "array", "minLength": 1 },
@@ -108,6 +112,10 @@
               "image": "[parameters('apiImage')]",
               "resources": { "cpu": 0.5, "memory": "1Gi" },
               "env": [
+                { "name": "AUTH_MODE", "value": "[parameters('authMode')]" },
+                { "name": "AUTH0_DOMAIN", "value": "[parameters('auth0Domain')]" },
+                { "name": "AUTH0_AUDIENCE", "value": "[parameters('auth0Audience')]" },
+                { "name": "AUTH0_SPA_CLIENT_ID", "value": "[parameters('auth0SpaClientId')]" },
                 { "name": "API_ACCESS_TOKEN", "secretRef": "api-access-token" },
                 { "name": "API_ADMIN_TOKEN", "secretRef": "api-admin-token" },
                 { "name": "API_CORS_ORIGINS", "value": "[string(parameters('apiCorsOrigins'))]" },

@@ -24,6 +24,7 @@ test("all routes load and Arabic direction persists after refresh", async ({ pag
 
 test("simulation inputs travel through the real API and render a trace", async ({ page }) => {
   await page.goto("/simulation");
+  await authenticate(page);
   await expect(page.getByText("R010_expired", { exact: false }).first()).toBeVisible();
   const selects = page.locator("main select");
   await selects.nth(0).selectOption("frozen_goods");
@@ -35,6 +36,7 @@ test("simulation inputs travel through the real API and render a trace", async (
   const response = await responsePromise;
   const data = await response.json();
   expect(response.status()).toBe(200);
+  expect(response.request().headers()["authorization"]).toBeUndefined();
   expect(data.product).toBe("frozen_goods");
   expect(data.jurisdiction).toBe("OM");
   expect(data.disposition).toBe("reject");

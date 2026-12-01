@@ -9,7 +9,7 @@ import json
 from collections.abc import AsyncIterator
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from starlette.responses import StreamingResponse
 
 from cold_chain.adapters import k2_client as k2
@@ -32,6 +32,7 @@ async def _run_chain(
     req: AskRequest,
     client: k2.K2Client,
     book: lb.Logbook,
+    actor: dict[str, str] | None = None,
 ) -> AsyncIterator[str]:
     ctx = qa.retrieve(req.question, jurisdiction=req.jurisdiction, product=req.product)
     context_block = qa.format_context_block(ctx)
@@ -122,6 +123,7 @@ async def _run_chain(
             error=error_message,
             citation_eval=citation_eval.to_dict() if citation_eval is not None else None,
             retry_count=total_retries,
+            actor=actor,
         )
     except Exception as exc:  # audit-log failure must never break the response the user already received
         log.warning("failed to write qa_log", extra={"extra_fields": {"error": str(exc)}})
@@ -132,6 +134,7 @@ async def _run_chain(
 @router.post("/ask")
 async def ask(
     req: AskRequest,
+    request: Request,
     client: Annotated[k2.K2Client, Depends(k2_dep)],
     book: Annotated[lb.Logbook, Depends(logbook_dep)],
 ) -> StreamingResponse:
@@ -141,7 +144,7 @@ async def ask(
             detail="The advisory provider is not configured on this deployment.",
         )
     return StreamingResponse(
-        _run_chain(req, client, book),
+        _run_chain(req, client, book, request.state.principal.audit_identity()),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
