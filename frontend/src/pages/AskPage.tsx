@@ -207,7 +207,7 @@ export function AskPage() {
           <label className="block text-sm">
             <span className="font-medium text-slate-700">{t("ask.jurisdiction")}</span>
             <select
-              className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+              className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-gcc-teal focus-visible:outline-offset-2"
               value={jurisdiction}
               onChange={(e) => setJurisdiction(e.target.value)}
             >
@@ -222,7 +222,7 @@ export function AskPage() {
           <label className="block text-sm">
             <span className="font-medium text-slate-700">{t("ask.product")}</span>
             <select
-              className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+              className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2.5 text-slate-800 shadow-sm transition focus:border-gcc-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-gcc-teal focus-visible:outline-offset-2"
               value={product}
               onChange={(e) => setProduct(e.target.value)}
             >
@@ -241,7 +241,7 @@ export function AskPage() {
           <textarea
             ref={textareaRef}
             dir="auto"
-            className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+            className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-gcc-teal focus-visible:outline-offset-2"
             rows={3}
             placeholder={t("ask.placeholder")}
             value={question}

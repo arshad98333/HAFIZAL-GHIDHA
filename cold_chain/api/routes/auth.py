@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Request
 
 from cold_chain.api import demo
 from cold_chain.api.auth0 import Principal
+from cold_chain.api.deps import logbook_dep
 from cold_chain.api.security import authenticate
 
 router = APIRouter(prefix="/auth", tags=["identity"])
@@ -24,8 +25,8 @@ def configuration(request: Request):
 
 
 @router.post("/demo-session")
-def demo_session(request: Request):
-    return demo.issue(request.app.state.api_settings, request.headers.get("Authorization", ""))
+async def demo_session(request: Request, book=Depends(logbook_dep)):
+    return await demo.issue(request, book)
 
 
 @router.get("/me")

@@ -29,6 +29,7 @@ class ApiSettings(BaseSettings):
 
     auth_mode: Literal["legacy", "auth0"] = Field("legacy", alias="AUTH_MODE")
     public_demo_enabled: bool = Field(False, alias="PUBLIC_DEMO_ENABLED")
+    demo_trust_azure_ingress: bool = Field(False, alias="DEMO_TRUST_AZURE_INGRESS")
     auth0_domain: str = Field("", alias="AUTH0_DOMAIN")
     auth0_audience: str = Field("", alias="AUTH0_AUDIENCE")
     auth0_spa_client_id: str = Field("", alias="AUTH0_SPA_CLIENT_ID")
@@ -125,7 +126,7 @@ async def _authorize(request: Request, *, permission: str) -> None:
 
 def budget_subject(request: Request) -> str:
     principal = request.state.principal
-    return "public-demo" if principal.actor_type == "demo" else principal.subject
+    return "demo-network:" + principal.demo_network if principal.actor_type == "demo" else principal.subject
 
 
 def _check_paid_request(request: Request) -> float:
@@ -145,10 +146,13 @@ def _admit_paid_request(request: Request) -> float:
 
 
 async def admit_ai_request(request: Request, book, reservation: int = 100_000) -> None:
+    await demo.admit(request, book, reservation=reservation)
     ticket = _admit_paid_request(request)
     try:
         await book.reserve_api_tokens(
-            budget_subject(request), reservation, request.app.state.api_settings.daily_token_budget
+            "public-demo" if request.state.principal.actor_type == "demo" else budget_subject(request),
+            reservation,
+            request.app.state.api_settings.daily_token_budget,
         )
     except Exception:
         recent = request.app.state.paid_requests[budget_subject(request)]

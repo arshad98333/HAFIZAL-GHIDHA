@@ -16,6 +16,7 @@ class Principal:
     subject: str
     actor_type: str
     permissions: frozenset[str]
+    demo_network: str | None = None
 
     @property
     def workspaces(self) -> list[str]:

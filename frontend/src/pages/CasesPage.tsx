@@ -5,6 +5,7 @@ import { CaseReview } from "../components/CaseReview";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useI18n } from "../i18n/context";
 import { PRODUCTS, JURISDICTIONS } from "../lib/constants";
+import { parseReadings } from "../lib/readings";
 
 export function CasesPage() {
   const { lang, t } = useI18n();
@@ -31,7 +32,7 @@ export function CasesPage() {
   const create = (event: FormEvent) => {
     event.preventDefault();
     void run(async () => {
-      const values = readings.trim() ? readings.split(/[,،\s]+/).map(Number) : [];
+      const values = parseReadings(readings);
       if (values.some((v) => !Number.isFinite(v))) throw new Error(ar ? "أدخل درجات حرارة رقمية." : "Enter numeric temperatures.");
       setRecord(await cases.create({ product, jurisdiction: country, language: lang, readings_c: values, interval_min: interval ? Number(interval) : null, days_since_production: days ? Number(days) : null, source_kind: sourceKind, source_text: source }));
     });

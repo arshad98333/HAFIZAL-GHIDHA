@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /auth/
+Disallow: /cases
+Disallow: /workspaces
+
+Sitemap: https://gidha.arshadify.online/sitemap.xml

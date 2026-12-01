@@ -13,7 +13,7 @@ from evals.server import ACCESS_TOKEN, create_eval_app
 
 @pytest.fixture
 def client():
-    with TestClient(create_eval_app()) as value:
+    with TestClient(create_eval_app(), client=("203.0.113.10", 50000)) as value:
         yield value
 
 
@@ -132,4 +132,4 @@ def test_new_sessions_cannot_bypass_the_shared_daily_budget(client):
     assert client.post("/cases", headers=credentials(client), json=body).status_code == 201
     assert client.post("/cases", headers=credentials(client), json=body).status_code == 429
     assert calls == [("public-demo", 25000, 1_000_000)] * 2
-    assert len(client.app.state.paid_requests["public-demo"]) == 1
+    assert sum(len(q) for q in client.app.state.paid_requests.values()) == 1

@@ -14,7 +14,7 @@ GitHub variables: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`,
 
 Container App secrets include `mongodb-uri`, `acr-password`, `api-access-token`, `api-admin-token` and the chosen provider key. Reader and operator tokens must differ and contain at least 32 characters. Set exact HTTPS frontend origins in `API_CORS_ORIGINS`. Keep tokens and client secrets out of frontend builds.
 
-The advisory runtime uses Azure with `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT` and an optional `AZURE_OPENAI_STRONG_DEPLOYMENT`. The K2 runtime adapter and provider switch have been removed; historical K2 failures remain in the benchmark record. [Access setup](AUTH0.md) covers automatic demo sessions and Auth0 activation. Set GitHub variable `PUBLIC_DEMO_ENABLED=true` to enable the public demo on deployment; set it to `false` and redeploy to revoke demo access. All demo visitors share the configured minute limit and MongoDB daily token reservation budget. The server's shared token is never returned to the browser.
+The advisory runtime uses Azure with `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT` and an optional `AZURE_OPENAI_STRONG_DEPLOYMENT`. The K2 runtime adapter and provider switch have been removed; historical K2 failures remain in the benchmark record. [Access setup](AUTH0.md) covers automatic demo sessions and Auth0 activation. Set GitHub variable `PUBLIC_DEMO_ENABLED=true` to enable the public demo on deployment; set it to `false` and redeploy to revoke demo access. Demo issuance and paid actions have distributed per-network limits, individual token allowances and a shared total spending cap. [Exact limits and proxy requirements](AUTH0.md#public-demonstration). The server's shared token is never returned to the browser.
 
 For a separate environment, start with `infra/web-stack.json`, a private parameter file, and environment-specific identity and secrets. The optional batch job uses the [research guide](../RESEARCH.md#optional-azure-job).
 
@@ -105,3 +105,29 @@ Review dependency alerts, failed checks, provider failures and citation-review o
 Rotate credentials at their issuer, update the secret reference and restart the affected revision. Keep current access and CORS controls during recovery.
 
 MongoDB stores advice traces and batch records. `live_logs` has a 30-day TTL; the operator must approve retention for other collections. Use `scripts/export_wave.py` for individual research waves and keep exports outside git. Agree handling, deletion and backup policies with the pilot customer before collecting their data.
+
+
+## Rollout and rollback
+
+The deployment verifies the candidate with zero public traffic, promotes it, then
+checks the public API. Only after both checks pass does it deactivate older active
+revisions at zero traffic. Revision history remains available; inactive revisions
+have no running replicas. A cleanup error fails deployment without moving traffic
+back to a revision that may already be inactive.
+
+For a later rollback, use `az containerapp revision activate` for the retained
+revision, check its revision URL at `/health` and `/ready`, then set its traffic to
+100% with `az containerapp ingress traffic set`. Verify the public API before
+deactivating the replaced revision. Do not send traffic to an inactive revision.
+The workflow's production concurrency lock prevents overlapping deployments.
+
+## Open ship-review follow-ups
+
+The training pipeline remains by owner decision. Its `/waves` records and
+decisions serialization defects remain scheduled. Next: verify Atlas backup
+eligibility, agree recovery-point/recovery-time targets, schedule encrypted backups
+outside git, restore into an isolated database, and record case/advice counts and
+read checks. No backup or restore drill is claimed complete. Connect the existing
+alerts to a named owner's action group and test notification delivery before a
+customer pilot; no recipient has been configured. Arabic copy, remaining contrast
+issues and canonical/social metadata still need a separate pass.

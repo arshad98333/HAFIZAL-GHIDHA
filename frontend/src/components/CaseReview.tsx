@@ -3,6 +3,7 @@ import { downloadBlob, exportCasePdf } from "../api/client";
 import { cases, stageNames, type ReviewCase } from "../api/cases";
 import { useSession } from "../auth/AuthProvider";
 import { useI18n } from "../i18n/context";
+import { parseReadings } from "../lib/readings";
 import { Markdown } from "./Markdown";
 
 export function CaseReview({ record, onChange }: { record: ReviewCase; onChange: (record: ReviewCase) => void }) {
@@ -24,7 +25,7 @@ export function CaseReview({ record, onChange }: { record: ReviewCase; onChange:
     try {
       const body: Record<string, unknown> = { version: record.version, reason };
       if (["confirm-evidence", "answer"].includes(action)) {
-        const values = readings.trim() ? readings.split(/[,،\s]+/).map(Number) : [];
+        const values = parseReadings(readings);
         if (values.some((v) => !Number.isFinite(v))) throw new Error(ar ? "تحقق من القراءات الرقمية." : "Check the numeric readings.");
         body.evidence = { ...record.evidence, readings_c: values, interval_min: interval ? Number(interval) : null, days_since_production: days ? Number(days) : null };
       }

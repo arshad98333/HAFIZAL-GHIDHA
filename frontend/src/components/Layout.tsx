@@ -1,10 +1,12 @@
 import { Suspense } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { AccessBar } from "../auth/AccessBar";
 import { useI18n } from "../i18n/context";
+import { PageBoundary } from "./PageBoundary";
 
 export function Layout() {
   const { t, lang, setLang, dir } = useI18n();
+  const location = useLocation();
   const navClass = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium transition ${isActive ? "text-gcc-navy" : "text-slate-600 hover:text-gcc-navy"}`;
 
@@ -55,9 +57,11 @@ export function Layout() {
       </header>
       <AccessBar />
       <main id="main-content" tabIndex={-1}>
-        <Suspense fallback={<p role="status" className="mx-auto max-w-6xl px-4 py-10">{t("common.loading")}</p>}>
-          <Outlet />
-        </Suspense>
+        <PageBoundary key={location.pathname} ar={lang === "ar"}>
+          <Suspense fallback={<p role="status" className="mx-auto max-w-6xl px-4 py-10">{t("common.loading")}</p>}>
+            <Outlet />
+          </Suspense>
+        </PageBoundary>
       </main>
       <footer className="mt-16 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-600">
         Hafizal Ghidha. {t("landing.jurisdictions")}

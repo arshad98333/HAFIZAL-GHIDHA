@@ -51,10 +51,10 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-gcc-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gcc-teal focus:outline-none focus:ring-2 focus:ring-gcc-gold focus:ring-offset-2;
+    @apply inline-flex items-center justify-center rounded-md bg-gcc-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gcc-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-gcc-teal focus-visible:outline-offset-2 focus:ring-offset-2;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-md border border-gcc-navy/20 bg-white px-5 py-2.5 text-sm font-semibold text-gcc-navy transition-colors hover:bg-gcc-sand focus:outline-none focus:ring-2 focus:ring-gcc-gold;
+    @apply inline-flex items-center justify-center rounded-md border border-gcc-navy/20 bg-white px-5 py-2.5 text-sm font-semibold text-gcc-navy transition-colors hover:bg-gcc-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-gcc-teal focus-visible:outline-offset-2;
   }
   .card {
     @apply rounded-md border border-slate-200 bg-white p-5;

@@ -57,6 +57,55 @@ def test_failed_candidate_never_receives_traffic(monkeypatch, candidate_ready, m
         if mode == "Multiple":
             assert "api--previous=25" in traffic_updates[-1]
     assert not any("api--failed=100" in action for action in actions)
+    retired = [a[-1] for a in actions if a[:3] == ("containerapp", "revision", "deactivate")]
+    assert retired == ([] if candidate_ready else ["api--new"])
+
+
+@pytest.mark.parametrize("cleanup_error", [False, True])
+def test_retire_only_zero_traffic_revisions_after_public_readiness(monkeypatch, cleanup_error):
+    actions = []
+    app = {
+        "id": "/apps/api",
+        "properties": {
+            "latestReadyRevisionName": "api--old",
+            "template": {"containers": [{"image": "old"}]},
+            "configuration": {"ingress": {"fqdn": "public.example", "targetPort": 8080}},
+        },
+    }
+
+    def az(*args):
+        actions.append(args)
+        if args[:2] == ("resource", "show"):
+            return app
+        if args[:3] == ("containerapp", "revision", "show"):
+            return {"properties": {"fqdn": "candidate.example"}}
+        if args[:3] == ("containerapp", "revision", "list"):
+            assert ("ready", "https://public.example") in actions
+            return [
+                {"name": "api--old", "properties": {"active": True, "trafficWeight": 0}},
+                {"name": "api--older", "properties": {"active": True, "trafficWeight": 0}},
+                {"name": "api--inactive", "properties": {"active": False, "trafficWeight": 0}},
+                {"name": "api--new", "properties": {"active": True, "trafficWeight": 100}},
+            ]
+        if args[:3] == ("containerapp", "revision", "deactivate") and cleanup_error:
+            raise subprocess.CalledProcessError(1, ["az", "deactivate"])
+        return {}
+
+    def healthy(url, **kwargs):
+        actions.append(("ready", url))
+        return True
+
+    monkeypatch.setattr(rollout, "az", az)
+    monkeypatch.setattr(rollout, "healthy", healthy)
+    if cleanup_error:
+        with pytest.raises(subprocess.CalledProcessError):
+            rollout.deploy("group", "api", "image", "new")
+    else:
+        rollout.deploy("group", "api", "image", "new")
+        retired = [a[-1] for a in actions if a[:3] == ("containerapp", "revision", "deactivate")]
+        assert retired == ["api--old", "api--older"]
+    traffic = [a for a in actions if a[:4] == ("containerapp", "ingress", "traffic", "set")]
+    assert "api--new=100" in traffic[-1]  # cleanup failure must never trigger rollback to inactive revisions
 
 
 @pytest.mark.parametrize("failure", ["create", "public_readiness"])

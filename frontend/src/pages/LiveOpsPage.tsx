@@ -240,7 +240,7 @@ export function LiveOpsPage() {
               <span className="font-medium text-slate-700">{t("liveops.officerNoteLabel")}</span>
               <textarea
                 dir="auto"
-                className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+                className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-gcc-teal focus-visible:outline-offset-2/40"
                 rows={2}
                 placeholder={t("liveops.officerNotePlaceholder")}
                 value={officerNote}

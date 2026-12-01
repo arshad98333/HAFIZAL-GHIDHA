@@ -72,6 +72,8 @@ def deploy(group, name, image, suffix, public_demo="false"):
     environment.append({"name": "AZURE_OPENAI_STRONG_DEPLOYMENT", "value": "gpt-5.5"})
     environment[:] = [entry for entry in environment if entry["name"] != "PUBLIC_DEMO_ENABLED"]
     environment.append({"name": "PUBLIC_DEMO_ENABLED", "value": public_demo})
+    environment[:] = [entry for entry in environment if entry["name"] != "DEMO_TRUST_AZURE_INGRESS"]
+    environment.append({"name": "DEMO_TRUST_AZURE_INGRESS", "value": "true"})
     template["containers"][0]["probes"] = [
         {
             "type": "Startup",
@@ -94,6 +96,7 @@ def deploy(group, name, image, suffix, public_demo="false"):
     for probe in template["containers"][0]["probes"]:
         probe["httpGet"]["port"] = port
     promoted = False
+    created = False
     try:
         with tempfile.TemporaryDirectory() as directory:
             payload = Path(directory) / "revision.json"
@@ -107,6 +110,7 @@ def deploy(group, name, image, suffix, public_demo="false"):
                 "--body",
                 "@" + str(payload),
             )
+        created = True
         hostname = None
         for _ in range(24):
             try:
@@ -152,7 +156,32 @@ def deploy(group, name, image, suffix, public_demo="false"):
                 *rollback,
                 f"{candidate}=0",
             )
+        if created:
+            try:
+                az("containerapp", "revision", "deactivate", "-g", group, "-n", name, "--revision", candidate)
+            except subprocess.CalledProcessError:
+                print(
+                    json.dumps({"cleanup_required": candidate, "reason": "Failed candidate could not be deactivated."})
+                )
         raise
+
+    # Cleanup runs after the rollback boundary: an error here must not route traffic to an inactive revision.
+    retired = []
+    revisions = az("containerapp", "revision", "list", "-g", group, "-n", name)
+    for revision in revisions:
+        if revision["name"] != candidate and revision["properties"]["active"]:
+            if revision["properties"].get("trafficWeight") != 0:
+                raise RuntimeError("Another revision still has traffic; refusing to retire it.")
+            az("containerapp", "revision", "deactivate", "-g", group, "-n", name, "--revision", revision["name"])
+            retired.append(revision["name"])
+    print(
+        json.dumps(
+            {
+                "retired": retired,
+                "rollback": "Reactivate a retained revision and verify readiness before routing traffic.",
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

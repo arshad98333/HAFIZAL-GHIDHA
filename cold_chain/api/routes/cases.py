@@ -10,6 +10,7 @@ from fastapi.encoders import jsonable_encoder
 from starlette.responses import Response, StreamingResponse
 
 from cold_chain.adapters.case_store import CaseConflict, CaseStore
+from cold_chain.api import demo
 from cold_chain.api.auth0 import Principal
 from cold_chain.api.case_service import advance
 from cold_chain.api.deps import advisory_dep, logbook_dep
@@ -96,9 +97,17 @@ async def get_case(case_id: str, principal: Caller, store: Store):
 
 
 @router.post("/cases/{case_id}/resume")
-async def resume_case(case_id: str, request: Request, principal: Caller, store: Store, client=Depends(advisory_dep)):
+async def resume_case(
+    case_id: str,
+    request: Request,
+    principal: Caller,
+    store: Store,
+    client=Depends(advisory_dep),
+    book=Depends(logbook_dep),
+):
     await owned_case(store, case_id, principal)
     permission(principal, "ask:compliance")
+    await demo.admit(request, book)
     _admit_paid_request(request)
     try:
         return public_case(await advance(store, client, case_id))
