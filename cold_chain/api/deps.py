@@ -10,6 +10,7 @@ from fastapi import Depends, HTTPException, Request
 from cold_chain.adapters import logbook as lb
 from cold_chain.adapters.azure_advisory import AzureAdvisoryClient
 from cold_chain.api.jobs import Job, job_manager
+from cold_chain.api.security import authenticate
 from cold_chain.config import RuntimeSettings as Settings
 from cold_chain.config import get_runtime_settings as get_settings
 
@@ -43,6 +44,14 @@ async def advisory_dep(
     if not getattr(request.app.state, "azure_advisory", None):
         request.app.state.azure_advisory = AzureAdvisoryClient(settings)
     return request.app.state.azure_advisory
+
+
+async def demo_logbook_dep(request: Request, principal=Depends(authenticate)):
+    if principal.actor_type != "demo":
+        yield None
+        return
+    async for book in logbook_dep(request, settings_dep()):
+        yield book
 
 
 def job_dep(job_id: str) -> Job:

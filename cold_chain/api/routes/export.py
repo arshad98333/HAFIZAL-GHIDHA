@@ -8,15 +8,17 @@ back the same branded, uniformly-formatted PDF regardless of which feature
 produced it. See ``cold_chain/api/pdf_export.py`` for the template itself
 and why it is intentionally one shared function, not two.
 
-No model call happens here and nothing is persisted -- this is a pure
-render-what-you-already-have step, so it needs no Mongo or model dependency.
+No model call happens here. Demo callers use MongoDB only for the shared quota.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
+from starlette.concurrency import run_in_threadpool
 from starlette.responses import Response
 
+from cold_chain.api import demo
+from cold_chain.api.deps import demo_logbook_dep
 from cold_chain.api.pdf_export import DecisionStep, DecisionTraceDocument, render_decision_trace_pdf
 from cold_chain.api.schemas import DecisionTraceExportRequest
 from cold_chain.api.security import _admit_paid_request
@@ -26,7 +28,10 @@ router = APIRouter(prefix="/export", tags=["export"])
 
 
 @router.post("/decision-trace.pdf")
-def export_decision_trace_pdf(req: DecisionTraceExportRequest, request: Request) -> Response:
+async def export_decision_trace_pdf(
+    req: DecisionTraceExportRequest, request: Request, book=Depends(demo_logbook_dep)
+) -> Response:
+    await demo.admit(request, book)
     _admit_paid_request(request)
     doc = DecisionTraceDocument(
         kind=req.kind,
@@ -40,7 +45,7 @@ def export_decision_trace_pdf(req: DecisionTraceExportRequest, request: Request)
             req.final_answer, qa.production_context(req.title, jurisdiction=req.jurisdiction, product=req.product)
         ).to_dict(),
     )
-    pdf_bytes = render_decision_trace_pdf(doc)
+    pdf_bytes = await run_in_threadpool(render_decision_trace_pdf, doc)
     filename = f"gcc-coldchain-{req.kind}-decision-trace.pdf"
     return Response(
         content=pdf_bytes,

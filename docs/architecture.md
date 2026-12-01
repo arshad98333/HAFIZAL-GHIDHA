@@ -4,7 +4,7 @@ The deployed app combines a React/TypeScript frontend on Azure Static Web Apps w
 
 ![System architecture](../frontend/public/architecture.svg)
 
-The diagram includes the implemented Auth0 design. Tenant activation is pending; the current deployment uses explicit legacy token authentication. See [identity setup](AUTH0.md).
+The diagram includes the implemented Auth0 design. Tenant activation is pending; the current deployment issues limited visitor credentials automatically. See [identity setup](AUTH0.md).
 
 ## Request flow
 

@@ -229,6 +229,10 @@
                   "value": "[parameters('azureStrongDeployment')]"
                 },
                 {
+                  "name": "DEMO_TRUST_AZURE_INGRESS",
+                  "value": "true"
+                },
+                {
                   "name": "PUBLIC_DEMO_ENABLED",
                   "value": "[string(parameters('publicDemoEnabled'))]"
                 }

@@ -74,3 +74,5 @@ Before a pilot: approve the rules with domain experts, improve evidence quality,
 | `scripts/`, `infra/`, `.github/` | Operator tools, infrastructure and checks |
 
 [Engineering decisions](docs/architecture.md) · [Deploy and operate](docs/operations.md) · [Optional research pipeline](RESEARCH.md) · [MIT license](LICENSE)
+
+[Release acceptance and remaining ship-review work](docs/SHIP_REVIEW.md)

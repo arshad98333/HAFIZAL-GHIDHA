@@ -162,6 +162,33 @@ class Logbook:
         await db.cases.create_index([("owner", 1), ("created_at", -1)])
         await db.cases.create_index([("stage", 1), ("due_at", 1)])
         await db.api_budgets.create_index("expires_at", expireAfterSeconds=0)
+        await db.demo_quotas.create_index("expires_at", expireAfterSeconds=0)
+
+    async def reserve_demo_quota(self, kind: str, subject: str, amount: int, limit: int, window: int) -> None:
+        """Atomic fixed-window limits shared by replicas, with no raw network addresses."""
+        import hashlib
+
+        from fastapi import HTTPException
+        from pymongo.errors import DuplicateKeyError, PyMongoError
+
+        now = _now()
+        bucket = int(now.timestamp()) // window
+        retry = (bucket + 1) * window - int(now.timestamp())
+        exhausted = HTTPException(429, "Demo allowance reached. Try again later.", headers={"Retry-After": str(retry)})
+        if amount > limit:
+            raise exhausted
+        identity = hashlib.sha256(subject.encode()).hexdigest()
+        try:
+            await self.db.demo_quotas.update_one(
+                {"_id": f"{kind}:{bucket}:{identity}", "used": {"$lte": limit - amount}},
+                {"$inc": {"used": amount}, "$setOnInsert": {"expires_at": now + datetime.timedelta(days=2)}},
+                upsert=True,
+            )
+        except DuplicateKeyError as exc:
+            log.warning("demo_quota_exhausted", extra={"extra_fields": {"event": "demo_quota_exhausted", "kind": kind}})
+            raise exhausted from exc
+        except PyMongoError as exc:
+            raise HTTPException(503, "Demo access is temporarily unavailable.") from exc
 
     async def reserve_api_tokens(self, subject: str, amount: int, limit: int) -> None:
         """Reserve a conservative per-request ceiling across all API replicas."""

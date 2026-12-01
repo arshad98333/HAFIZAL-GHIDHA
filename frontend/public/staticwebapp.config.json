@@ -1,22 +1,109 @@
 {
-  "navigationFallback": {
-    "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/*.ico", "/*.png", "/*.json"]
-  },
-  "globalHeaders": {
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY"
-  },
   "routes": [
     {
-      "route": "/api/*",
-      "allowedRoles": ["anonymous"]
+      "route": "/simulation",
+      "rewrite": "/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/simulation/",
+      "redirect": "/simulation",
+      "statusCode": 301
+    },
+    {
+      "route": "/ask",
+      "rewrite": "/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/ask/",
+      "redirect": "/ask",
+      "statusCode": 301
+    },
+    {
+      "route": "/liveops",
+      "rewrite": "/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/liveops/",
+      "redirect": "/liveops",
+      "statusCode": 301
+    },
+    {
+      "route": "/cases",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/cases/",
+      "redirect": "/cases",
+      "statusCode": 301
+    },
+    {
+      "route": "/workspaces",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/workspaces/",
+      "redirect": "/workspaces",
+      "statusCode": 301
+    },
+    {
+      "route": "/architecture",
+      "rewrite": "/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/architecture/",
+      "redirect": "/architecture",
+      "statusCode": 301
+    },
+    {
+      "route": "/auth/callback",
+      "rewrite": "/index.html",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/auth/callback/",
+      "redirect": "/auth/callback",
+      "statusCode": 301
+    },
+    {
+      "route": "/index.html",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "route": "/",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
     }
   ],
-  "responseOverrides": {
-    "404": {
-      "rewrite": "/index.html",
-      "statusCode": 200
-    }
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Strict-Transport-Security": "max-age=31536000"
   }
 }

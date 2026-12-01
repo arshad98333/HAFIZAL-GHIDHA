@@ -11,11 +11,35 @@ a new visit. Demo cases belong to that visit and cannot be read by other visitor
 
 Demo permissions cover questions, scenario explanations, draft cases and advisory
 PDFs. Demo users cannot confirm evidence, approve, override, sign off, read the
-review queue or access internal operations. All visitors share the `public-demo`
-minute and daily token budget keys; minting a new session does not reset them.
-The daily reservation is atomic in MongoDB across replicas. The minute limiter
-remains per replica. Public demo access does not establish a named identity or
-customer isolation. Use synthetic data only.
+review queue or access internal operations. MongoDB enforces the following fixed-window limits across replicas:
+
+| Limit | Allowance |
+|---|---|
+| Session issuance, including renewal | 10 per minute and 60 per UTC day per network |
+| Paid actions, including PDF export and case resume | 5 per minute per network |
+| Model reservations per visitor | 100,000 tokens per UTC day |
+| Model reservations per network | The lower of 200,000 tokens or 20% of the total demo allowance per UTC day |
+| Total demo reservations | `API_DAILY_TOKEN_BUDGET`, default 1,000,000 tokens per UTC day |
+
+An advice request reserves 100,000 tokens; a case reserves 25,000. Reservations
+are conservative ceilings, not billed usage. Individual limits run before the
+global reservation. Rejected or failed work may retain earlier reservations;
+no model call happens without passing every applicable limit. HTTP 429 includes
+`Retry-After`. Storage failure denies new demo work rather than skipping limits.
+
+A network means one IPv4 address or one IPv6 /64. New sessions cannot reset its
+allowance. Signed visitor tokens are bound to that network; a network change
+requires a new visit. Shared office networks share this allowance. Limits reduce
+single-network abuse; a distributed attacker can still exhaust the total demo
+allowance. Named Auth0 accounts are the next step for a customer deployment.
+
+`DEMO_TRUST_AZURE_INGRESS=true` is set by the Azure deployment. It trusts only the
+rightmost `X-Forwarded-For` address, which [Container Apps appends](https://learn.microsoft.com/azure/container-apps/ingress#http-headers).
+Do not enable this setting on a directly exposed server or behind a different
+proxy chain. Local servers use the socket peer and ignore forwarded headers.
+Network addresses are HMAC-hashed before use and are not stored or logged raw.
+Quota records expire after two days. Public demo access does not establish a
+named identity or customer isolation. Use synthetic data only.
 
 The deployment workflow reads the GitHub variable `PUBLIC_DEMO_ENABLED`, which
 defaults to `false`. Set it to `false` and redeploy to disable both issuance and

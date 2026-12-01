@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from cold_chain.adapters.azure_advisory import AdvisoryError
 from cold_chain.api import app as api_app
-from cold_chain.api.deps import advisory_dep, logbook_dep
+from cold_chain.api.deps import advisory_dep, demo_logbook_dep, logbook_dep
 from cold_chain.api.routes.cases import store_dep
 from cold_chain.api.security import ApiSettings
 from evals.case_paths import MemoryCaseStore, ScriptedCaseProvider
@@ -21,6 +21,9 @@ class AuditSink:
         self.records = []
 
     async def reserve_api_tokens(self, *args):
+        pass
+
+    async def reserve_demo_quota(self, *args):
         pass
 
     async def write_qa_log(self, **record):
@@ -78,4 +81,5 @@ def create_eval_app():
     store = MemoryCaseStore()
     app.dependency_overrides[store_dep] = lambda: store
     app.dependency_overrides[logbook_dep] = lambda: book
+    app.dependency_overrides[demo_logbook_dep] = lambda: book
     return app
