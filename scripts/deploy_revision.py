@@ -30,7 +30,7 @@ def healthy(url, *, attempts=12):
     return False
 
 
-def deploy(group, name, image, suffix):
+def deploy(group, name, image, suffix, public_demo="false"):
     app = az(
         "resource",
         "show",
@@ -70,6 +70,8 @@ def deploy(group, name, image, suffix):
     environment = template["containers"][0].setdefault("env", [])
     environment[:] = [entry for entry in environment if entry["name"] != "AZURE_OPENAI_STRONG_DEPLOYMENT"]
     environment.append({"name": "AZURE_OPENAI_STRONG_DEPLOYMENT", "value": "gpt-5.5"})
+    environment[:] = [entry for entry in environment if entry["name"] != "PUBLIC_DEMO_ENABLED"]
+    environment.append({"name": "PUBLIC_DEMO_ENABLED", "value": public_demo})
     template["containers"][0]["probes"] = [
         {
             "type": "Startup",
@@ -157,4 +159,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("group", "name", "image", "suffix"):
         parser.add_argument("--" + option, required=True)
+    parser.add_argument("--public-demo", choices=("true", "false"), default="false")
     deploy(**vars(parser.parse_args()))

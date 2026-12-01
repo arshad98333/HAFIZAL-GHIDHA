@@ -1,11 +1,12 @@
 import { Auth0Provider, useAuth0 } from "@auth0/auth0-react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { api, setTokenProvider } from "../api/client";
+import { demoTokenProvider } from "./demo";
 
-type Config = { mode: "legacy" | "auth0"; domain: string; audience: string; client_id: string };
+type Config = { mode: "legacy" | "auth0"; domain: string; audience: string; client_id: string; public_demo: boolean };
 type Identity = { actor_type: string; permissions: string[]; workspaces: string[] };
 type Session = {
-  mode: "loading" | "unavailable" | Config["mode"];
+  mode: "loading" | "unavailable" | "demo" | Config["mode"];
   loading: boolean; authenticated: boolean; identity: Identity | null; error: string | null;
   login: () => Promise<void>; logout: () => void;
 };
@@ -43,9 +44,30 @@ export function RuntimeAuthProvider({ children }: { children: ReactNode }) {
       <Auth0Session>{children}</Auth0Session>
     </Auth0Provider>;
   }
+  if (config?.public_demo) return <DemoSession>{children}</DemoSession>;
   return <Context.Provider value={{ ...empty, mode: config?.mode ?? (error ? "unavailable" : "loading"), loading: !config && !error, error }}>
     {children}
   </Context.Provider>;
+}
+
+function DemoSession({ children }: { children: ReactNode }) {
+  const [identity, setIdentity] = useState<Identity | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    setTokenProvider(demoTokenProvider(api.baseUrl));
+    api.identity().then((value) => { if (active) setIdentity(value); })
+      .catch(() => { if (active) setError("Demo access is temporarily unavailable. Please retry."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; setTokenProvider(null); };
+  }, [attempt]);
+  return <Context.Provider value={{ mode: "demo", identity, error, loading, authenticated: !!identity,
+    login: async () => setAttempt(value => value + 1), logout: () => {},
+  }}>{children}</Context.Provider>;
 }
 
 function Auth0Session({ children }: { children: ReactNode }) {

@@ -1,12 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
-
-const token = "eval-reader-token-local-only-0000000000";
-
-async function authenticate(page: Page) {
-  await page.getByLabel("Access token").fill(token);
-  await page.getByRole("button", { name: "Use token", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Token set" })).toBeVisible();
-}
+import { test, expect } from "@playwright/test";
 
 test("all routes load and Arabic direction persists after refresh", async ({ page }) => {
   const errors: string[] = [];
@@ -24,7 +16,6 @@ test("all routes load and Arabic direction persists after refresh", async ({ pag
 
 test("simulation inputs travel through the real API and render a trace", async ({ page }) => {
   await page.goto("/ask");
-  await authenticate(page);
   await page.getByRole("link", { name: "Simulation", exact: true }).click();
   await expect(page.getByLabel("Access token")).toHaveCount(0);
   await expect(page.getByText("R010_expired", { exact: false }).first()).toBeVisible();
@@ -46,12 +37,8 @@ test("simulation inputs travel through the real API and render a trace", async (
   await expect(page.getByText("Preview the evidence", { exact: true })).toBeVisible();
 });
 
-test("Ask requires credentials and supports a streamed answer and PDF download", async ({ page }) => {
+test("Ask starts automatically and supports a streamed answer and PDF download", async ({ page }) => {
   await page.goto("/ask");
-  await page.locator("main textarea").fill("Fish commercial pressure");
-  await page.locator("main button[type=submit]").click();
-  await expect(page.getByText("Authentication required.", { exact: true })).toBeVisible();
-  await authenticate(page);
   await page.locator("main textarea").fill("Fish commercial pressure");
   await page.locator("main button[type=submit]").click();
   await expect(page.getByText("Citation identifiers matched; claims are not verified", { exact: false })).toBeVisible();
@@ -61,12 +48,14 @@ test("Ask requires credentials and supports a streamed answer and PDF download",
   expect(download.suggestedFilename()).toMatch(/\.pdf$/);
   expect(await download.failure()).toBeNull();
   await page.reload();
-  await expect(page.getByRole("status").filter({ hasText: "Required for Ask" })).toBeVisible();
+  await expect(page.getByLabel("Access token")).toHaveCount(0);
+  await page.locator("main textarea").fill("Fish commercial pressure after refresh");
+  await page.locator("main button[type=submit]").click();
+  await expect(page.getByText("Citation identifiers matched; claims are not verified", { exact: false })).toBeVisible();
 });
 
 test("provider errors and unknown citations are visible", async ({ page }) => {
   await page.goto("/ask");
-  await authenticate(page);
   await page.locator("main textarea").fill("provider failure");
   await page.locator("main button[type=submit]").click();
   await expect(page.getByText("Scripted provider unavailable", { exact: false }).first()).toBeVisible();
@@ -77,7 +66,6 @@ test("provider errors and unknown citations are visible", async ({ page }) => {
 
 test("LiveOps generates a real synthetic scenario and streams an explanation", async ({ page }) => {
   await page.goto("/liveops");
-  await authenticate(page);
   await page.getByRole("button", { name: "New scenario", exact: true }).click();
   await page.getByRole("button", { name: "Explain this scenario", exact: true }).click();
   await expect(page.getByText("Advisory: GCC-EDGE-015 requires QA review", { exact: false }).first()).toBeVisible();

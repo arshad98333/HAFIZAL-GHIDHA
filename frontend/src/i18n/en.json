@@ -163,12 +163,7 @@
     "solution": "Advisory explanation"
   },
   "access": {
-    "advisory": "Portfolio demo with synthetic shipments. A qualified QA officer must review real cases.",
-    "label": "Access token",
-    "apply": "Use token",
-    "clear": "Clear token",
-    "set": "Token set for this tab only.",
-    "hint": "Required for Ask, narration, and reports. Cleared on refresh."
+    "advisory": "Portfolio demo with synthetic shipments. A qualified QA officer must review real cases."
   },
   "products": {
     "finfish_seafood": "Fish and seafood",

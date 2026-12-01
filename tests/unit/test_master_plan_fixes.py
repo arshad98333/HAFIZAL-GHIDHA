@@ -90,9 +90,11 @@ def test_rate_limit_is_per_identity_and_rejections_do_not_count():
 
     from fastapi import HTTPException
 
+    from cold_chain.api.auth0 import Principal
+
     state = SimpleNamespace(paid_requests=defaultdict(deque), api_settings=SimpleNamespace(requests_per_minute=1))
     request = SimpleNamespace(
-        app=SimpleNamespace(state=state), state=SimpleNamespace(principal=SimpleNamespace(subject="one"))
+        app=SimpleNamespace(state=state), state=SimpleNamespace(principal=Principal("one", "user", frozenset()))
     )
     _admit_paid_request(request)
     for _ in range(5):
@@ -100,7 +102,7 @@ def test_rate_limit_is_per_identity_and_rejections_do_not_count():
             _admit_paid_request(request)
         assert error.value.status_code == 429
     assert len(state.paid_requests["one"]) == 1
-    request.state.principal.subject = "two"
+    request.state.principal = Principal("two", "user", frozenset())
     _admit_paid_request(request)
     assert len(state.paid_requests["two"]) == 1
 

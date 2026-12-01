@@ -4,6 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
 
+from cold_chain.api import demo
 from cold_chain.api.auth0 import Principal
 from cold_chain.api.security import authenticate
 
@@ -18,7 +19,13 @@ def configuration(request: Request):
         "domain": settings.auth0_domain,
         "audience": settings.auth0_audience,
         "client_id": settings.auth0_spa_client_id,
+        "public_demo": demo.enabled(settings),
     }
+
+
+@router.post("/demo-session")
+def demo_session(request: Request):
+    return demo.issue(request.app.state.api_settings, request.headers.get("Authorization", ""))
 
 
 @router.get("/me")
