@@ -23,7 +23,7 @@ def configure_api_logging() -> None:
         handler.api_console = True
         logger.addHandler(handler)
     logger.setLevel(logging.INFO)
-    logger.propagate = False
+    logger.propagate = True
 
 
 class AdvisoryStream:

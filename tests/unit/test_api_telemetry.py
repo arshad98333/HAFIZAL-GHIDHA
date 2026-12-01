@@ -12,12 +12,25 @@ from cold_chain.adapters.azure_advisory import AzureAdvisoryClient
 from cold_chain.api.routes.compliance import _run_chain
 from cold_chain.api.schemas import AskRequest
 from cold_chain.config import Settings
-from cold_chain.observability.api import AdvisoryStream, RequestTelemetryMiddleware
+from cold_chain.observability.api import AdvisoryStream, RequestTelemetryMiddleware, configure_api_logging
 from cold_chain.observability.telemetry import JsonFormatter, request_id_context
 
 
 def frame(event, data):
     return f"event: {event}\ndata: {json.dumps(data)}\n\n".encode()
+
+
+def test_api_logging_preserves_parent_sinks_and_has_one_console_handler(caplog):
+    logger = logging.getLogger("cold_chain")
+    handlers, level, propagate = logger.handlers[:], logger.level, logger.propagate
+    try:
+        configure_api_logging()
+        configure_api_logging()
+        logging.getLogger("cold_chain.audit_probe").warning("sink_probe")
+        assert sum(getattr(handler, "api_console", False) for handler in logger.handlers) == 1
+        assert any(record.getMessage() == "sink_probe" for record in caplog.records)
+    finally:
+        logger.handlers, logger.level, logger.propagate = handlers, level, propagate
 
 
 @pytest.mark.parametrize(
