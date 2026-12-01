@@ -10,13 +10,13 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-gcc-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-gcc-teal focus:outline-none focus:ring-2 focus:ring-gcc-gold focus:ring-offset-2;
+    @apply inline-flex items-center justify-center rounded-md bg-gcc-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gcc-teal focus:outline-none focus:ring-2 focus:ring-gcc-gold focus:ring-offset-2;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-gcc-navy/20 bg-white px-5 py-2.5 text-sm font-semibold text-gcc-navy transition hover:bg-gcc-sand focus:outline-none focus:ring-2 focus:ring-gcc-gold;
+    @apply inline-flex items-center justify-center rounded-md border border-gcc-navy/20 bg-white px-5 py-2.5 text-sm font-semibold text-gcc-navy transition-colors hover:bg-gcc-sand focus:outline-none focus:ring-2 focus:ring-gcc-gold;
   }
   .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm;
+    @apply rounded-md border border-slate-200 bg-white p-5;
   }
   .badge-ok {
     @apply inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800;

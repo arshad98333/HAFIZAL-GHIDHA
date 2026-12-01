@@ -1,3 +1,13 @@
+let accessToken = "";
+
+export function setAccessToken(token: string): void {
+  accessToken = token.trim();
+}
+
+function authorizationHeaders(): Record<string, string> {
+  return accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+}
+
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
 
 export type Health = { status: string; environment?: string; error?: string };
@@ -47,17 +57,22 @@ export type SimulateResult = {
   spec_clause: string;
 };
 
+async function responseError(response: Response): Promise<Error> {
+  const payload = await response.json().catch(() => null);
+  return new Error(typeof payload?.detail === "string" ? payload.detail : `Request failed (HTTP ${response.status}).`);
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...authorizationHeaders(),
       ...(init?.headers || {}),
     },
   });
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `HTTP ${res.status}`);
+    throw await responseError(res);
   }
   return res.json() as Promise<T>;
 }
@@ -99,6 +114,7 @@ export const api = {
 // -- compliance Q&A chat (SSE) ---------------------------------------------- //
 
 export type AskContextEvent = {
+  model?: string;
   jurisdiction: string | null;
   product: string | null;
   requested_product: string | null;
@@ -123,8 +139,8 @@ export type AskEvalEvent = {
   all_verified: boolean;
 };
 
-export type AskEventHandlers = {
-  onContext?: (data: AskContextEvent) => void;
+type ReasoningEventHandlers<Context> = {
+  onContext?: (data: Context) => void;
   onStepStart?: (data: AskStepEvent) => void;
   onStepDelta?: (data: AskStepEvent) => void;
   onStepDone?: (data: AskStepEvent) => void;
@@ -135,10 +151,12 @@ export type AskEventHandlers = {
   onDone?: () => void;
 };
 
+export type AskEventHandlers = ReasoningEventHandlers<AskContextEvent>;
+
 /**
  * POSTs to an SSE endpoint and hand-parses the text/event-stream response,
  * dispatching each frame to `onEvent`. EventSource can't be used here
- * (GET-only, no request body/headers) — this reads the fetch body's
+ * (GET-only, no request body/headers). This reads the fetch body's
  * ReadableStream directly and splits on the SSE frame boundary ("\n\n"),
  * the same wire format every SSE route in this backend emits
  * (cold_chain/api/routes/compliance.py, .../liveops.py). Shared by both the
@@ -152,13 +170,12 @@ async function streamSse(
 ): Promise<void> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authorizationHeaders() },
     body: JSON.stringify(body),
     signal,
   });
   if (!res.ok || !res.body) {
-    const text = await res.text().catch(() => "");
-    throw new Error(text || `HTTP ${res.status}`);
+    throw await responseError(res);
   }
 
   const reader = res.body.getReader();
@@ -196,10 +213,14 @@ async function streamSse(
   }
 }
 
-function dispatchAskEvent(handlers: AskEventHandlers, eventName: string, data: unknown): void {
+function dispatchReasoningEvent<Context>(
+  handlers: ReasoningEventHandlers<Context>,
+  eventName: string,
+  data: unknown,
+): void {
   switch (eventName) {
     case "context":
-      handlers.onContext?.(data as AskContextEvent);
+      handlers.onContext?.(data as Context);
       break;
     case "step_start":
       handlers.onStepStart?.(data as AskStepEvent);
@@ -238,7 +259,7 @@ export async function askComplianceStream(
   handlers: AskEventHandlers,
   signal?: AbortSignal,
 ): Promise<void> {
-  await streamSse("/compliance/ask", body, (eventName, data) => dispatchAskEvent(handlers, eventName, data), signal);
+  await streamSse("/compliance/ask", body, (eventName, data) => dispatchReasoningEvent(handlers, eventName, data), signal);
 }
 
 // -- LiveOps (random truck scenario + grounded narration) ------------------ //
@@ -279,17 +300,7 @@ export type LiveOpsContextEvent = {
   has_citation: boolean;
 };
 
-export type LiveOpsEventHandlers = {
-  onContext?: (data: LiveOpsContextEvent) => void;
-  onStepStart?: (data: AskStepEvent) => void;
-  onStepDelta?: (data: AskStepEvent) => void;
-  onStepDone?: (data: AskStepEvent) => void;
-  onStepError?: (data: AskStepEvent) => void;
-  onRateLimited?: (data: AskRateLimitedEvent) => void;
-  onEval?: (data: AskEvalEvent) => void;
-  onFinal?: (data: AskFinalEvent) => void;
-  onDone?: () => void;
-};
+export type LiveOpsEventHandlers = ReasoningEventHandlers<LiveOpsContextEvent>;
 
 export async function fetchLiveOpsScenario(signal?: AbortSignal): Promise<LiveOpsScenario> {
   return request<LiveOpsScenario>("/liveops/scenario", { method: "POST", signal });
@@ -310,39 +321,7 @@ export async function liveOpsNarrateStream(
   await streamSse(
     "/liveops/narrate",
     body,
-    (eventName, data) => {
-      switch (eventName) {
-        case "context":
-          handlers.onContext?.(data as LiveOpsContextEvent);
-          break;
-        case "step_start":
-          handlers.onStepStart?.(data as AskStepEvent);
-          break;
-        case "step_delta":
-          handlers.onStepDelta?.(data as AskStepEvent);
-          break;
-        case "step_done":
-          handlers.onStepDone?.(data as AskStepEvent);
-          break;
-        case "step_error":
-          handlers.onStepError?.(data as AskStepEvent);
-          break;
-        case "rate_limited":
-          handlers.onRateLimited?.(data as AskRateLimitedEvent);
-          break;
-        case "eval":
-          handlers.onEval?.(data as AskEvalEvent);
-          break;
-        case "final":
-          handlers.onFinal?.(data as AskFinalEvent);
-          break;
-        case "done":
-          handlers.onDone?.();
-          break;
-        default:
-          break;
-      }
-    },
+    (eventName, data) => dispatchReasoningEvent(handlers, eventName, data),
     signal,
   );
 }
@@ -383,12 +362,11 @@ export function downloadBlob(blob: Blob, filename: string): void {
 export async function exportDecisionTracePdf(payload: DecisionTraceExport): Promise<Blob> {
   const res = await fetch(`${API_BASE}/export/decision-trace.pdf`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authorizationHeaders() },
     body: JSON.stringify(payload),
   });
   if (!res.ok) {
-    const text = await res.text().catch(() => "");
-    throw new Error(text || `HTTP ${res.status}`);
+    throw await responseError(res);
   }
   return res.blob();
 }

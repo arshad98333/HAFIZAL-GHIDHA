@@ -29,3 +29,15 @@ MANUAL_TESTING_GUIDE.md
 TESTING_REPORT_azure_review_migration.md
 *.pdf
 *.svg
+.git/
+.agents/
+.cache/
+.baseline/
+out/
+out-old/
+benchmarks/
+evals/
+architecture_diagrams/
+frontend/
+docs/
+*.eml

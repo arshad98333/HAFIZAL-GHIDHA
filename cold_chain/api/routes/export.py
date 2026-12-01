@@ -20,6 +20,7 @@ from starlette.responses import Response
 
 from cold_chain.api.pdf_export import DecisionStep, DecisionTraceDocument, render_decision_trace_pdf
 from cold_chain.api.schemas import DecisionTraceExportRequest
+from cold_chain.domain import compliance_qa as qa
 
 router = APIRouter(prefix="/export", tags=["export"])
 
@@ -31,10 +32,12 @@ def export_decision_trace_pdf(req: DecisionTraceExportRequest) -> Response:
         title=req.title,
         jurisdiction=req.jurisdiction,
         product=req.product,
-        meta_lines=list(req.meta_lines),
+        meta_lines=["Client-supplied advisory report; not an authenticated decision record.", *req.meta_lines],
         steps=[DecisionStep(title=s.title, output=s.output) for s in req.steps],
         final_answer=req.final_answer,
-        citation_eval=req.citation_eval,
+        citation_eval=qa.evaluate_citations(
+            req.final_answer, qa.retrieve(req.title, jurisdiction=req.jurisdiction, product=req.product)
+        ).to_dict(),
     )
     pdf_bytes = render_decision_trace_pdf(doc)
     filename = f"gcc-coldchain-{req.kind}-decision-trace.pdf"

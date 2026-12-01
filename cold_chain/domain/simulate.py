@@ -178,8 +178,7 @@ _JURISDICTION_CONTEXT = {
 
 _ARTIFACT_INSTRUCTION = {
     "logger_csv": "Format as a raw reefer datalogger CSV dump: a couple of preamble lines "
-    "(device/asset ID, product/cargo code — real logger exports carry this because "
-    "the manifest ties an asset to its cargo) followed by timestamp,temp_c columns. "
+    "with device/asset ID and product/cargo code, followed by timestamp,temp_c columns. "
     "Terse, no narrative beyond the preamble.",
     "chat_message": "Format as a short informal chat message a driver or QA officer would send, "
     "reporting what they observed.",
@@ -199,16 +198,16 @@ _RENDER_MAX_TOKENS = {
     # then failed round-trip for a reason that had nothing to do with extraction quality.
     # The other artifact types summarize a handful of numbers in prose, not enumerate 96.
     "logger_csv": 2400,
-    "chat_message": 500,
-    "qc_form_ocr": 900,
-    "voice_note": 500,
+    "chat_message": 2400,
+    "qc_form_ocr": 2400,
+    "voice_note": 2400,
 }
 
 _EXTRACTION_MAX_TOKENS = {
     "logger_csv": 1200,  # echoing back up to 96 floats in a JSON array
-    "chat_message": 400,
-    "qc_form_ocr": 700,
-    "voice_note": 400,
+    "chat_message": 1200,
+    "qc_form_ocr": 1200,
+    "voice_note": 1200,
 }
 
 
@@ -222,7 +221,7 @@ def extraction_max_tokens(artifact_type: str) -> int:
 
 RENDER_FIELDS = (
     "product (string), readings_c (array of numbers), interval_min (integer), "
-    "ambient_c (number), days_since_production (integer), peak_season (JSON boolean "
+    "ambient_c (number), days_since_production (integer), sensor_fault (JSON boolean), peak_season (JSON boolean "
     'true/false, never the string "Yes"/"No"), missing_fields (JSON array of field '
     'names, e.g. [] if none are missing -- never the string "none")'
 )
@@ -230,7 +229,7 @@ RENDER_FIELDS = (
 
 _RENDER_STYLE_VARIANTS = (
     "Use a concise, matter-of-fact tone.",
-    "Write as a busy operator would — short sentences, practical detail.",
+    "Write as a busy operator would, with short sentences and practical detail.",
     "Include one concrete logistics detail (truck ID, bay number, or route leg) invented for realism.",
     "Vary phrasing: avoid starting with 'Hi team' or 'Voice note'; open differently each time.",
 )
@@ -254,6 +253,7 @@ def render_prompt(
         "interval_min": state.interval_min,
         "ambient_c": state.ambient_c,
         "days_since_production": state.days_since_production,
+        "sensor_fault": state.sensor_fault,
         "peak_season": state.peak_season,
         "missing_fields": list(state.missing_fields),
     }
@@ -266,7 +266,11 @@ def render_prompt(
         "You are rendering a realistic GCC cold-chain field artifact from structured sensor data. "
         f"{_LANG_INSTRUCTION[language]} {_ARTIFACT_INSTRUCTION[artifact_type]}{jurisdiction_line}\n"
         f"{style_line}\n\n"
-        "Do not state any conclusion, decision, or disposition — only report what was observed. "
+        "Preserve every temperature reading in order, the sampling interval, production age, "
+        "sensor-fault flag, and peak-season flag. A temperature range alone loses excursion duration. "
+        "Include the full series as an attached log when the narrative format needs it. "
+        "Explicitly identify missing fields without inventing values.\n\n"
+        "Report only what was observed, without a conclusion, decision, or disposition. "
         "Do not use the words accept/reject/hold/expedite or any synonym for a decision.\n\n"
         f"Underlying data (do not quote as JSON, weave naturally into the artifact):\n{visible}\n"
     )
@@ -331,6 +335,7 @@ EXTRACTION_SCHEMA = {
         "interval_min": {"type": ["integer", "null"]},
         "ambient_c": {"type": ["number", "null"]},
         "days_since_production": {"type": ["integer", "null"]},
+        "sensor_fault": {"type": ["boolean", "null"]},
         "peak_season": {"type": ["boolean", "null"]},
         "missing_fields": {"type": "array", "items": {"type": "string"}},
     },

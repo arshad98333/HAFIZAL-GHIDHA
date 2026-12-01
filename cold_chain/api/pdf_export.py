@@ -196,9 +196,9 @@ def _citation_table(citation_eval: dict[str, object], styles: dict[str, Paragrap
         [
             Paragraph("<b>Citation check</b>", styles["Body"]),
             Paragraph(
-                "<b>PASS -- all citations grounded</b>"
+                "<b>Identifiers matched; claims not verified</b>"
                 if all_verified
-                else "<b>REVIEW -- unverified citations found</b>",
+                else "<b>REVIEW -- missing or unknown citation identifiers</b>",
                 styles["Body"],
             ),
         ],
@@ -259,7 +259,7 @@ def render_decision_trace_pdf(doc_data: DecisionTraceDocument) -> bytes:
         rightMargin=_MARGIN,
         topMargin=26 * mm,
         bottomMargin=16 * mm,
-        title=f"{_kind_subtitle(doc_data.kind)} — {BRAND_NAME}",
+        title=f"{_kind_subtitle(doc_data.kind)}: {BRAND_NAME}",
         author=BRAND_NAME,
     )
     doc.addPageTemplates(

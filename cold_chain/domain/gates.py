@@ -72,7 +72,7 @@ def _check(op: str, value: float, bound) -> bool:
 def evaluate(metrics: dict[str, float], spec: dict[str, tuple[str, Any]]) -> dict[str, Any]:
     results, failures = {}, []
     for name, (op, bound) in spec.items():
-        if name not in metrics:
+        if name not in metrics or metrics[name] is None:
             failures.append(f"{name}: not measured")
             results[name] = {"value": None, "bound": bound, "passed": False}
             continue
@@ -182,21 +182,8 @@ def cell_fill_deviation_survival_adjusted(
     kept_by_cell: dict[str, int],
     attempted_by_cell: dict[str, int],
 ) -> float:
-    """Compare kept counts to targets scaled by per-cell survival (kept/attempted).
-    Reduces false inflation when drops are uniform but non-zero."""
-    devs = []
-    for a in plan["allocations"]:
-        cell = cat.cell_key(a["product"], a["fault_mode"])
-        target = a["count"]
-        kept = kept_by_cell.get(cell, 0)
-        attempted = attempted_by_cell.get(cell, 0)
-        if attempted == 0:
-            devs.append(1.0)
-            continue
-        survival = kept / attempted
-        expected_kept = target * survival if survival > 0 else 0
-        devs.append(abs(kept - expected_kept) / max(target, 1))
-    return float(sum(devs) / len(devs)) if devs else 0.0
+    """Compatibility entry point: drops must not lower the required kept count."""
+    return cell_fill_deviation(plan, kept_by_cell)
 
 
 def max_class_share(labels: list[str]) -> float:
@@ -251,6 +238,8 @@ def summarise_slices(cell_f1: dict[str, float], confusions: Counter, pass_at: fl
 def ratchet_ok(current: SliceResult, previous: SliceResult | None) -> tuple[bool, str]:
     """AUTORESEARCH.md section 4: raising the floor by dropping a passing cell
     is a regression, not an improvement."""
+    if not current.cell_f1 or current.worst_cell_f1 < 0.80:
+        return False, "Every measured cell must meet the absolute F1 floor of 0.80"
     if previous is None:
         return True, "first measured wave"
     if current.worst_cell_f1 < previous.worst_cell_f1:

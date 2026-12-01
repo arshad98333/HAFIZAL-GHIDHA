@@ -1,0 +1,27 @@
+{
+  "resolver": "https://dns.google/resolve",
+  "query": "api.k2think.ai",
+  "response": {
+    "Status": 3,
+    "TC": false,
+    "RD": true,
+    "RA": true,
+    "AD": false,
+    "CD": false,
+    "Question": [
+      {
+        "name": "api.k2think.ai.",
+        "type": 1
+      }
+    ],
+    "Authority": [
+      {
+        "name": "k2think.ai.",
+        "type": 6,
+        "TTL": 1800,
+        "data": "bayan.ns.cloudflare.com. dns.cloudflare.com. 2420385400 10000 2400 604800 1800"
+      }
+    ],
+    "Comment": "Response from 108.162.193.72."
+  }
+}

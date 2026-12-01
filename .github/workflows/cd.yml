@@ -20,18 +20,13 @@ name: CD - Azure Container Apps
 #      add one -- see DEPLOYMENT.md.
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   workflow_dispatch:
     inputs:
       run_stage:
         description: "Pipeline stage to execute after deploying the new image (leave blank to only deploy, not run)"
         type: choice
-        options: ["", "plan", "generate", "gate-a", "train", "gate-b"]
-        default: ""
+        options: ["none", "plan", "generate", "gate-a", "gate-b"]
+        default: "none"
       wave:
         description: "Wave number for run_stage"
         type: string
@@ -49,7 +44,6 @@ env:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-    needs: []
     outputs:
       image: ${{ steps.meta.outputs.image }}
     steps:
@@ -103,7 +97,7 @@ jobs:
               --image "${{ needs.build-and-push.outputs.image }}"
 
       - name: Trigger a pipeline stage (optional, manual dispatch only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_stage != '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_stage != 'none' }}
         uses: azure/CLI@v2
         with:
           inlineScript: |

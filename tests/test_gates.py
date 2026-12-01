@@ -39,10 +39,10 @@ def test_max_class_share_uniform():
     assert gates.max_class_share(["a", "b", "a", "b"]) == 0.5
 
 
-def test_ratchet_ok_first_wave_always_ok():
+def test_ratchet_ok_first_wave_meets_absolute_floor():
     from collections import Counter
 
-    slices = gates.summarise_slices({"cellA": 0.7}, Counter())
+    slices = gates.summarise_slices({"cellA": 0.8}, Counter())
     ok, why = gates.ratchet_ok(slices, None)
     assert ok is True
 

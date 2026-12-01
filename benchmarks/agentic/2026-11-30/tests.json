@@ -1,0 +1,11 @@
+{
+  "harness_regression_tests": 28,
+  "harness_result": "passed",
+  "offline_suite_tests": 583,
+  "offline_suite_result": "passed",
+  "commands": [
+    "python -m pytest tests/test_agentic_benchmarks.py -q",
+    "python -m pytest --ignore=tests/integration -q",
+    "python -m ruff check evals/agentic tests/test_agentic_benchmarks.py scripts/verify_agentic_artifacts.py"
+  ]
+}

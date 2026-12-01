@@ -6,11 +6,13 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY cold_chain/ cold_chain/
+COPY training/ training/
 COPY gcc_food_law_json/ gcc_food_law_json/
 COPY guardrails/ guardrails/
-COPY scripts/ scripts/
 
 ENV PYTHONUNBUFFERED=1
+RUN useradd --create-home --uid 1000 pipeline
+USER pipeline
 EXPOSE 8080
 
-CMD ["python", "-m", "uvicorn", "cold_chain.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["python", "-m", "uvicorn", "cold_chain.api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080", "--limit-concurrency", "64", "--timeout-keep-alive", "5"]

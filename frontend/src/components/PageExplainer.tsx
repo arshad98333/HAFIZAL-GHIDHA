@@ -21,7 +21,7 @@ export function PageExplainer({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="mt-5 overflow-hidden rounded-xl border border-gcc-navy/15 bg-white">
+    <div className="mt-5 overflow-hidden rounded-md border border-gcc-navy/15 bg-white">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -47,19 +47,19 @@ export function PageExplainer({
       {open && (
         <div className="grid gap-4 border-t border-slate-100 bg-gcc-sand/30 px-4 py-4 sm:grid-cols-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-gcc-navy/70">{t("explainer.whatLabel")}</p>
+            <p className="text-[11px] font-bold text-gcc-navy/70">{t("explainer.whatLabel")}</p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700" dir="auto">
               {t(whatKey)}
             </p>
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-gcc-navy/70">{t("explainer.inputLabel")}</p>
+            <p className="text-[11px] font-bold text-gcc-navy/70">{t("explainer.inputLabel")}</p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700" dir="auto">
               {t(inputKey)}
             </p>
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-gcc-navy/70">{t("explainer.outputLabel")}</p>
+            <p className="text-[11px] font-bold text-gcc-navy/70">{t("explainer.outputLabel")}</p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700" dir="auto">
               {t(outputKey)}
             </p>

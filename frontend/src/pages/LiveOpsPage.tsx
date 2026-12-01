@@ -15,15 +15,13 @@ import { Markdown } from "../components/Markdown";
 import { PageExplainer } from "../components/PageExplainer";
 import { TemperatureChart } from "../components/TemperatureChart";
 
-const STEP_ORDER = ["what_happened", "the_problem", "gso_solution"] as const;
+const STEP_ORDER = ["gso_solution"] as const;
 type StepId = (typeof STEP_ORDER)[number];
 type StepStatus = "pending" | "active" | "done" | "error";
 type StepState = { title: string; status: StepStatus; text: string; error?: string };
 
 const STEP_TITLES: Record<StepId, string> = {
-  what_happened: "What Happened",
-  the_problem: "The Problem",
-  gso_solution: "GSO-Aligned Solution",
+  gso_solution: "Scenario explanation",
 };
 
 const dispositionColor: Record<string, string> = {
@@ -180,10 +178,6 @@ export function LiveOpsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:py-14">
       <div className="max-w-2xl">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gcc-navy/15 bg-gcc-sand px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gcc-navy">
-          <span className="h-1.5 w-1.5 rounded-full bg-gcc-gold" />
-          {t("liveops.badge")}
-        </div>
         <h1 className="text-3xl font-bold tracking-tight text-gcc-navy sm:text-4xl">{t("liveops.title")}</h1>
         <p className="mt-3 leading-relaxed text-slate-600">{t("liveops.subtitle")}</p>
       </div>
@@ -205,7 +199,7 @@ export function LiveOpsPage() {
 
         {scenario && (
           <div className="mt-5 space-y-4">
-            <div className="rounded-xl border border-gcc-navy/15 bg-gcc-sand/30 p-4">
+            <div className="rounded-md border border-gcc-navy/15 bg-gcc-sand/30 p-4">
               <p className="text-sm font-semibold text-gcc-navy">{scenario.truck_id}</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-700" dir="auto">
                 {scenario.narrative_opening}
@@ -229,15 +223,15 @@ export function LiveOpsPage() {
 
             <div className="grid gap-3 text-sm sm:grid-cols-3">
               <div className="rounded-lg bg-slate-50 p-3">
-                <p className="text-xs font-semibold uppercase text-slate-400">{t("liveops.excursion")}</p>
+                <p className="text-xs font-semibold text-slate-400">{t("liveops.excursion")}</p>
                 <p className="mt-1 font-medium text-slate-800">{scenario.excursion_minutes} min</p>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <p className="text-xs font-semibold uppercase text-slate-400">{t("liveops.peakTemp")}</p>
+                <p className="text-xs font-semibold text-slate-400">{t("liveops.peakTemp")}</p>
                 <p className="mt-1 font-medium text-slate-800">{scenario.peak_temp_c ?? "n/a"}°C</p>
               </div>
               <div className="rounded-lg bg-slate-50 p-3">
-                <p className="text-xs font-semibold uppercase text-slate-400">{t("liveops.shelfDays")}</p>
+                <p className="text-xs font-semibold text-slate-400">{t("liveops.shelfDays")}</p>
                 <p className="mt-1 font-medium text-slate-800">{scenario.remaining_shelf_days ?? "n/a"}</p>
               </div>
             </div>
@@ -246,7 +240,7 @@ export function LiveOpsPage() {
               <span className="font-medium text-slate-700">{t("liveops.officerNoteLabel")}</span>
               <textarea
                 dir="auto"
-                className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
+                className="mt-1.5 w-full resize-y rounded-md border border-slate-200 bg-white px-3.5 py-3 leading-relaxed text-slate-800 shadow-sm transition focus:border-gcc-navy focus:outline-none focus:ring-2 focus:ring-gcc-gold/40"
                 rows={2}
                 placeholder={t("liveops.officerNotePlaceholder")}
                 value={officerNote}
@@ -285,7 +279,7 @@ export function LiveOpsPage() {
               const step = steps[id];
               const isExpanded = expandedStep === id || (step.status === "active" && expandedStep === null);
               return (
-                <li key={id} className="rounded-xl border border-slate-100">
+                <li key={id} className="rounded-md border border-slate-100">
                   <button
                     type="button"
                     onClick={() => toggle(id)}
@@ -323,9 +317,9 @@ export function LiveOpsPage() {
           {fatalError && <p className="mt-3 text-sm text-red-600">{fatalError}</p>}
 
           {final && (
-            <div className="mt-5 rounded-xl border border-gcc-navy/15 bg-gradient-to-b from-gcc-sand/40 to-white p-4 sm:p-5">
+            <div className="mt-5 rounded-md border border-gcc-navy/15 bg-gcc-sand/30 p-4 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-wide text-gcc-navy">{t("liveops.solution")}</p>
+                <p className="text-xs font-bold text-gcc-navy">{t("liveops.solution")}</p>
                 <div className="flex items-center gap-2">
                   {evalResult && (
                     <span className={evalResult.all_verified ? "badge-ok" : "badge-warn"}>

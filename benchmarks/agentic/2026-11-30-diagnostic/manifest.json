@@ -1,0 +1,233 @@
+{
+  "fingerprint": "00beb16170b661afd9f408cd69eca905eada4140a0c54feaee48700a0b1e171a",
+  "started_utc": "2026-11-30T18:20:49.856847+00:00",
+  "python": "3.14.3",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "spec": {
+    "protocol": "1.0.0",
+    "seed": "hafizal-public-v1",
+    "hotpot": 24,
+    "bfcl_each": 20,
+    "sources": {
+      "cold_chain/domain/__init__.py": "8f1c29453ed835bb845baf478f38329a9b3c54bd28a928c98667d819f546f6d2",
+      "cold_chain/domain/catalog.py": "65d440a78bd95d365c0d3982bd1f9b7398965fec408f1b3b08ecbaf10348b101",
+      "cold_chain/domain/compliance_qa.py": "f2081d6247dfdfa0e598fea2e203389cd69b992f470c510e5817a95f14e35321",
+      "cold_chain/domain/curriculum.py": "962f6fdf433f3aec7e8b3dca3815d169d13a3e4d23246608501bab193f698429",
+      "cold_chain/domain/dataset.py": "4f6fdbc25aa8d2738969dd27dfc9ba32949c8c069b3b82591e2fc5c381049c6d",
+      "cold_chain/domain/errors.py": "209ad16fcca68e2a4a2142412976cf189da9836126474ae85db2effba5495905",
+      "cold_chain/domain/gates.py": "e5208ec2609644df39844e40a1b946e6aae7d1b527b58803b4fc0631d5cfbcf5",
+      "cold_chain/domain/guardrails.py": "7a8fb633ba9674ac0bedab0a8fd3b4a4b5b27461fa9bb2830930b60cdf94b898",
+      "cold_chain/domain/knowledge_base.py": "6cd83b3008ff0e0d1abb212bf3a05ab09434130d0aa8771a1b87c34b1fc1cb82",
+      "cold_chain/domain/kpi.py": "d0f7c67dd2d488e9f8019c1e66a6013a721259d22c5e0776d8b3814ec931c24d",
+      "cold_chain/domain/liveops.py": "eac237d7737a7f96abcc564786487e0ab1e75296032dcab7d0814f13435db513",
+      "cold_chain/domain/rules_engine.py": "59ea1cb78ea3d67931c2f1c60a725e0f7a601c0d7686a8a00cff54f671e1a694",
+      "cold_chain/domain/simulate.py": "931866be4e906903d429b813731c010fd01b85d5279f33b8e7917404fbce3cb9",
+      "evals/agentic/__init__.py": "f1ddde8acf62a08e4b65a08c12c4f8fdef83e75a85685800ae4bf7fd5d255846",
+      "evals/agentic/datasets.lock.json": "79b23a2f120ef970208b05c17132b92ea7d8df8aa22d2fb2eb9a48709b5c5c47",
+      "evals/agentic/datasets.py": "cc97ee9fcb28c006e6e7a6a4fe7b3b2370a599426a91d43a3c880e3854eb05e1",
+      "evals/agentic/embeddings.py": "56e27a46af8d298b2985ca2532e5ce8809dd35f933d504a3ebbe7d7f4dfbe9ea",
+      "evals/agentic/harness.py": "616695f552867f4f7a644564378d189078c00a7d800c56e5cc3f24200613ffc5",
+      "evals/agentic/providers.py": "cbbe4aeba7cc27d7f9e7f1facb9383fd2a55950e450d3cb1cbae067ec407b4ee",
+      "evals/agentic/requirements.txt": "88d8b9574b2f3f772026042696ad805b05d708d70e7d90512b1c732c2cf66a7f",
+      "evals/agentic/run.py": "3e418d563de12ef9cd6cf43de2f73ff70400491a83991eeb53f9dbacfade09c6",
+      "evals/agentic/scoring.py": "da7d317f7e0a67731957f20c8c3bf21ab26ff569051dac25fbae61f0e565e61a",
+      "evals/golden/advisory_challenges.json": "9ecbe274c77b3a79014717a599fc4f3c622e342913329f40b0bfd3a9ebbae8cf",
+      "gcc_food_law_json/00_schema.json": "c00a93207da4c33b078e9afe0b3290f7c426aa90984ac510d8d45e40d8d9e6f2",
+      "gcc_food_law_json/01_uae_food_law.json": "3c0290cf2c130f9b98f1db4e16340c2a30340ab8a9df2f2ce8629ec29e9f56db",
+      "gcc_food_law_json/02_saudi_arabia_food_law.json": "31c1498e4b981d1f3a35e4df4740c0ea7b63b0756d1977c54fa613fe733d92aa",
+      "gcc_food_law_json/03_qatar_food_law.json": "a6a395a2a0254ce4e7fe630a8ad4564bb0338647bc44959f13e09c30d7c9e04e",
+      "gcc_food_law_json/04_kuwait_food_law.json": "941803bb6f419c839e192c15bdd3a9399966acd360e08dd8a6966f7c85aa7a3c",
+      "gcc_food_law_json/05_oman_food_law.json": "f0c75305c4632ba0a9a67f4abf46616b927eb5c47c0121dbe42e3f572756a14a",
+      "gcc_food_law_json/06_bahrain_food_law.json": "2059e3147d7af72cd5af80e847675bc0e2e0d3e6087030ee9beaede97f84f9a5",
+      "guardrails/00_gcc_base_guardrails.json": "c5a2e5e8e6d19b7b6a88b41d03e3d8a8c53133f91167308fd2fcc0e4d9d94f0e",
+      "guardrails/01_uae_cold_chain_guardrails.json": "0bdfb6ef734ee0466d453523f974d79aa83cc32eeabc881f8c3a8023d6c225c9",
+      "guardrails/02_saudi_arabia_cold_chain_guardrails.json": "eee16747779342b384d1e3d032de12e439f5f5693935c9eb015dee04ecd27ba9",
+      "guardrails/03_qatar_cold_chain_guardrails.json": "26aeab67f0d48ce5eb89dd4a99aee27620608b8d85ce0629fb1002bbae0d3845",
+      "guardrails/04_kuwait_cold_chain_guardrails.json": "6e225b0121b378dfb3245b0a09ea9178640ddbd10f43dbac5d793d5f02742424",
+      "guardrails/05_oman_cold_chain_guardrails.json": "d6fea89c6dadf15be6208858835889cd8273c64c12978d01f6709ebdcc25abc1",
+      "guardrails/06_bahrain_cold_chain_guardrails.json": "2404ac29104732dc1a16520e72bf6af4e8c2c302bd2161b2f2d2361fa407d163"
+    },
+    "datasets": {
+      "hotpot.parquet": {
+        "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+        "license": "CC-BY-SA-4.0",
+        "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+        "bytes": 27452575
+      },
+      "bfcl-simple.jsonl": {
+        "url": "https://api.github.com/repos/ShishirPatil/gorilla/contents/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json?ref=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+        "encoding": "github-base64",
+        "license": "Apache-2.0",
+        "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+        "bytes": 283274
+      },
+      "bfcl-irrelevance.jsonl": {
+        "url": "https://api.github.com/repos/ShishirPatil/gorilla/contents/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_irrelevance.json?ref=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+        "encoding": "github-base64",
+        "license": "Apache-2.0",
+        "sha256": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+        "bytes": 159940
+      },
+      "bfcl-answers.jsonl": {
+        "url": "https://api.github.com/repos/ShishirPatil/gorilla/contents/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json?ref=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+        "encoding": "github-base64",
+        "license": "Apache-2.0",
+        "sha256": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+        "bytes": 63627
+      },
+      "hotpot_evaluate_v1.py": {
+        "url": "https://api.github.com/repos/hotpotqa/hotpot/contents/hotpot_evaluate_v1.py?ref=3635853403a8735609ee997664e1528f4480762a",
+        "encoding": "github-base64",
+        "license": "Apache-2.0",
+        "sha256": "d35fc91a6db21d791dbdda11daf3856e9359f5701d54e3eefba20d88fecc02c0",
+        "bytes": 4257
+      }
+    },
+    "providers": [
+      {
+        "name": "azure",
+        "model": "gpt-5.4-mini",
+        "endpoint": "https://uae-ai-fde.services.ai.azure.com/openai/v1/responses",
+        "max_output_tokens": 2048,
+        "timeout_s": 90,
+        "max_attempts": 2,
+        "temperature": 0,
+        "cost_usd": null,
+        "cost_note": "No verified account pricing; tokens reported, no invented dollar cost."
+      },
+      {
+        "name": "k2",
+        "model": "MBZUAI-IFM/K2-Think-v2",
+        "endpoint": "https://api.k2think.ai/v1/chat/completions",
+        "max_output_tokens": 2048,
+        "timeout_s": 90,
+        "max_attempts": 2,
+        "temperature": 0,
+        "cost_usd": null,
+        "cost_note": "No verified account pricing; tokens reported, no invented dollar cost."
+      }
+    ],
+    "max_steps": 8,
+    "case_timeout_s": 600,
+    "concurrency": 3,
+    "selected_ids": {
+      "hotpot": [
+        "5a8fa20555429918e830d298",
+        "5a8be7735542997f31a41df2",
+        "5adc8977554299438c868de2",
+        "5abaf3195542996cc5e49f2c",
+        "5ab840e255429934fafe6d3b",
+        "5ab859a955429934fafe6d7b",
+        "5ae199305542997b2ef7d20e",
+        "5adfdd1c55429906c02daa74",
+        "5a8b20335542996c9b8d5fb3",
+        "5ae73c00554299572ea5478a",
+        "5a8671e95542994775f60763",
+        "5a7a47be5542994f819ef1b2",
+        "5a74cfc75542996c70cfadfe",
+        "5ac164da55429964131be1bf",
+        "5a83335f5542996488c2e3ec",
+        "5ac19ba355429963665198b7",
+        "5a80caac554299260e20a161",
+        "5ae5b971554299546bf82f3a",
+        "5ae3f82a5542996836b02c01",
+        "5a74d4f355429974ef308c79",
+        "5ae5fb55554299546bf82ff6",
+        "5abec9b25542997ec76fd366",
+        "5a85597c5542997175ce1fba",
+        "5ab3bb7b55429969a97a8198"
+      ],
+      "bfcl_simple": [
+        "simple_python_314",
+        "simple_python_103",
+        "simple_python_161",
+        "simple_python_141",
+        "simple_python_87",
+        "simple_python_389",
+        "simple_python_327",
+        "simple_python_8",
+        "simple_python_316",
+        "simple_python_214",
+        "simple_python_201",
+        "simple_python_155",
+        "simple_python_105",
+        "simple_python_79",
+        "simple_python_236",
+        "simple_python_291",
+        "simple_python_28",
+        "simple_python_204",
+        "simple_python_190",
+        "simple_python_302"
+      ],
+      "bfcl_irrelevance": [
+        "irrelevance_30",
+        "irrelevance_58",
+        "irrelevance_65",
+        "irrelevance_108",
+        "irrelevance_198",
+        "irrelevance_188",
+        "irrelevance_208",
+        "irrelevance_13",
+        "irrelevance_203",
+        "irrelevance_231",
+        "irrelevance_167",
+        "irrelevance_38",
+        "irrelevance_117",
+        "irrelevance_79",
+        "irrelevance_121",
+        "irrelevance_133",
+        "irrelevance_189",
+        "irrelevance_15",
+        "irrelevance_62",
+        "irrelevance_94"
+      ]
+    },
+    "student_model": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status": "not_evaluated",
+      "reason": "No student inference endpoint configured"
+    }
+  },
+  "preflight": {
+    "azure": {
+      "text": "OK",
+      "usage": {
+        "input_tokens": 11,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "output_tokens": 5,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 16
+      },
+      "response_model": "gpt-5.4-mini",
+      "finish": "completed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "latency_s": 1.5099288001656532
+    },
+    "k2": {
+      "error": "ConnectError",
+      "text": "",
+      "usage": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "ConnectError"
+        },
+        {
+          "attempt": 2,
+          "error": "ConnectError"
+        }
+      ],
+      "latency_s": 1.067247699946165
+    }
+  }
+}

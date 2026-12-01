@@ -38,6 +38,8 @@ $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
 function Get-DotEnvValue([string]$Key) {
+    $configuredValue = [Environment]::GetEnvironmentVariable($Key)
+    if ($configuredValue) { return $configuredValue }
     $line = Get-Content (Join-Path $Root ".env") -ErrorAction SilentlyContinue |
         Where-Object { $_ -match "^\s*$Key\s*=" } |
         Select-Object -First 1
@@ -57,6 +59,25 @@ function Get-GitHubOwner {
 
 function Test-Command([string]$Name) {
     return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
+}
+
+# Runs any native command (npm, npx, az, docker, ...) without letting a
+# stderr line or non-zero exit code throw regardless of PowerShell version
+# quirks (same reasoning as deploy.ps1's Invoke-Git) -- forces
+# $ErrorActionPreference to "Continue" for the one call, restores it after,
+# and captures the real combined output in $script:LastNativeOutput so
+# callers can show it on failure instead of guessing blind.
+function Invoke-Native {
+    param(
+        [Parameter(Mandatory)][string]$Exe,
+        [Parameter(Mandatory)][string[]]$Arguments
+    )
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    $output = & $Exe @Arguments 2>&1
+    $ErrorActionPreference = $prevEap
+    $script:LastNativeOutput = ($output | Out-String).Trim()
+    return $LASTEXITCODE
 }
 
 function Resolve-PlaceholderValue([string]$Value, [string]$Fallback) {
@@ -146,10 +167,24 @@ $k2ApiKey = Get-DotEnvValue "K2_API_KEY"
 if (-not $k2ApiKey) { $k2ApiKey = "" }
 $k2BaseUrl = Get-DotEnvValue "K2_BASE_URL"
 if (-not $k2BaseUrl) { $k2BaseUrl = "https://api.k2think.ai/v1" }
+$apiAccessToken = Get-DotEnvValue "API_ACCESS_TOKEN"
+$apiAdminToken = Get-DotEnvValue "API_ADMIN_TOKEN"
+$apiCorsJson = Get-DotEnvValue "API_CORS_ORIGINS"
+$advisoryProvider = Get-DotEnvValue "ADVISORY_PROVIDER"
+if (-not $advisoryProvider) { $advisoryProvider = "k2" }
+$azureOpenAiKey = Get-DotEnvValue "AZURE_OPENAI_API_KEY"
+if (-not $azureOpenAiKey) { $azureOpenAiKey = "" }
+if ($apiAccessToken.Length -lt 32 -or $apiAdminToken.Length -lt 32 -or $apiAccessToken -eq $apiAdminToken) {
+    throw 'Set distinct API_ACCESS_TOKEN and API_ADMIN_TOKEN values of at least 32 characters before deployment.'
+}
+if (-not $apiCorsJson) { throw 'Set API_CORS_ORIGINS to a JSON array containing the exact frontend origin.' }
+$apiCorsOrigins = @($apiCorsJson | ConvertFrom-Json)
+if ($apiCorsOrigins.Count -eq 0) { throw 'API_CORS_ORIGINS cannot be empty for the web deployment.' }
+if ($advisoryProvider -eq "azure" -and -not $azureOpenAiKey) { throw 'AZURE_OPENAI_API_KEY is required for Azure advisory answers.' }
 
 if (-not $mongodbUri) { Write-Error 'MONGODB_URI missing in .env' }
 if (-not $openAiEndpoint) { Write-Error 'AZURE_OPENAI_ENDPOINT missing in .env' }
-if (-not $k2ApiKey) { Write-Host 'Warning: K2_API_KEY missing in .env -- the compliance Ask chat and LiveOps narration will return 503 on this deployment.' -ForegroundColor Yellow }
+if ($advisoryProvider -eq "k2" -and -not $k2ApiKey) { throw 'K2_API_KEY is required when ADVISORY_PROVIDER=k2.' }
 
 $acrServer = ""
 $acrUsername = ""
@@ -257,6 +292,11 @@ $paramValues = @{
     trainingRegion         = $trainingRegion
     k2ApiKey               = $k2ApiKey
     k2BaseUrl              = $k2BaseUrl
+    apiAccessToken         = $apiAccessToken
+    apiAdminToken          = $apiAdminToken
+    apiCorsOrigins        = $apiCorsOrigins
+    azureOpenAiKey         = $azureOpenAiKey
+    advisoryProvider      = $advisoryProvider
     acrServer              = $acrServer
     acrUsername            = $acrUsername
     acrPassword            = $acrPassword
@@ -311,17 +351,31 @@ if (-not $SkipFrontend) {
     $deployToken = az staticwebapp secrets list --name $StaticWebAppName --resource-group $ResourceGroup --query "properties.apiKey" -o tsv
 
     Push-Location (Join-Path $Root "frontend")
-    $env:VITE_API_BASE_URL = $apiUrl
-    npm ci 2>$null
-    if ($LASTEXITCODE -ne 0) { npm install }
-    if ($LASTEXITCODE -ne 0) { throw 'npm install failed' }
-    npm run build
-    if ($LASTEXITCODE -ne 0) { throw 'npm run build failed' }
-    Pop-Location
+    try {
+        $env:VITE_API_BASE_URL = $apiUrl
+
+        # npm ci does a clean (near rm -rf) reinstall of node_modules, which
+        # is the single most common source of Windows EPERM errors here --
+        # antivirus, OneDrive/cloud-sync, or a leftover Vite dev server
+        # (run-frontend.ps1) can hold a file in node_modules open for a
+        # moment during that delete/rename. npm install (no clean-slate
+        # delete) is used directly instead, since a broken node_modules from
+        # a half-finished npm ci that then falls back to npm install is worse
+        # than just installing incrementally in the first place.
+        $exit = Invoke-Native -Exe npm -Arguments @("install")
+        if ($exit -ne 0) {
+            Write-Error "npm install failed:`n$script:LastNativeOutput`n`nIf this says EPERM/EBUSY: close any other terminal running .un-frontend.ps1 or 'npm run dev' in this folder (a running dev server locks files in node_modules on Windows), then re-run .\deploy.ps1. Antivirus or OneDrive syncing this folder can cause the same error."
+        }
+
+        $exit = Invoke-Native -Exe npm -Arguments @("run", "build")
+        if ($exit -ne 0) { Write-Error "npm run build failed:`n$script:LastNativeOutput" }
+    } finally {
+        Pop-Location
+    }
 
     Write-Host "Deploying frontend to Static Web App: https://$swaHost"
-    npx --yes @azure/static-web-apps-cli deploy frontend/dist --deployment-token $deployToken --env production
-    if ($LASTEXITCODE -ne 0) { throw 'Static Web App deploy failed' }
+    $exit = Invoke-Native -Exe npx -Arguments @("--yes", "@azure/static-web-apps-cli", "deploy", "frontend/dist", "--deployment-token", $deployToken, "--env", "production")
+    if ($exit -ne 0) { Write-Error "Static Web App deploy failed:`n$script:LastNativeOutput" }
 }
 
 Write-Host ''

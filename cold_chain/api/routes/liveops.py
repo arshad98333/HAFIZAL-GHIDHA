@@ -1,24 +1,7 @@
-"""LiveOps -- ``POST /liveops/scenario`` and ``POST /liveops/narrate``.
+"""Generate synthetic truck scenarios and stream a K2 explanation.
 
-A random "truck scenario" generator plus a 3-step grounded narration
-(What Happened -> The Problem -> GSO-Aligned Solution), streamed the same
-way as ``/compliance/ask``. See ``cold_chain/domain/liveops.py`` for why
-scenario generation and disposition are deterministic (never LLM-decided)
-and how a real-time feed (Azure IoT Hub) could later replace the synthetic
-generator without touching narration.
-
-This route is deliberately stateless: ``/liveops/scenario`` returns a full
-scenario payload, and the client posts that same payload back to
-``/liveops/narrate`` (plus an optional officer note) rather than the server
-holding scenario state in memory or Mongo keyed by ``scenario_id``. That
-mirrors how ``/simulate`` already works and avoids a second kind of
-server-side session for what is, at this scale, one round trip.
-
-Every narration is written to the ``qa_log`` collection (LiveOps entries are
-tagged ``kind: "liveops"`` in that same collection so there is one audit
-trail for every K2-touching feature, not two to keep in sync) once it
-finishes.
-"""
+Narration accepts the scenario posted by the client. Completed narrations
+are recorded in qa_log with kind="liveops"."""
 
 from __future__ import annotations
 
@@ -33,8 +16,10 @@ from cold_chain.adapters import k2_client as k2
 from cold_chain.adapters import logbook as lb
 from cold_chain.api.deps import k2_dep, logbook_dep
 from cold_chain.api.schemas import LiveOpsNarrateRequest, LiveOpsScenarioResponse
+from cold_chain.api.security import require_access
 from cold_chain.domain import compliance_qa as qa
 from cold_chain.domain import liveops as lo
+from cold_chain.domain.rules_engine import SPECS, WorldState, label
 from cold_chain.observability.telemetry import get_logger
 
 log = get_logger(__name__)
@@ -47,9 +32,20 @@ def _sse(event: str, data: dict[str, Any]) -> str:
 
 
 def _scenario_from_request(req: LiveOpsNarrateRequest) -> lo.TruckScenario:
+    state = WorldState(
+        product=req.product,
+        readings_c=req.readings_c,
+        interval_min=req.interval_min,
+        ambient_c=req.ambient_c,
+        days_since_production=req.days_since_production,
+        sensor_fault=req.sensor_fault,
+        peak_season=req.peak_season,
+    )
+    decision = label(state)
+    spec = SPECS[state.product]
     return lo.TruckScenario(
         scenario_id=req.scenario_id,
-        source=req.source,
+        source="client_supplied",
         truck_id=req.truck_id,
         product=req.product,
         jurisdiction=req.jurisdiction,
@@ -62,16 +58,16 @@ def _scenario_from_request(req: LiveOpsNarrateRequest) -> lo.TruckScenario:
         days_since_production=req.days_since_production,
         sensor_fault=req.sensor_fault,
         peak_season=req.peak_season,
-        disposition=req.disposition,
-        rule_id=req.rule_id,
-        excursion_minutes=req.excursion_minutes,
-        peak_temp_c=req.peak_temp_c,
-        remaining_shelf_days=req.remaining_shelf_days,
-        temp_band_min_c=req.temp_band_min_c,
-        temp_band_max_c=req.temp_band_max_c,
-        spec_regime=req.spec_regime,
-        spec_clause=req.spec_clause,
-        narrative_opening=req.narrative_opening,
+        disposition=decision.disposition,
+        rule_id=decision.rule_id,
+        excursion_minutes=decision.excursion_minutes,
+        peak_temp_c=decision.peak_temp_c,
+        remaining_shelf_days=decision.remaining_shelf_days,
+        temp_band_min_c=spec.temp_min_c,
+        temp_band_max_c=spec.temp_max_c,
+        spec_regime=spec.regime,
+        spec_clause=spec.clause,
+        narrative_opening="Scenario recomputed from client-supplied observations; telemetry provenance is unverified.",
         generated_at=req.generated_at,
     )
 
@@ -151,6 +147,11 @@ async def _run_narration(
 
     final_answer = prior_outputs.get(lo.STEP_GSO_SOLUTION, "")
     citation_eval = qa.evaluate_citations(final_answer, ctx) if final_answer else None
+    if not final_answer and overall_status == "succeeded":
+        overall_status = "failed"
+        error_message = "Model provider returned no answer."
+    elif citation_eval is not None and not citation_eval.all_verified:
+        overall_status = "needs_review"
     if citation_eval is not None:
         yield _sse("eval", citation_eval.to_dict())
 
@@ -183,7 +184,7 @@ async def _run_narration(
     yield _sse("done", {})
 
 
-@router.post("/narrate")
+@router.post("/narrate", dependencies=[Depends(require_access)])
 async def narrate(
     req: LiveOpsNarrateRequest,
     client: Annotated[k2.K2Client, Depends(k2_dep)],
@@ -192,7 +193,7 @@ async def narrate(
     if not client.enabled:
         raise HTTPException(
             status_code=503,
-            detail="K2 is not configured on this deployment (K2_API_KEY unset).",
+            detail="The advisory provider is not configured on this deployment.",
         )
     return StreamingResponse(
         _run_narration(req, client, book),

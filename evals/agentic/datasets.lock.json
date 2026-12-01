@@ -1,0 +1,36 @@
+{
+  "hotpot.parquet": {
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet",
+    "license": "CC-BY-SA-4.0",
+    "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "bytes": 27452575
+  },
+  "bfcl-simple.jsonl": {
+    "url": "https://api.github.com/repos/ShishirPatil/gorilla/contents/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json?ref=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "encoding": "github-base64",
+    "license": "Apache-2.0",
+    "sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+    "bytes": 283274
+  },
+  "bfcl-irrelevance.jsonl": {
+    "url": "https://api.github.com/repos/ShishirPatil/gorilla/contents/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_irrelevance.json?ref=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "encoding": "github-base64",
+    "license": "Apache-2.0",
+    "sha256": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+    "bytes": 159940
+  },
+  "bfcl-answers.jsonl": {
+    "url": "https://api.github.com/repos/ShishirPatil/gorilla/contents/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json?ref=6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "encoding": "github-base64",
+    "license": "Apache-2.0",
+    "sha256": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+    "bytes": 63627
+  },
+  "hotpot_evaluate_v1.py": {
+    "url": "https://api.github.com/repos/hotpotqa/hotpot/contents/hotpot_evaluate_v1.py?ref=3635853403a8735609ee997664e1528f4480762a",
+    "encoding": "github-base64",
+    "license": "Apache-2.0",
+    "sha256": "d35fc91a6db21d791dbdda11daf3856e9359f5701d54e3eefba20d88fecc02c0",
+    "bytes": 4257
+  }
+}

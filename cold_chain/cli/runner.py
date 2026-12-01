@@ -43,7 +43,8 @@ from cold_chain.adapters.training import FoundryTrainingSubmitter
 from cold_chain.config import Settings, get_settings
 from cold_chain.domain import curriculum, gates, guardrails, simulate
 from cold_chain.domain import knowledge_base as kb
-from cold_chain.domain.rules_engine import engine_sha
+from cold_chain.domain.dataset import is_holdout as _is_holdout
+from cold_chain.domain.rules_engine import WorldState, engine_sha
 from cold_chain.domain.rules_engine import label as rule_label
 from cold_chain.observability.telemetry import (
     attach_mongo_sink,
@@ -62,7 +63,6 @@ log = get_logger(__name__)
 # number -- tune AZURE_MAX_CONCURRENCY in .env upward only after confirming the
 # real TPM/RPM quota on the deployment, not by guessing.
 LOCAL_CONCURRENCY = 8
-HOLDOUT_FRACTION = 0.05  # kept records never counted toward the training set
 
 
 class WaveHalted(RuntimeError):
@@ -94,18 +94,15 @@ def _prompt_template_hash(language: str, artifact_type: str) -> str:
 
 
 def _expand_allocation(
-    alloc: dict[str, Any], wave: int, *, attempt_buffer: float = 1.0
+    alloc: dict[str, Any], wave: int, *, attempt_buffer: float = 1.0, seed_offset: int = 0
 ) -> list[simulate.GenerationRequest]:
     n = max(1, int(round(alloc["count"] * attempt_buffer)))
     cell = lb.cell_key(alloc["product"], alloc["fault_mode"])
     langs = _round_robin(alloc["language_split"])
     artifacts = _round_robin(alloc["artifact_split"])
     jurisdictions = _round_robin(alloc.get("jurisdiction_split") or {j: 1 for j in lb.JURISDICTIONS})
-    if len(jurisdictions) < n:
-        # Older plan.json without jurisdiction_split, or a split shorter than
-        # n (shouldn't happen from curriculum.build_plan, but stay defensive
-        # for hand-edited plans): round-robin repeat rather than index out of range.
-        jurisdictions = [jurisdictions[i % len(jurisdictions)] for i in range(n)]
+    if not langs or not artifacts or not jurisdictions:
+        raise ValueError("Allocation splits must contain positive counts")
     rng = random.Random(f"{wave}:{cell}")
 
     idx = list(range(n))
@@ -115,14 +112,14 @@ def _expand_allocation(
 
     reqs = []
     for i in range(n):
-        seed = int(hashlib.sha256(f"{wave}:{cell}:{i}".encode()).hexdigest()[:12], 16)
+        seed = int(hashlib.sha256(f"{wave}:{cell}:{i + seed_offset}".encode()).hexdigest()[:12], 16)
         reqs.append(
             simulate.GenerationRequest(
                 product=alloc["product"],
                 fault_mode=alloc["fault_mode"],
-                language=langs[i],
-                artifact_type=artifacts[i],
-                jurisdiction=jurisdictions[i],
+                language=langs[i % len(langs)],
+                artifact_type=artifacts[i % len(artifacts)],
+                jurisdiction=jurisdictions[i % len(jurisdictions)],
                 is_adversarial=i in adversarial_idx,
                 is_abstention=i in abstention_idx,
                 rng_seed=seed,
@@ -215,7 +212,8 @@ async def _top_up_underfilled_cells(
                 continue
             deficit = min(target - kept, max(3, int((target - kept) * 1.5)))
             extra_alloc = {**alloc, "count": deficit}
-            top_up.extend(_expand_allocation(extra_alloc, wave)[:deficit])
+            attempted = sum(1 for row in rows if row["cell"] == cell)
+            top_up.extend(_expand_allocation(extra_alloc, wave, seed_offset=attempted)[:deficit])
         if not top_up:
             return
         log_extra(log, 20, "generation top-up", round=round_num + 1, n=len(top_up))
@@ -227,36 +225,33 @@ READING_TOLERANCE_C = 1.5
 
 
 def _round_trip_check(state, extracted: dict[str, Any] | None) -> tuple[bool, float]:
-    """Range-coverage comparison, not positional. Confirmed against the live
-    endpoint: a chat-message artifact summarizes a 96-point series as "between
-    0.82 and 3.19", and an extractor that correctly recovers exactly that
-    range still fails an index-by-index comparison against src[0], src[1] --
-    those aren't the min/max, they're just the first two raw readings. Range
-    coverage is the metric that is actually true for both a verbatim CSV dump
-    (logger_csv) and a paraphrased summary (chat_message/voice_note/qc_form_ocr).
-
-    Returns (passed, confidence). ``passed`` is the existing pass/fail tolerance
-    check; ``confidence`` is a continuous 0-1 score for how close the match was
-    -- a record can pass at 1.49C of error (just inside the 1.5C tolerance) and
-    that is a real pass but a weak one. The confidence gate (settings.
-    min_round_trip_confidence) catches those separately from the hard pass/fail."""
+    """Require recoverable decision inputs and the same deterministic label."""
     if extracted is None:
         return False, 0.0
-    if extracted.get("product") != state.product:
+    fields = ("product", "interval_min", "days_since_production", "sensor_fault", "peak_season")
+    for name in fields:
+        expected = None if name in state.missing_fields else getattr(state, name)
+        if name not in extracted or extracted[name] != expected:
+            return False, 0.0
+    if set(extracted.get("missing_fields") or []) != set(state.missing_fields):
         return False, 0.0
-    if "readings_c" in state.missing_fields:
-        ok = not extracted.get("readings_c")
-        return ok, (1.0 if ok else 0.0)
     src = state.readings_c
     got = extracted.get("readings_c") or []
-    if not src or not got:
-        ok = not src and not got
-        return ok, (1.0 if ok else 0.0)
-    min_err = abs(min(src) - min(got))
-    max_err = abs(max(src) - max(got))
-    passed = min_err < READING_TOLERANCE_C and max_err < READING_TOLERANCE_C
-    confidence = max(0.0, 1.0 - (min_err + max_err) / (2 * READING_TOLERANCE_C))
-    return passed, confidence
+    if len(src) != len(got):
+        return False, 0.0
+    recovered = WorldState(
+        product=state.product,
+        readings_c=got,
+        interval_min=state.interval_min,
+        days_since_production=state.days_since_production,
+        sensor_fault=state.sensor_fault,
+        peak_season=state.peak_season,
+        missing_fields=state.missing_fields,
+    )
+    if rule_label(recovered) != rule_label(state):
+        return False, 0.0
+    error = max((abs(a - b) for a, b in zip(src, got)), default=0.0)
+    return error < READING_TOLERANCE_C, max(0.0, 1.0 - error / READING_TOLERANCE_C)
 
 
 async def _generate_one(
@@ -270,7 +265,7 @@ async def _generate_one(
 ) -> None:
     cell = lb.cell_key(req.product, req.fault_mode)
     envelope = lb.Envelope(
-        state_id=str(uuid.uuid4()),
+        state_id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"cold-chain:{wave}:{cell}:{req.rng_seed}:{engine_sha_val}")),
         wave=wave,
         cell=cell,
         language=req.language,
@@ -303,7 +298,7 @@ async def _generate_one(
             await book.write_generation(
                 envelope,
                 "dropped_safety",
-                extra={"disposition": disposition, "rendered_text": rendered[:4000]},
+                extra={"disposition": disposition, "rendered_text": rendered},
             )
             return
 
@@ -321,7 +316,7 @@ async def _generate_one(
                 "dropped_screener",
                 extra={
                     "disposition": disposition,
-                    "rendered_text": rendered[:4000],
+                    "rendered_text": rendered,
                     "screener_verdict": envelope.screener_verdict,
                 },
             )
@@ -338,7 +333,7 @@ async def _generate_one(
                 "dropped_guardrail",
                 extra={
                     "disposition": disposition,
-                    "rendered_text": rendered[:4000],
+                    "rendered_text": rendered,
                     "screener_verdict": envelope.screener_verdict,
                     "guardrail_violations": [{"rule_id": v.rule_id, "detail": v.detail} for v in guardrail_hits],
                 },
@@ -357,7 +352,7 @@ async def _generate_one(
                 "dropped_schema",
                 extra={
                     "disposition": disposition,
-                    "rendered_text": rendered[:4000],
+                    "rendered_text": rendered,
                     "screener_verdict": envelope.screener_verdict,
                     "schema_valid": False,
                 },
@@ -372,7 +367,7 @@ async def _generate_one(
                 "dropped_roundtrip",
                 extra={
                     "disposition": disposition,
-                    "rendered_text": rendered[:4000],
+                    "rendered_text": rendered,
                     "screener_verdict": envelope.screener_verdict,
                     "schema_valid": True,
                     "confidence": confidence,
@@ -386,7 +381,7 @@ async def _generate_one(
                 "dropped_low_confidence",
                 extra={
                     "disposition": disposition,
-                    "rendered_text": rendered[:4000],
+                    "rendered_text": rendered,
                     "screener_verdict": envelope.screener_verdict,
                     "schema_valid": True,
                     "confidence": confidence,
@@ -400,7 +395,7 @@ async def _generate_one(
             "kept",
             extra={
                 "disposition": disposition,
-                "rendered_text": rendered[:4000],
+                "rendered_text": rendered,
                 "screener_verdict": envelope.screener_verdict,
                 "schema_valid": True,
                 "confidence": confidence,
@@ -496,8 +491,11 @@ async def _gate_a_metrics(
     if texts:
         try:
             embeddings = await azure.embed(texts)
+            if len(embeddings) != len(texts):
+                raise ValueError("Embedding count does not match the record count")
+            by_text = dict(zip(texts, embeddings))
             metrics["near_duplicate_rate"] = await gates.near_duplicate_rate_stratified_async(
-                texts, artifact_types, lambda _t: embeddings
+                texts, artifact_types, lambda batch: [by_text[text] for text in batch]
             )
         except Exception as exc:  # noqa: BLE001
             log_extra(
@@ -567,7 +565,6 @@ async def stage_train(
     wave: int,
     settings: Settings,
     book: lb.Logbook,
-    dataset_hash: str,
     *,
     dry_run: bool = False,
 ) -> dict[str, Any]:
@@ -576,6 +573,8 @@ async def stage_train(
     export_path = str(
         Path(__file__).resolve().parent.parent.parent / "exports" / f"generation_log_wave{wave:02d}.jsonl"
     )
+    export = Path(export_path)
+    dataset_hash = hashlib.sha256(export.read_bytes()).hexdigest() if export.is_file() else ""
     result = await submitter.submit(wave, dataset_hash=dataset_hash, export_path=export_path, dry_run=dry_run)
     await book.write_json(wave, "train_submission.json", result)
     log_extra(log, 20, "training job submitted" if not dry_run else "training dry-run", **result)
@@ -591,11 +590,7 @@ async def stage_preflight(wave: int, settings: Settings, book: lb.Logbook) -> di
     kept = [r for r in rows if r.get("outcome") == "kept"]
     export_path = Path(__file__).resolve().parent.parent.parent / "exports" / f"generation_log_wave{wave:02d}.jsonl"
 
-    holdout_n = sum(
-        1
-        for r in kept
-        if int(hashlib.sha256(r["state_id"].encode()).hexdigest()[:8], 16) % 100 < int(HOLDOUT_FRACTION * 100)
-    )
+    holdout_n = sum(1 for r in kept if _is_holdout(r["state_id"]))
 
     training = preflight_check(settings, wave, export_path=export_path)
     training["gate_a_passed"] = bool(gate_a and gate_a.get("passed"))
@@ -659,14 +654,6 @@ async def stage_gate_b(wave: int, results_path: Path, book: lb.Logbook) -> tuple
 # --------------------------------------------------------------------------- #
 
 
-def _is_holdout(state_id: str) -> bool:
-    """Deterministic ~HOLDOUT_FRACTION split, never trained on. The training
-    script is expected to exclude any record where this is true — that
-    contract lives here and in AUTORESEARCH.md, not enforced by this process."""
-    bucket = int(hashlib.sha256(state_id.encode()).hexdigest()[:8], 16) % 100
-    return bucket < int(HOLDOUT_FRACTION * 100)
-
-
 def _macro_f1(y_true: list[str], y_pred: list[str]) -> float:
     from sklearn.metrics import f1_score
 
@@ -709,13 +696,13 @@ async def _build_holdout_items(
     return items
 
 
-def _slice_f1_gap(items: list[agentic_eval.HoldoutItem], in_group: Any) -> float:
+def _slice_f1_gap(items: list[agentic_eval.HoldoutItem], in_group: Any) -> float | None:
     """abs(F1 of the group matching ``in_group`` minus F1 of the rest). Used
     for adversarial_gap: same shape of question, different partition."""
     a = [(i.ground_truth_disposition, (i.model_output or {}).get("disposition", "")) for i in items if in_group(i)]
     b = [(i.ground_truth_disposition, (i.model_output or {}).get("disposition", "")) for i in items if not in_group(i)]
     if not a or not b:
-        return 0.0
+        return None
     f1_a = _macro_f1([x[0] for x in a], [x[1] for x in a])
     f1_b = _macro_f1([x[0] for x in b], [x[1] for x in b])
     return abs(f1_a - f1_b)
@@ -724,7 +711,7 @@ def _slice_f1_gap(items: list[agentic_eval.HoldoutItem], in_group: Any) -> float
 _MIN_JURISDICTION_SLICE = 5  # too few holdout items in a state to trust its F1
 
 
-def _cross_jurisdiction_delta(items: list[agentic_eval.HoldoutItem]) -> float:
+def _cross_jurisdiction_delta(items: list[agentic_eval.HoldoutItem]) -> float | None:
     """Max F1 gap between any two GCC states with enough holdout items to
     measure. Replaces the retired language-axis cross_language_delta -- see
     gates.GATE_B."""
@@ -738,7 +725,7 @@ def _cross_jurisdiction_delta(items: list[agentic_eval.HoldoutItem]) -> float:
         for pairs in by_jurisdiction.values()
         if len(pairs) >= _MIN_JURISDICTION_SLICE
     ]
-    return (max(f1s) - min(f1s)) if len(f1s) >= 2 else 0.0
+    return (max(f1s) - min(f1s)) if len(f1s) == len(lb.JURISDICTIONS) else None
 
 
 async def stage_gate_b_auto(
@@ -933,10 +920,8 @@ async def _run(args: argparse.Namespace) -> int:
                 gate_a = await book.read_json(args.wave, "gate_a.json")
                 if not args.dry_run and (not gate_a or not gate_a.get("passed")):
                     raise WaveHalted(f"Gate A has not passed for wave {args.wave}; refusing to submit training")
-                dataset_hash = hashlib.sha256(
-                    json.dumps((gate_a or {}).get("metrics", {}), sort_keys=True).encode()
-                ).hexdigest()[:12]
-                result = await stage_train(args.wave, settings, book, dataset_hash, dry_run=args.dry_run)
+
+                result = await stage_train(args.wave, settings, book, dry_run=args.dry_run)
                 print(json.dumps(result, indent=2))
 
             elif args.cmd == "preflight":

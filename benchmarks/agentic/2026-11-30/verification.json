@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "unique_cases": 296,
+  "upstream_hotpot_parity_cases": 55,
+  "source_hashes": "match",
+  "summary_replay": "match",
+  "cases_sha256": "a3d2598b448c6bc93f433ec022307d25747e2a235315089969c1d1c1cfbe251b",
+  "embedding_ranking_replay": "match"
+}

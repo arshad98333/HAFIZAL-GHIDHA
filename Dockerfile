@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Application code and reference data. .dockerignore keeps out .env, .git,
 # __pycache__, .venv, exports/ generated logs, etc.
 COPY cold_chain/ ./cold_chain/
+COPY training/ ./training/
 COPY gcc_food_law_json/ ./gcc_food_law_json/
 COPY guardrails/ ./guardrails/
 COPY scripts/ ./scripts/

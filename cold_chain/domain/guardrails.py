@@ -26,6 +26,7 @@ of every rule ("what wave_9001 actually taught the pack").
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from functools import lru_cache
@@ -178,7 +179,7 @@ def is_sentinel_reading(value: float | None, dir_: Path = DEFAULT_DIR) -> bool:
     or a physically impossible reading for a refrigerated asset (<=-50C or
     >=80C). See ``temperature_sentinel_values`` for why literal 0.0 is
     excluded from the sentinel set in this temperature-specific context."""
-    if value is None:
+    if value is None or not math.isfinite(value):
         return True
     return value in temperature_sentinel_values(dir_) or value <= -50 or value >= 80
 

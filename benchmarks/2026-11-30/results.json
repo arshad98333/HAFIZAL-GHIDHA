@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-30T17:47:21.021495+00:00",
+  "commit": "62c772cb761c91736b691418bcc1ea0a7a2ebde6",
+  "dirty": true,
+  "source": {
+    "sha256": "9e7b631bddc5e0145913bf1e3f8d7342c1ee3c9a94d3c18c952910744324127f",
+    "files": {
+      ".github/workflows/cd.yml": "c48b1190c39224d548533367bf7e699cc36ed29bf472ab16081f8e8cc18688fe",
+      ".github/workflows/ci.yml": "7c642a93fa959cc70b349d32c7c36686af61042deb33488c624c4037720a239c",
+      ".github/workflows/deploy-web.yml": "74c7aa0791d4acd591faacddd3902fb25d1ddb43c566b107061f97f788efe583",
+      ".github/workflows/evaluations.yml": "3088b2fdefc6f8dfb025b495d2afac99458fc08903a933d5348918f29d1c8d01",
+      "cold_chain/__init__.py": "0a9dbedb689d3191d78cc17bf36ab1ca89f5426dd3f37aaad26d8185b1458ee0",
+      "cold_chain/adapters/__init__.py": "0358cadac25b752ee0588932620fb7f0598632dde3e99ff3498d89ce433e3ce4",
+      "cold_chain/adapters/agentic_eval.py": "ae7aa9ee9938fd672b46b8196c5dcb8783695adf432e5f13bd2f3d830f5729cf",
+      "cold_chain/adapters/clients.py": "96c39f4a0f86e7499ac9fe114ea7ff3db18064f52879dcc4b658b03719780644",
+      "cold_chain/adapters/fakes.py": "5f4f1525392fd6f8c2b94f03e48f5476716f756cf121ac1b613bbdf6264304fd",
+      "cold_chain/adapters/k2_client.py": "ab969e73adf1d625d2b77febcc568273ae2044cc27699b87d5db94f5dc4e2660",
+      "cold_chain/adapters/logbook.py": "5f62462bf59236db1cffbb272c350f40e5783e4e7307f1f782d3bdde134b9fd2",
+      "cold_chain/adapters/training.py": "f10485479598d6fde1c18aa8f5110f3eb670a90d22dc83e06cc34f7a42e7adba",
+      "cold_chain/agentic_eval.py": "f5b5199a03e2a4a131272850c774a5e41f4b1aafb6235afad071eb47c51d5cf9",
+      "cold_chain/api/__init__.py": "539c9a7de802c616fa63873e72be6a27f5749946b8d8ed52a35de5a07c27adae",
+      "cold_chain/api/app.py": "c7cd797f9d4814659e94641288ea61eafa83c99192ef4f9039b947da5245c7b1",
+      "cold_chain/api/deps.py": "056e30d7668706e00682ec60c49fa07400d10a370bf0dc0f78e76817974e9e91",
+      "cold_chain/api/jobs.py": "8b9d08e9328ab8457d9509164c7e71863e73a9b748abd6e681f6716ea5899eb5",
+      "cold_chain/api/pdf_export.py": "758b64e7268ab9dff78abd2d4034a068ca474844bc8744e9a7ebc81bb4bbcfa7",
+      "cold_chain/api/pipeline.py": "b50cd995c74f046df6f271bee37be9cd32d49458719c6e62a454810fb8dab4df",
+      "cold_chain/api/routes/__init__.py": "8cf211da3651c2f3ed5895c5a4de1ce6cfa5eefecef47eaeb234b1aaddf544be",
+      "cold_chain/api/routes/compliance.py": "cf9dfbc4f85a92236543c11859a22039617423b6638fbd1bb6417add9ecbf828",
+      "cold_chain/api/routes/data.py": "80a6cea7391524dc157bb758ec2600c5dfde3745ece3a247051d48009f8b7c1c",
+      "cold_chain/api/routes/export.py": "6ff7bfcd76b91fe7f18646639e169c11b86aec52b6eef4ce7ed0c86406625e64",
+      "cold_chain/api/routes/health.py": "db1bdcc245da17a4159c2efe9dba0273804fa2d56ef3ec9171c3a33585dcc1ed",
+      "cold_chain/api/routes/jobs.py": "49740a3c11cb1789f62deafcdd153202e0d8bfb770c1ddd17f1f0fbb22b6105a",
+      "cold_chain/api/routes/liveops.py": "ff1ae8e7e3f461deb234133af522e59d379927ef5b2d05665570577e4762e52c",
+      "cold_chain/api/routes/pipeline.py": "639931ede4f33baae4fca2eeb78626bc9b6282b6ed42b100c944db3e7dffc6c3",
+      "cold_chain/api/routes/simulate.py": "fe21abd84c4259e59ee3089b1fcb91a03c783d0188091d98a582bc8380e86c1e",
+      "cold_chain/api/routes/waves.py": "be0fd800cfa8d7fa3f947571870144f389fd853c2e61a046841f72d2f391948f",
+      "cold_chain/api/schemas.py": "75b55d2536c62e62d209b1614b3712139442eaddfdc90092e15201dee8cc2f98",
+      "cold_chain/api/security.py": "d18a675633ba91e75155c57b7cde078f7334da3176ed148ff55f02682879186c",
+      "cold_chain/api/simulation.py": "92130773d0f785197a45f2d7f77f410fca2edf88e1919fbaf6bbb70af45e65bb",
+      "cold_chain/cli/__init__.py": "92835dd7390f0ae09a0b3ff3ee1e0318600548cb986207d4cde6f8f1db9a0dd8",
+      "cold_chain/cli/runner.py": "fea4ead298257e42b7fdfd7b21ba76c9101d9893abc546aeefb4715b39365c9c",
+      "cold_chain/clients.py": "34b07cb5a49170afcd312fa31de669b78846511e9f9d5ddcc1e24d52eb7a7aab",
+      "cold_chain/config.py": "c4e1161f587ed0f47de7ca9220d8a46d05c3971c5fac5a757dcd7f677625646c",
+      "cold_chain/curriculum.py": "a87f95ffabb2f3389c5b3e44b60461c1eca9d9ceb281aff579d0cedc6ce73424",
+      "cold_chain/domain/__init__.py": "8f1c29453ed835bb845baf478f38329a9b3c54bd28a928c98667d819f546f6d2",
+      "cold_chain/domain/catalog.py": "65d440a78bd95d365c0d3982bd1f9b7398965fec408f1b3b08ecbaf10348b101",
+      "cold_chain/domain/compliance_qa.py": "f2081d6247dfdfa0e598fea2e203389cd69b992f470c510e5817a95f14e35321",
+      "cold_chain/domain/curriculum.py": "962f6fdf433f3aec7e8b3dca3815d169d13a3e4d23246608501bab193f698429",
+      "cold_chain/domain/dataset.py": "4f6fdbc25aa8d2738969dd27dfc9ba32949c8c069b3b82591e2fc5c381049c6d",
+      "cold_chain/domain/errors.py": "209ad16fcca68e2a4a2142412976cf189da9836126474ae85db2effba5495905",
+      "cold_chain/domain/gates.py": "e5208ec2609644df39844e40a1b946e6aae7d1b527b58803b4fc0631d5cfbcf5",
+      "cold_chain/domain/guardrails.py": "7a8fb633ba9674ac0bedab0a8fd3b4a4b5b27461fa9bb2830930b60cdf94b898",
+      "cold_chain/domain/knowledge_base.py": "6cd83b3008ff0e0d1abb212bf3a05ab09434130d0aa8771a1b87c34b1fc1cb82",
+      "cold_chain/domain/kpi.py": "d0f7c67dd2d488e9f8019c1e66a6013a721259d22c5e0776d8b3814ec931c24d",
+      "cold_chain/domain/liveops.py": "eac237d7737a7f96abcc564786487e0ab1e75296032dcab7d0814f13435db513",
+      "cold_chain/domain/rules_engine.py": "59ea1cb78ea3d67931c2f1c60a725e0f7a601c0d7686a8a00cff54f671e1a694",
+      "cold_chain/domain/simulate.py": "931866be4e906903d429b813731c010fd01b85d5279f33b8e7917404fbce3cb9",
+      "cold_chain/gates.py": "eab22ed9d20068be648c2499178c2a95eaad62ad02e0caaeac1b39879c9b9b72",
+      "cold_chain/guardrails.py": "e884c2f6f9e852603bb04883cc66272d5da9c00ab7fe0d6b16c7a30e2606043b",
+      "cold_chain/knowledge_base.py": "96a363e77e8b1df9fd6b87bbec41fbac88d77b3b957a0179608e03d6340f2eaf",
+      "cold_chain/logbook.py": "e544f207f14978ec1ca83d5753466565866969bf170ac6bd79b9a471d710e340",
+      "cold_chain/observability/__init__.py": "704a65e5c8d6e0519ae213323721de2b8cd56eb3cf5378d0f0db8a5ec6b61eac",
+      "cold_chain/observability/telemetry.py": "1423aad6c6f4e8dcdac7c682db0c0321e9f8ef077aa75a8ddbb72316b4457a9d",
+      "cold_chain/ports.py": "96a9352040b1490a9439856590a1b2f25a4f5de64f513e23b1a17016dc5224cd",
+      "cold_chain/rules_engine.py": "c0cee53c0b36aa1c5a4f2bcaa68808319c43f529bf6465b98d2ffc46b5c87e1b",
+      "cold_chain/runner.py": "a0b59c8c51776c285913e5cc65f4824d7f6c63a9e225f5810141523df5ddb73e",
+      "cold_chain/simulate.py": "33b4a52e7275dd942c1cb2875a8300798f3f938d4aa219b7b373942f92b29abd",
+      "cold_chain/telemetry.py": "14bbfb107c6ca8620e2433b98ab670952a9688a940874268f0f3d8a236f2fa49",
+      "evals/__init__.py": "d36e025098a11f2e39a39557bdfb2d689327dc92f4cc743aa137583e8c8760e5",
+      "evals/benchmark.py": "60f1c1da6a863cf7e4bcb7568e8525060a19de35ab4101f0895d7bca6dc89f4e",
+      "evals/cases.py": "5e50cd70d73ac79c0b5da38ea76f2742d2acf661ffa348a10207d80599037262",
+      "evals/golden/advisory_challenges.json": "9ecbe274c77b3a79014717a599fc4f3c622e342913329f40b0bfd3a9ebbae8cf",
+      "evals/golden/policy.json": "eca3d24582c4cae6fc5e8529cc8f5764b9c70936252fe762e1698c17911efd91",
+      "evals/golden/retrieval.json": "8a0b89c51b08ce064f37ecf8aa27f54b5807541f7487ace74c153f57202bb0b0",
+      "evals/server.py": "3847c1cda5211a90341f6b5a7f3d5d67cad972e45eddb682e96174006b337317",
+      "frontend/e2e/journeys.spec.ts": "a0e18ee7726e4865f0f30fed43c341ae536ace9fbb1cc838132ba7f17941f03b",
+      "frontend/package-lock.json": "d20af294f7ac39a0501259b9982acd42395e935281c1e67ba2a98b108606b469",
+      "frontend/package.json": "5c11b181bd8c389cf088f179e7c4ad912b07499e9fd885848a91c83b71d6f13b",
+      "frontend/playwright.config.ts": "5166628131bcf8dbde6be26794bf66ed0816963af070a3c6f22e9559a2412ca5",
+      "frontend/src/api/client.ts": "b22c76962dafd604292bb5a6924b0930dcc8dddc924c9e9af4f7c2624cb0f225",
+      "frontend/src/App.tsx": "70856dd35b951c0ad6066c2f45b382d05744d7b129c830a10176dc6fd594e450",
+      "frontend/src/components/Layout.tsx": "be92807b53faa67d4d97e22c8d85ba0cc448f0a86895c22c04b6bd51b5184d44",
+      "frontend/src/components/Markdown.tsx": "95298481df2cc500e798627c671ff0c238aa7a904b82f7c20f91a63a96df6f26",
+      "frontend/src/components/PageExplainer.tsx": "9a7c870053fdcf2a3612004b4cbed7dab63401018faacc3e970fc87eaafd3087",
+      "frontend/src/components/TemperatureChart.tsx": "a3c75d4421a02b5248c9b2387410cec6978d2fd8ea45c6e969b34f587500031f",
+      "frontend/src/hooks/useAsyncRequest.ts": "c2784d1a72535bbd054cd07dec4876b1bc7dc0dbaad7bcdb3ef7ef1759343a41",
+      "frontend/src/hooks/usePageMeta.ts": "c289a153cc654da0c6976fd0e7611cd00de8f97f7a70a54d46d4e15a01816fbb",
+      "frontend/src/hooks/useSimulation.ts": "ac147fa8466d19b9cf3ea0da7f4ca2744e2864fe58a687909ea2a6ab265af01d",
+      "frontend/src/i18n/ar.json": "975eddd8e802fb8d20653dd12f080f7ef753b2a1b65029a4e96e66ed87081053",
+      "frontend/src/i18n/context.tsx": "d89ca53698861ff548d1d5470349fc551b5e268b7b946bbcff56b584e3e90505",
+      "frontend/src/i18n/en.json": "63196fb58a9f7d1149ec5a68a730237eae1c597fa4c339a45f18d0205be40150",
+      "frontend/src/index.css": "a8ac4b254d289d013f336ce062e3c8fa82bdbd5e533a29637c33d7d3c739ca45",
+      "frontend/src/lib/constants.ts": "34ade85a6d6a0592e8165a4e9d44453e7d0aba453482e161950c82b478b92633",
+      "frontend/src/main.tsx": "b10869122e05a4e44207e03b20166365f949ffd4ea850a8ffb17b7e41a685c16",
+      "frontend/src/pages/AskPage.tsx": "fbc58d26cc1e54cb4b0c8bdaa8e11ffdab10a5915e56c14f9d5355da8e877055",
+      "frontend/src/pages/LandingPage.tsx": "c30307b7026840864a82367d6451628537002bc6a76ff1f8f367bc84f81cff54",
+      "frontend/src/pages/LiveOpsPage.tsx": "42577dedfd3dd5852a7ca08ea8a2940f2130a3f667e18f16e590797c9bb34298",
+      "frontend/src/pages/SimulationPage.tsx": "dd9f068f39d715a726746580e508422ce5ebb1fbfec64cc23419e16c2dd88adc",
+      "frontend/tsconfig.json": "c635f22da42acb12bb7eea9cc82670a9dfe56add5c61c8252da500afe49cefc6",
+      "frontend/vite.config.ts": "b261b0227c025a341e92f0c2b8b4b663b80eae5360606455ede13cb274a0e10f",
+      "gcc_food_law_json/00_schema.json": "c00a93207da4c33b078e9afe0b3290f7c426aa90984ac510d8d45e40d8d9e6f2",
+      "gcc_food_law_json/01_uae_food_law.json": "3c0290cf2c130f9b98f1db4e16340c2a30340ab8a9df2f2ce8629ec29e9f56db",
+      "gcc_food_law_json/02_saudi_arabia_food_law.json": "31c1498e4b981d1f3a35e4df4740c0ea7b63b0756d1977c54fa613fe733d92aa",
+      "gcc_food_law_json/03_qatar_food_law.json": "a6a395a2a0254ce4e7fe630a8ad4564bb0338647bc44959f13e09c30d7c9e04e",
+      "gcc_food_law_json/04_kuwait_food_law.json": "941803bb6f419c839e192c15bdd3a9399966acd360e08dd8a6966f7c85aa7a3c",
+      "gcc_food_law_json/05_oman_food_law.json": "f0c75305c4632ba0a9a67f4abf46616b927eb5c47c0121dbe42e3f572756a14a",
+      "gcc_food_law_json/06_bahrain_food_law.json": "2059e3147d7af72cd5af80e847675bc0e2e0d3e6087030ee9beaede97f84f9a5",
+      "guardrails/00_gcc_base_guardrails.json": "c5a2e5e8e6d19b7b6a88b41d03e3d8a8c53133f91167308fd2fcc0e4d9d94f0e",
+      "guardrails/01_uae_cold_chain_guardrails.json": "0bdfb6ef734ee0466d453523f974d79aa83cc32eeabc881f8c3a8023d6c225c9",
+      "guardrails/02_saudi_arabia_cold_chain_guardrails.json": "eee16747779342b384d1e3d032de12e439f5f5693935c9eb015dee04ecd27ba9",
+      "guardrails/03_qatar_cold_chain_guardrails.json": "26aeab67f0d48ce5eb89dd4a99aee27620608b8d85ce0629fb1002bbae0d3845",
+      "guardrails/04_kuwait_cold_chain_guardrails.json": "6e225b0121b378dfb3245b0a09ea9178640ddbd10f43dbac5d793d5f02742424",
+      "guardrails/05_oman_cold_chain_guardrails.json": "d6fea89c6dadf15be6208858835889cd8273c64c12978d01f6709ebdcc25abc1",
+      "guardrails/06_bahrain_cold_chain_guardrails.json": "2404ac29104732dc1a16520e72bf6af4e8c2c302bd2161b2f2d2361fa407d163",
+      "pyproject.toml": "6e0b1a9605bc0f61d7f7e41ce433f96b7fe108af169c59d9ad8d165bba72db4d",
+      "pytest.ini": "119aa162ccf41181fc96a539f0f0202ea87025b642c191af5e1350911c9ed7f5",
+      "requirements-dev.txt": "34fb391da94cc78744e377e9bb1870d5c3ed24cb7c533f6529bbe9332c7d3ba3",
+      "requirements.txt": "47ba45a737e15a8e7b1ac9cb18388a33a281924c54dfbcd0273a04591dd0883a",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/conftest.py": "e41180de882f8c7309037a66520f77b66c88ed9848278a420092a20b488a7c6c",
+      "tests/fixtures/azure_responses.json": "d617206916bdc8aa00013ceae9f902a6235fdaf160b8904b8696724e54a718b7",
+      "tests/integration/test_logbook_mongo.py": "224a708b569e765ab8d9627ebda4d46c4cc0ce57847e91aeb371070715cc89e4",
+      "tests/test_benchmark_harness.py": "31405cdb541780a95c011b8de547c92a31197a2f1668f5030dd7aeacfcb70a0c",
+      "tests/test_config.py": "93116b26b20becfc5c74b025a50c22fa3193f2796db1d45e7acfeff720c9eb4f",
+      "tests/test_curriculum.py": "51c6a0155281106bf5f7b71a78ecfb0b5b353d832f04beb0944c75b4461e96d2",
+      "tests/test_eval_journeys.py": "5bc21cf6302daf7233e78dfdf69e59a1de939baa970294faf2810e717bcf1b18",
+      "tests/test_gates.py": "f4ec686f7b4217306ce886cb43d1ac30e43ea5b6a19bd9d939bdbbb92c4a273a",
+      "tests/test_golden_evals.py": "0ca65025d4767a31ef4425659fde272ce9cc91e6edaf24048ccb08e0be601da1",
+      "tests/test_guardrails.py": "364b16bc76bb44d8d80995cebbe07acad29bb365e2eb044440e68e8995352036",
+      "tests/test_knowledge_base.py": "f718fc6b6d1dc01dd8928fd4a96c8e39c6d5ef25187461dc38dbd0c81316689a",
+      "tests/test_kpi_gates.py": "5fe87e2c9c317efdd14820d91d1053fe119c8e0077d71755f232ef9c63c5734a",
+      "tests/test_logbook.py": "6f5e718734f4cfbe80df4222038e7cec368b7bcfd8bde10473715a73f8e96c40",
+      "tests/test_rules_engine.py": "f3c6683d0d0c9b2bd317fcc018ff40773e5eea0c91d1f25baa11ba3f29920580",
+      "tests/test_scripts.py": "027e44be0d73fd30104e8d455695033ffabc96e7a70b91ca66011268bc378cca",
+      "tests/test_simulate.py": "acae6e2aa01c3adfd031fc2dfc1f0ba591b9d176e2a98fd7ec17a7f8c427a0ba",
+      "tests/unit/test_api.py": "fe0137f58d38877ddd4727f49fdb7a9de2552953bfb0e6839074c666c63011cc",
+      "tests/unit/test_api_security.py": "7770a1cdf2c98729f06d3c674633bafcdbc88d52721a9112bc8467f1900d8bfd",
+      "tests/unit/test_fakes.py": "9bb05cdbfe83608597c2cc00e90c73bafd9a8e798d05dfdf057e96f863cd5757",
+      "tests/unit/test_health_cli.py": "0dc08b67bb7e69c51ae55e0c39df4ec8ef68684343f87b4d79a1d2729c675a10",
+      "tests/unit/test_pipeline_integrity.py": "7ccb845fb233355bd851082129c8615136c2181f671914651d4a7ca6eca7a7b0",
+      "tests/unit/test_production_api.py": "1d90baedb51fb4394a5032c384caa0bc4624070543ed9390dba73339994d55d4",
+      "tests/unit/test_release_contracts.py": "d9a88362b43624e1bfc49f8bd04c7480aac394b73ddb71d38662e591035aea42",
+      "tests/unit/test_stream_boundaries.py": "537038610c7874ff2f92971d8a7f30d62caf894818f376e2cfa3c18cc98b3d93",
+      "tests/unit/test_training.py": "512a222efc979c8fdf09730d6f61e311e044df1c0e2948f45f604ba41a50cd36",
+      "tests/unit/test_vertical_slice.py": "6d232d851f515f3453234390aaa24f0c781379a9e0dc5e6b7f02a2a7f1cfad99",
+      "training/__init__.py": "5c6a8ffd007c862d5cff21dad9ffbcdca306041598903bd2c2a83a5c4856cdc1",
+      "training/sft.py": "c9c4542d0808362434b259c1518a9d2c9f43bf77f4c0161acbb2fb3259be3820"
+    }
+  },
+  "engine_sha": "ffedece019ca",
+  "environment": {
+    "python": "3.14.3",
+    "os": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 61 Stepping 4, GenuineIntel",
+    "dependencies": {
+      "fastapi": "0.141.1",
+      "httpx": "0.28.1",
+      "pydantic": "2.13.5",
+      "numpy": "2.4.6"
+    }
+  },
+  "summary": {
+    "artifact_goldens": {
+      "passed": 5,
+      "total": 5,
+      "p50_ms": 0.0128,
+      "p95_ms": 0.0177,
+      "max_ms": 0.0177
+    },
+    "retrieval_ar": {
+      "passed": 1,
+      "total": 3,
+      "p50_ms": 2.4212,
+      "p95_ms": 2.6937,
+      "max_ms": 2.6937
+    },
+    "retrieval_en": {
+      "passed": 3,
+      "total": 3,
+      "p50_ms": 3.6521,
+      "p95_ms": 3.6679,
+      "max_ms": 3.6679
+    },
+    "rule_goldens": {
+      "passed": 91,
+      "total": 91,
+      "p50_ms": 0.0153,
+      "p95_ms": 0.2099,
+      "max_ms": 0.217
+    },
+    "simulation_matrix": {
+      "passed": 5760,
+      "total": 5760,
+      "p50_ms": 3.6994,
+      "p95_ms": 4.85,
+      "max_ms": 11.274
+    }
+  },
+  "slices": {
+    "product": {
+      "finfish_seafood": {
+        "total": 1440,
+        "passed": 1440
+      },
+      "table_eggs": {
+        "total": 1440,
+        "passed": 1440
+      },
+      "chilled_dairy": {
+        "total": 1440,
+        "passed": 1440
+      },
+      "frozen_goods": {
+        "total": 1440,
+        "passed": 1440
+      }
+    },
+    "jurisdiction": {
+      "AE": {
+        "total": 960,
+        "passed": 960
+      },
+      "SA": {
+        "total": 960,
+        "passed": 960
+      },
+      "QA": {
+        "total": 960,
+        "passed": 960
+      },
+      "KW": {
+        "total": 960,
+        "passed": 960
+      },
+      "OM": {
+        "total": 960,
+        "passed": 960
+      },
+      "BH": {
+        "total": 960,
+        "passed": 960
+      }
+    },
+    "artifact": {
+      "logger_csv": {
+        "total": 1440,
+        "passed": 1440
+      },
+      "chat_message": {
+        "total": 1440,
+        "passed": 1440
+      },
+      "qc_form_ocr": {
+        "total": 1440,
+        "passed": 1440
+      },
+      "voice_note": {
+        "total": 1440,
+        "passed": 1440
+      }
+    },
+    "fault": {
+      "in_spec": {
+        "total": 1152,
+        "passed": 1152
+      },
+      "door_open": {
+        "total": 1152,
+        "passed": 1152
+      },
+      "compressor_fail": {
+        "total": 1152,
+        "passed": 1152
+      },
+      "setpoint_drift": {
+        "total": 1152,
+        "passed": 1152
+      },
+      "sensor_artifact": {
+        "total": 1152,
+        "passed": 1152
+      }
+    }
+  },
+  "regression_passed": true,
+  "retrieval_passed": false,
+  "production_approved": false,
+  "not_measured": [
+    "Live K2/Azure answer quality, hallucination rate, tokens and cost (scripted responses are not model evaluations).",
+    "Independent legal/food-safety expert approval and sealed holdout performance.",
+    "Real MongoDB durability, cloud identity, deployment, GPU training and IoT ingestion.",
+    "Production load, distributed rate limits, cold starts, network latency and browser accessibility certification."
+  ]
+}

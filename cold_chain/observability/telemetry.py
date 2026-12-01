@@ -101,10 +101,14 @@ class _MongoQueueHandler(logging.Handler):
                 doc.update(extra)
             if record.exc_info:
                 doc["exc_info"] = self.format(record) if self.formatter else str(record.exc_info)
-            self._loop.call_soon_threadsafe(self._queue.put_nowait, doc)
-        except asyncio.QueueFull:
-            pass
+            self._loop.call_soon_threadsafe(self._enqueue, doc)
         except Exception:  # noqa: BLE001 — logging must never raise into caller code
+            pass
+
+    def _enqueue(self, doc: dict[str, Any]) -> None:
+        try:
+            self._queue.put_nowait(doc)
+        except asyncio.QueueFull:
             pass
 
 
@@ -138,4 +142,6 @@ def attach_mongo_sink(db: Any, level: str = "INFO", flush_interval_s: float = 0.
     handler = _MongoQueueHandler(queue, loop)
     handler.setLevel(level)
     logging.getLogger().addHandler(handler)
-    return asyncio.create_task(_drain_loop(queue, db, flush_interval_s), name="mongo-log-sink")
+    task = asyncio.create_task(_drain_loop(queue, db, flush_interval_s), name="mongo-log-sink")
+    task.add_done_callback(lambda _: logging.getLogger().removeHandler(handler))
+    return task

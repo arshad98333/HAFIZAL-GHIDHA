@@ -1,0 +1,55 @@
+{
+  "python_tests": {
+    "passed": 555,
+    "failed": 0,
+    "seconds": 22.35
+  },
+  "browser_tests": {
+    "passed": 12,
+    "failed": 0,
+    "seconds": 48.6,
+    "browsers": [
+      "desktop Chromium",
+      "mobile Chromium emulation"
+    ],
+    "provider": "scripted",
+    "audit_storage": "in memory"
+  },
+  "frontend_typecheck": "passed",
+  "frontend_build": "passed",
+  "ruff_check": "passed",
+  "makefile_typecheck": "passed (3 selected modules)",
+  "expanded_mypy": {
+    "errors": 45,
+    "files_with_errors": 18,
+    "checked_files": 57
+  },
+  "npm_audit": {
+    "production": {
+      "high": 0,
+      "moderate": 0
+    },
+    "all": {
+      "high": 2,
+      "moderate": 1
+    }
+  },
+  "coverage": {
+    "covered_lines": 2350,
+    "num_statements": 3251,
+    "percent_covered": 69.11502167814334,
+    "percent_covered_display": "69",
+    "missing_lines": 901,
+    "excluded_lines": 27,
+    "percent_statements_covered": 72.28545063057521,
+    "percent_statements_covered_display": "72",
+    "num_branches": 670,
+    "num_partial_branches": 106,
+    "covered_branches": 360,
+    "missing_branches": 310,
+    "percent_branches_covered": 53.73134328358209,
+    "percent_branches_covered_display": "54"
+  },
+  "integration": "not run; no local Docker/Mongo executable",
+  "publication_scope": "current local application and public synthetic evaluation data; no production deployment"
+}

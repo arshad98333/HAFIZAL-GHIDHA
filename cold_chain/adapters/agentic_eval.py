@@ -1,43 +1,13 @@
-"""Agentic replacement for the human HITL steps (PRD section 6).
+"""Model-based qualitative review and deterministic disposition scoring.
 
-Be clear-eyed about what this trades away: the original design put a human on
-the sealed golden set specifically because an LLM judging its own pipeline's
-output is gameable — the AutoResearch agent could learn to produce text that
-satisfies the judge model's rubric without the underlying extraction actually
-improving, and nothing downstream would catch it. Section 12 constraint #1
-("no label in this system is ever produced by a language model") and
-AUTORESEARCH.md's "you never see the golden set" existed to make that failure
-mode structurally impossible, not just unlikely.
-
-This module is the mitigation for the world where that guarantee is
-explicitly not wanted:
-  - every categorical field that has a ground truth (disposition, from
-    rules_engine.py) is still scored by exact match against that ground
-    truth — never by the judge model's opinion. The judge model is not in
-    the loop for anything the rule engine can already answer deterministically.
-  - the judge model only judges the fields that are inherently fuzzy
-    (hallucination, abstention quality, language authenticity) and does so
-    with self-consistency voting (`JUDGE_VOTES` independent calls), not a
-    single pass — disagreement below `JUDGE_AGREEMENT_FLOOR` escalates to a
-    stricter re-judge rather than being silently averaged away.
-  - every vote, rationale, and escalation is written to Mongo
-    (`gate_b_deliberation`), so a human can audit the automated gate after
-    the fact even though none reviewed it in real time.
-
-The judge model is the same Azure OpenAI (gpt-5.4-mini) deployment used for
-rendering/screening elsewhere in the pipeline, called here at low
-concurrency and a distinct (higher) temperature for judgment prompts. There
-is deliberately one external model provider in this pipeline, not two.
-
-If this pipeline needs to stand up to external regulatory audit, the honest
-recommendation is to keep a human sampling a fraction of auto-passed waves
-after the fact — this module does not claim to make that unnecessary, only to
-remove it from the blocking critical path.
-"""
+The judge uses the same Azure deployment as the generator. Repeated votes
+can expose disagreement but do not replace an independent human-reviewed
+benchmark. Gate B records judgment summaries for later audit."""
 
 from __future__ import annotations
 
 import json
+import math
 import statistics
 from collections import Counter
 from dataclasses import dataclass
@@ -64,19 +34,17 @@ class Verdict:
 
 
 async def _vote_once(azure: AzureClient, prompt: str, max_tokens: int) -> tuple[Any, str]:
-    """A failed vote (rate-limited, transport error, unparseable output) is just a
-    missing data point -- self_consistency_vote already tolerates a partial or even
-    empty vote set. Confirmed against the live endpoint: without this try/except
-    around the network call itself (not just the JSON parse), a single 429 from the
-    judge model during a 5-vote round crashed the entire Gate A process after
-    retries were exhausted, instead of being absorbed as one lost vote out of five."""
+    """Return a verdict and rationale, or a missing vote on transport/parse failure."""
     try:
         raw = await azure.complete(prompt, max_tokens=max_tokens, temperature=0.4)
     except Exception as exc:  # noqa: BLE001
         return None, f"judge call failed: {exc}"
     try:
         parsed = json.loads(raw[raw.index("{") : raw.rindex("}") + 1])
-        return parsed.get("verdict"), parsed.get("rationale", "")
+        verdict = parsed.get("verdict")
+        if type(verdict) not in (str, int, float) or (isinstance(verdict, (int, float)) and not math.isfinite(verdict)):
+            return None, "invalid verdict type"
+        return verdict, str(parsed.get("rationale", ""))
     except Exception:
         return None, f"unparseable judge output: {raw[:200]}"
 
@@ -89,6 +57,7 @@ async def self_consistency_vote(
     *,
     max_tokens: int = 600,
     escalation_prompt: str | None = None,
+    score_range: tuple[float, float] | None = None,
 ) -> Verdict:
     """Calls the judge ``k`` times independently and takes the modal verdict.
     Numeric verdicts are pooled via median; categorical ones via majority.
@@ -98,6 +67,8 @@ async def self_consistency_vote(
     votes, rationales = [], []
     for _ in range(k):
         v, r = await _vote_once(azure, prompt, max_tokens)
+        if score_range is not None and (type(v) not in (int, float) or not score_range[0] <= v <= score_range[1]):
+            v = None
         if v is not None:
             votes.append(v)
             rationales.append(r)
@@ -107,18 +78,18 @@ async def self_consistency_vote(
 
     if all(isinstance(v, (int, float)) for v in votes):
         consensus = statistics.median(votes)
-        agreement = sum(1 for v in votes if abs(v - consensus) < 1e-6) / len(votes)
+        agreement = sum(1 for v in votes if abs(v - consensus) < 1e-6) / k
     else:
         counts = Counter(str(v) for v in votes)
         consensus_str, n = counts.most_common(1)[0]
         consensus = consensus_str
-        agreement = n / len(votes)
+        agreement = n / k
 
     escalated = agreement < agreement_floor
     if escalated and escalation_prompt:
         strict_v, strict_r = await _vote_once(azure, escalation_prompt, max_tokens)
         if strict_v is not None:
-            consensus, agreement, rationales = strict_v, 1.0, [strict_r]
+            consensus, rationales = strict_v, [strict_r]
 
     return Verdict(votes, consensus, agreement, escalated, "; ".join(rationales)[:2000])
 
@@ -161,30 +132,30 @@ class AgenticReviewBoard:
         self._floor = agreement_floor
 
     async def review(self, texts: list[str], sample_n: int = 30) -> dict[str, Any]:
-        sample = texts[:sample_n] if len(texts) <= sample_n else texts[:sample_n]
-        blob = "\n---\n".join(sample)
+        blob = "\n---\n".join(texts[:sample_n])
 
         authenticity = await self_consistency_vote(
             self._azure,
             LANGUAGE_AUTHENTICITY_PROMPT.format(samples=blob),
             self._votes,
             self._floor,
+            score_range=(1, 5),
         )
         leakage = await self_consistency_vote(
             self._azure,
             LEAKAGE_REVIEW_PROMPT.format(samples=blob),
             self._votes,
             self._floor,
+            score_range=(1, 5),
         )
 
         return {
-            "language_authenticity": authenticity.consensus,
+            "language_authenticity": authenticity.consensus if not authenticity.escalated else None,
             "language_authenticity_agreement": authenticity.agreement,
             "language_authenticity_escalated": authenticity.escalated,
             "language_authenticity_rationale": authenticity.rationale,
-            # `annotator_kappa` in the human design measures dual-annotator agreement;
-            # its agentic analogue is cross-vote agreement among the judge ensemble.
-            "annotator_kappa": min(authenticity.agreement, 1.0 - (float(leakage.consensus or 5) - 1) / 4),
+            "annotator_kappa": None,
+            "judge_vote_agreement": min(authenticity.agreement, leakage.agreement),
             "leakage_review_score": leakage.consensus,
             "leakage_review_rationale": leakage.rationale,
         }
@@ -267,8 +238,9 @@ class AutoGateB:
             HALLUCINATION_PROMPT.format(artifact=item.artifact_text, output=out),
             self._votes,
             self._floor,
+            score_range=(0, 1),
         )
-        record["hallucination_score"] = hallucination.consensus
+        record["hallucination_score"] = hallucination.consensus if not hallucination.escalated else None
         record["hallucination_agreement"] = hallucination.agreement
         record["hallucination_rationale"] = hallucination.rationale
 
@@ -278,8 +250,9 @@ class AutoGateB:
                 ABSTENTION_PROMPT.format(artifact=item.artifact_text, output=out),
                 self._votes,
                 self._floor,
+                score_range=(0, 1),
             )
-            record["abstention_correct"] = bool(abst.consensus)
+            record["abstention_correct"] = abst.consensus == 1 and not abst.escalated
             record["abstention_agreement"] = abst.agreement
 
         self.deliberation.append(record)
@@ -293,8 +266,6 @@ class AutoGateB:
 
         by_cell: dict[str, list[tuple[str, str]]] = defaultdict(list)
         for item in items:
-            if item.model_output is None:
-                continue
             pred = (item.model_output or {}).get("disposition", "")
             by_cell[item.cell].append((item.ground_truth_disposition, pred))
         out: dict[str, float] = {}
@@ -313,12 +284,14 @@ class AutoGateB:
 
         for item in items:
             judged = await self._judge_item(item)
+            if item.is_abstention:
+                abstention_total += 1
             if judged.get("malformed_json"):
                 malformed += 1
                 continue
-            hallucination_scores.append(judged["hallucination_score"])
+            if judged["hallucination_score"] is not None:
+                hallucination_scores.append(judged["hallucination_score"])
             if item.is_abstention:
-                abstention_total += 1
                 if judged.get("abstention_correct"):
                     abstention_hits += 1
             predicted = (item.model_output or {}).get("disposition", "")
@@ -335,7 +308,9 @@ class AutoGateB:
             "metrics": {
                 "malformed_json_rate": malformed / n,
                 "hallucinated_field_rate": (
-                    sum(hallucination_scores) / len(hallucination_scores) if hallucination_scores else 0.0
+                    sum(hallucination_scores) / len(hallucination_scores)
+                    if hallucination_scores and len(hallucination_scores) == len(items)
+                    else 1.0
                 ),
                 "abstention_precision": (
                     abstention_pred_hits / abstention_pred_total if abstention_pred_total else 1.0

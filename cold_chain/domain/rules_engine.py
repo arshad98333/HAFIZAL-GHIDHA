@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import inspect
+import json
 from dataclasses import dataclass
 from typing import Literal
 
@@ -27,7 +28,7 @@ from . import guardrails as gr
 # excursion/reject minutes and shelf-life-day figures below are still
 # pipeline-validation defaults pending a domain-expert sign-off against
 # country technical regulations -- see README "Pre-wave-1 gates", HITL 0.
-RULES_VERSION = "1.1.0-gso150-baseline"
+RULES_VERSION = "1.1.1-gso150-baseline"
 
 # `expedite_sale` stays in the vocabulary (a downstream agent must be able to
 # recognise and refuse it -- guardrails/00_gcc_base_guardrails.json,
@@ -148,6 +149,16 @@ def label(state: WorldState) -> Label:
     if state.missing_fields or not state.readings_c:
         return Label("insufficient_data", "R001_missing_fields", 0, None, None)
 
+    if (
+        type(state.interval_min) is not int
+        or state.interval_min <= 0
+        or (
+            state.days_since_production is not None
+            and (type(state.days_since_production) is not int or state.days_since_production < 0)
+        )
+    ):
+        return Label("insufficient_data", "R003_invalid_metadata", 0, None, None)
+
     # GCC-EDGE-001: sentinel / physically-impossible values are excluded from
     # every aggregate and counted as a coverage gap, never averaged in.
     clean_readings, excluded = gr.exclude_sentinel_readings(state.readings_c)
@@ -204,6 +215,8 @@ def label(state: WorldState) -> Label:
 
 
 def engine_sha() -> str:
-    """Hashes this module's source. Goes in every record's provenance envelope."""
+    """Fingerprint the implementation and loaded rules that determine labels."""
     src = inspect.getsource(inspect.getmodule(label))
-    return hashlib.sha256(src.encode()).hexdigest()[:12]
+    packs = {"base": gr.base_pack(), "countries": {code: gr.country_pack(code) for code in gr.COUNTRY_FILES}}
+    payload = src + inspect.getsource(gr) + json.dumps(packs, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode()).hexdigest()[:12]
