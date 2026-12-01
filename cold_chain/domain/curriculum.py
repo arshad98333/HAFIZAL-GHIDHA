@@ -20,22 +20,16 @@ if TYPE_CHECKING:
 log = get_logger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-GUIDE = ROOT / "CURRICULUM.md"
+GUIDE = ROOT / "RESEARCH.md"
 
-# Production defaults per CURRICULUM.md (5,304 records, 8 waves of 663);
-# overridable via WAVE_SIZE / CELL_TARGET in .env for a reduced-scale dry run
-# without touching this file. MAX_PER_CELL_PER_WAVE tracks WAVE_SIZE at the
-# same 20% ratio CURRICULUM.md specifies.
+# Research allocation policy: RESEARCH.md. Wave size and cell target come from settings.
 OVERSHOOT_TOLERANCE = 1.05
 ADVERSARIAL_SHARE = 0.15
 ABSTENTION_SHARE = 0.08
 
 W_COUNT, W_F1, W_STALE = 0.45, 0.40, 0.15
 
-# wave -> (allowed artifacts, allowed fault modes, overlay share overrides)
-# mirrors section 3 of CURRICULUM.md; None means "all". The language axis is
-# gone (corpus is English-only); jurisdiction is always balanced across all
-# six GCC states regardless of wave, since it never affects the label.
+# None allows all artifacts or faults. Country remains balanced within each cell.
 WAVE_FOCUS: dict[int, dict[str, Any]] = {
     1: {"faults": ["in_spec", "door_open"], "artifacts": None},
     2: {"faults": ["compressor_fail", "setpoint_drift", "sensor_artifact"], "artifacts": None},
@@ -92,7 +86,7 @@ async def build_plan(wave: int, book: Logbook, settings: Settings | None = None)
     settings = settings or get_settings()
     wave_size = settings.wave_size
     cell_target = settings.cell_target
-    max_per_cell = max(1, int(wave_size * 0.20))  # CURRICULUM.md's 20% per-cell cap
+    max_per_cell = max(1, int(wave_size * 0.20))  # RESEARCH.md's 20% per-cell cap
 
     cov = await book.load_coverage()
     f1 = await _latest_cell_f1(book)

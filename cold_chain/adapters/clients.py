@@ -259,12 +259,11 @@ class StudentClient:
         reraise=True,
     )
     async def predict(self, artifact_text: str) -> tuple[dict | None, str]:
-        """Returns (parsed_json_or_None, raw_text). The serving contract is
-        ours to define since we deploy this endpoint ourselves: a single
-        `text` field in, strict JSON with `disposition` and the extracted
-        fields out (constrained decoding is a standing constraint —
-        AUTORESEARCH.md section 3 — so malformed output here is a real
-        finding, not a parsing bug on this side)."""
+        """Return (parsed_json_or_None, raw_text) from the configured student endpoint.
+
+        RESEARCH.md requires constrained JSON output with disposition and extracted
+        fields. Preserve malformed responses for evaluation.
+        """
         if not self._enabled or self._http is None:
             raise RuntimeError("no student inference endpoint configured")
         async with self._sem:

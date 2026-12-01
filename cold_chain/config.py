@@ -125,7 +125,7 @@ class Settings(BaseSettings):
     guardrails_dir: Path = Field(ROOT / "guardrails", alias="GUARDRAILS_DIR")
 
     # -- pipeline knobs --------------------------------------------------------
-    # 5,304 records across 8 waves of 663. See CURRICULUM.md section 1.
+    # 5,304 records across 8 waves of 663. See RESEARCH.md (corpus and allocation).
     wave_size: int = Field(663, alias="WAVE_SIZE")
     cell_target: int = Field(265, alias="CELL_TARGET")
     log_level: str = Field("INFO", alias="LOG_LEVEL")

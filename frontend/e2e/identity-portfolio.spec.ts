@@ -4,17 +4,63 @@ const config = { mode: "auth0", domain: "tenant.example.auth0.com", client_id: "
 
 test("portfolio explains architecture, tradeoffs and measured limitations", async ({ page }, testInfo) => {
   await page.goto("/architecture");
-  await expect(page.getByRole("heading", { name: "Request flow" })).toBeVisible();
-  await expect(page.getByRole("img", { name: /People and agents authenticate/ })).toBeVisible();
-  await page.getByText("Explore the three request paths", { exact: true }).click();
-  await page.getByRole("button", { name: "Agent", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Agent", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("3 / 24 grounded successes", { exact: false })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Design tradeoffs" })).toBeVisible();
-  await page.locator("summary").filter({ hasText: "Python rules" }).click();
-  await expect(page.getByText("Repeatable outcomes and testable rule precedence.", { exact: false })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.screenshot({ path: testInfo.outputPath("architecture.png"), fullPage: true });
+  await expect(page.getByRole("heading", { name: "1. Follow the work" })).toBeVisible();
+  const advice = page.getByRole("button", { name: "Ask for advice", exact: true });
+  await advice.focus();
+  await page.keyboard.press("Enter");
+  await expect(advice).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#journey-explanation")).toContainText("Enter a question");
+  await expect(page.getByText("3 / 24", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Proposed pilot targets, not achieved outcomes/)).toBeVisible();
+  await page.getByRole("button", { name: "Finding evidence", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Match words and phrases" })).toBeVisible();
+  await expect(page.getByText("Unfamiliar wording can miss a relevant rule.")).toBeVisible();
+  for (const width of [320, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath(`architecture-${width}.png`), fullPage: true });
+  }
+});
+
+test("walkthrough pauses, resets between paths and stops at the human decision", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/architecture");
+  const detail = page.locator("#journey-explanation");
+  await page.getByRole("button", { name: "Play walkthrough", exact: true }).click();
+  await page.clock.runFor(2500);
+  await expect(detail).toContainText("Step 2 of 6");
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await page.clock.runFor(10000);
+  await expect(detail).toContainText("Step 2 of 6");
+  await page.getByRole("button", { name: "Ask for advice", exact: true }).click();
+  await expect(detail).toContainText("Step 1 of 6");
+  await page.getByRole("button", { name: "Play walkthrough", exact: true }).click();
+  await page.clock.runFor(12500);
+  await expect(detail).toContainText("Step 6 of 6");
+  await expect(page.getByRole("button", { name: "Next step", exact: true })).toBeDisabled();
+  await page.clock.runFor(10000);
+  await expect(detail).toContainText("Step 6 of 6");
+  await page.getByRole("button", { name: "Replay", exact: true }).click();
+  await expect(detail).toContainText("Step 1 of 6");
+  await page.getByRole("button", { name: "Start again", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Play walkthrough", exact: true })).toBeVisible();
+});
+
+test("reduced motion keeps manual steps available and stops playback on preference change", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/architecture");
+  await page.getByRole("button", { name: "Play walkthrough", exact: true }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByRole("button", { name: "Pause", exact: true })).toHaveCount(0);
+  await page.clock.runFor(10000);
+  await expect(page.locator("#journey-explanation")).toContainText("Step 1 of 6");
+  await page.getByRole("button", { name: "Next step", exact: true }).click();
+  await expect(page.locator("#journey-explanation")).toContainText("Step 2 of 6");
+  await page.getByRole("button", { name: "Step 6 Decide what to do", exact: true }).click();
+  await expect(page.locator("#journey-explanation")).toContainText("A qualified officer");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Play walkthrough", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Next step", exact: true })).toBeEnabled();
 });
 
 test("Auth0 sign-in requests PKCE and the app API audience without exposing a secret", async ({ page }) => {

@@ -93,7 +93,7 @@ async def score_wave(wave: int) -> dict:
         health_ok=_cmd_ok([py, "-m", "cold_chain.runner", "health"]),
         ready_ok=_cmd_ok([py, "-m", "cold_chain.runner", "ready"]),
         local_run_exists=(ROOT / "scripts" / "local_run.py").exists(),
-        runbook_exists=(ROOT / "docs" / "LOCAL_RUNBOOK.md").exists(),
+        runbook_exists=(ROOT / "CONTRIBUTING.md").exists(),
         makefile_targets=makefile_targets,
     )
 

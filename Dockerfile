@@ -20,7 +20,7 @@ COPY training/ ./training/
 COPY gcc_food_law_json/ ./gcc_food_law_json/
 COPY guardrails/ ./guardrails/
 COPY scripts/ ./scripts/
-COPY CURRICULUM.md AUTORESEARCH.md ./
+COPY RESEARCH.md ./
 
 # Never bake credentials into the image -- these are supplied at run time via
 # `docker run --env-file .env ...` or the orchestrator's secret store.
