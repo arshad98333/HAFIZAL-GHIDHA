@@ -9,14 +9,14 @@ import json
 from collections.abc import AsyncIterator
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from starlette.responses import StreamingResponse
 
 from cold_chain.adapters import k2_client as k2
 from cold_chain.adapters import logbook as lb
 from cold_chain.api.deps import k2_dep, logbook_dep
 from cold_chain.api.schemas import LiveOpsNarrateRequest, LiveOpsScenarioResponse
-from cold_chain.api.security import require_access
+from cold_chain.api.security import require_narration
 from cold_chain.domain import compliance_qa as qa
 from cold_chain.domain import liveops as lo
 from cold_chain.domain.rules_engine import SPECS, WorldState, label
@@ -84,6 +84,7 @@ async def _run_narration(
     req: LiveOpsNarrateRequest,
     client: k2.K2Client,
     book: lb.Logbook,
+    actor: dict[str, str] | None = None,
 ) -> AsyncIterator[str]:
     scenario_obj = _scenario_from_request(req)
     question_text = lo.scenario_question_text(scenario_obj, req.officer_note)
@@ -177,6 +178,7 @@ async def _run_narration(
             retry_count=total_retries,
             kind="liveops",
             scenario=scenario_obj.to_dict(),
+            actor=actor,
         )
     except Exception as exc:  # audit-log failure must never break the response already sent
         log.warning("failed to write liveops qa_log", extra={"extra_fields": {"error": str(exc)}})
@@ -184,9 +186,10 @@ async def _run_narration(
     yield _sse("done", {})
 
 
-@router.post("/narrate", dependencies=[Depends(require_access)])
+@router.post("/narrate", dependencies=[Depends(require_narration)])
 async def narrate(
     req: LiveOpsNarrateRequest,
+    request: Request,
     client: Annotated[k2.K2Client, Depends(k2_dep)],
     book: Annotated[lb.Logbook, Depends(logbook_dep)],
 ) -> StreamingResponse:
@@ -196,7 +199,7 @@ async def narrate(
             detail="The advisory provider is not configured on this deployment.",
         )
     return StreamingResponse(
-        _run_narration(req, client, book),
+        _run_narration(req, client, book, request.state.principal.audit_identity()),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

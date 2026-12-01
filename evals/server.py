@@ -43,6 +43,7 @@ class ScriptedProvider:
 def create_eval_app():
     settings = ApiSettings(
         _env_file=None,
+        auth_mode="legacy",
         access_token=ACCESS_TOKEN,
         admin_token=ADMIN_TOKEN,
         environment="test",

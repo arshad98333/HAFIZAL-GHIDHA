@@ -9,9 +9,11 @@ English and Arabic decision-support software for Saudi Arabia, UAE, Qatar, Bahra
 - **Simulation:** deterministic temperature-log scenarios, configured disposition rules and evidence traces.
 - **Ask:** advisory answers using the local reference packs, with retrieved rule IDs and PDF export.
 - **LiveOps:** synthetic shipment scenarios with deterministic assessment and model narration.
+- **Identity:** Auth0 human roles, separate machine credentials and server-enforced API permissions. See [setup and access matrix](docs/AUTH0.md).
+- **Engineering portfolio:** a [separate case study](https://lively-river-053b63203.3.azurestaticapps.net/architecture) with architecture, request flows, tradeoffs and measured limitations.
 - **Evaluation:** offline goldens, browser journeys, and public-data AI benchmarks with recorded failures and independent score replay.
 
-Simulation is public. Advisory/PDF calls require an access token; corpus and operational reads require a separate operator token. Enter a token in the app header; it stays in browser memory. The deployed advisory provider is configurable through `ADVISORY_PROVIDER=azure|k2`.
+Simulation is public. In Auth0 mode, people sign in through Universal Login and agents use client credentials; advisory, report and operational endpoints require specific scopes. Access tokens stay in memory. Explicit legacy mode retains separate reader/operator tokens for local fixtures and migration; Auth0 failures never fall back to it. The deployed advisory provider is configurable through `ADVISORY_PROVIDER=azure|k2`.
 
 Answers do not authorize shipment release. Configured food-safety thresholds still require qualified review. Training compute and real IoT ingestion are not implemented, and HTTP pipeline execution is disabled in production.
 

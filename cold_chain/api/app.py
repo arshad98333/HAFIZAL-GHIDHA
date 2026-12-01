@@ -8,12 +8,14 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from cold_chain.api.routes import compliance, data, export, health, jobs, liveops, pipeline, simulate, waves
+from cold_chain.api.auth0 import Auth0Verifier
+from cold_chain.api.routes import auth, compliance, data, export, health, jobs, liveops, pipeline, simulate, waves
 from cold_chain.api.security import (
     ApiSettings,
     RequestBoundaryMiddleware,
     require_access,
     require_admin,
+    require_export,
     require_pipeline,
 )
 
@@ -27,6 +29,9 @@ def create_app() -> FastAPI:
         client = getattr(app.state, "azure_advisory", None)
         if client:
             await client.aclose()
+        verifier = getattr(app.state, "auth0_verifier", None)
+        if verifier:
+            await verifier.aclose()
 
     app = FastAPI(
         title="GCC Cold-Chain Pipeline API",
@@ -46,7 +51,10 @@ def create_app() -> FastAPI:
     app.add_middleware(RequestBoundaryMiddleware, max_body_bytes=settings.max_body_bytes)
     app.state.api_settings = settings
     app.state.paid_requests = deque()
+    if settings.auth_mode == "auth0":
+        app.state.auth0_verifier = Auth0Verifier(settings.auth0_domain, settings.auth0_audience)
 
+    app.include_router(auth.router)
     app.include_router(health.router)
     app.include_router(simulate.router)
     app.include_router(waves.router, dependencies=[Depends(require_admin)])
@@ -55,7 +63,7 @@ def create_app() -> FastAPI:
     app.include_router(jobs.router, dependencies=[Depends(require_admin)])
     app.include_router(compliance.router, dependencies=[Depends(require_access)])
     app.include_router(liveops.router)
-    app.include_router(export.router, dependencies=[Depends(require_access)])
+    app.include_router(export.router, dependencies=[Depends(require_export)])
 
     @app.get("/", tags=["meta"])
     def root() -> dict[str, str]:
