@@ -9,6 +9,8 @@ from pathlib import Path
 
 import httpx
 
+API_VERSION = "2025-01-01"
+
 
 def az(*args):
     result = subprocess.run(["az", *args, "--output", "json"], check=True, capture_output=True, text=True)
@@ -29,7 +31,18 @@ def healthy(url, *, attempts=12):
 
 
 def deploy(group, name, image, suffix):
-    app = az("containerapp", "show", "-g", group, "-n", name)
+    app = az(
+        "resource",
+        "show",
+        "-g",
+        group,
+        "-n",
+        name,
+        "--resource-type",
+        "Microsoft.App/containerApps",
+        "--api-version",
+        API_VERSION,
+    )
     old = app["properties"]["latestReadyRevisionName"]
     if not old:
         raise RuntimeError("An existing ready revision is required for a reversible rollout.")
@@ -58,7 +71,13 @@ def deploy(group, name, image, suffix):
     environment[:] = [entry for entry in environment if entry["name"] != "AZURE_OPENAI_STRONG_DEPLOYMENT"]
     environment.append({"name": "AZURE_OPENAI_STRONG_DEPLOYMENT", "value": "gpt-5.5"})
     template["containers"][0]["probes"] = [
-        {"type": "Startup", "httpGet": {"path": "/health", "port": 8000}, "periodSeconds": 5, "failureThreshold": 30},
+        {
+            "type": "Startup",
+            "httpGet": {"path": "/health", "port": 8000},
+            "periodSeconds": 15,
+            "timeoutSeconds": 5,
+            "failureThreshold": 10,
+        },
         {"type": "Liveness", "httpGet": {"path": "/health", "port": 8000}, "periodSeconds": 20, "failureThreshold": 3},
         {
             "type": "Readiness",
@@ -72,6 +91,7 @@ def deploy(group, name, image, suffix):
     port = app["properties"]["configuration"]["ingress"]["targetPort"]
     for probe in template["containers"][0]["probes"]:
         probe["httpGet"]["port"] = port
+    promoted = False
     try:
         with tempfile.TemporaryDirectory() as directory:
             payload = Path(directory) / "revision.json"
@@ -81,7 +101,7 @@ def deploy(group, name, image, suffix):
                 "--method",
                 "patch",
                 "--url",
-                app["id"] + "?api-version=2024-03-01",
+                app["id"] + "?api-version=" + API_VERSION,
                 "--body",
                 "@" + str(payload),
             )
@@ -97,6 +117,7 @@ def deploy(group, name, image, suffix):
             time.sleep(5)
         if not hostname or not healthy("https://" + hostname):
             raise RuntimeError("The candidate did not pass readiness. Existing traffic is preserved.")
+        promoted = True
         az(
             "containerapp",
             "ingress",
@@ -115,19 +136,20 @@ def deploy(group, name, image, suffix):
             raise RuntimeError("Public readiness failed after promotion.")
         print(json.dumps({"promoted": candidate, "previous_traffic": weights, "readiness": "passed"}))
     except BaseException:
-        az(
-            "containerapp",
-            "ingress",
-            "traffic",
-            "set",
-            "-g",
-            group,
-            "-n",
-            name,
-            "--revision-weight",
-            *rollback,
-            f"{candidate}=0",
-        )
+        if promoted:
+            az(
+                "containerapp",
+                "ingress",
+                "traffic",
+                "set",
+                "-g",
+                group,
+                "-n",
+                name,
+                "--revision-weight",
+                *rollback,
+                f"{candidate}=0",
+            )
         raise
 
 

@@ -28,6 +28,8 @@ Allow both HTTPS origins in API CORS. Set `PUBLIC_SITE_URL=https://gidha.arshadi
 
 The workflow pins existing revision weights, creates a zero-traffic candidate, checks both `/health` and `/ready`, then promotes it. A failed candidate or public-readiness check restores the previous traffic allocation. Health probes are configured on the application port. For a later manual rollback, update the Container App to the previous recorded ACR `api:<commit-sha>` image. Rebuild and republish the frontend from that same Git revision with the production API URL. Preserve authentication, secret references and CORS settings. Repeat the release checks.
 
+The rollout reads and updates through ARM API `2025-01-01`. Earlier `2024-03-01` rejected the current `cooldownPeriod` and `pollingInterval` fields. Keep API versions aligned when round-tripping resource settings. Startup probes use 10 failures at 15-second intervals, within the [Azure probe and scaling schema](https://learn.microsoft.com/azure/templates/microsoft.app/2025-01-01/containerapps). If creation fails, the pinned old allocation stays in place; rollback must not reference a revision that does not exist. Inspect Azure Activity Log for the resource's validation error if a CLI update fails.
+
 ## Security and operating boundaries
 
 | Boundary | Implemented control | Remaining limit |
