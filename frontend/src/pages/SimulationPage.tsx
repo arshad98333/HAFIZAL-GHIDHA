@@ -173,19 +173,11 @@ export function SimulationPage() {
                 </ol>
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-2">
-                <div className="card">
-                  <h2 className="font-semibold text-gcc-navy">{t("simulation.artifactPreview")}</h2>
-                  <pre className="mt-3 max-h-48 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100 whitespace-pre-wrap">
-                    {result.artifact_preview}
-                  </pre>
-                </div>
-                <div className="card">
-                  <h2 className="font-semibold text-gcc-navy">{t("simulation.renderPrompt")}</h2>
-                  <pre className="mt-3 max-h-48 overflow-auto rounded-lg bg-slate-50 p-3 text-xs text-slate-700 whitespace-pre-wrap border border-slate-200">
-                    {result.render_prompt}
-                  </pre>
-                </div>
+              <div className="card">
+                <h2 className="font-semibold text-gcc-navy">{t("simulation.artifactPreview")}</h2>
+                <pre className="mt-3 max-h-48 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100 whitespace-pre-wrap">
+                  {result.artifact_preview}
+                </pre>
               </div>
             </>
           )}

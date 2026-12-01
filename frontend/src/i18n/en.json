@@ -38,7 +38,6 @@
     "empty": "Run a scenario to see temperature readings and the rule behind its assessment.",
     "pipeline": "Pipeline steps",
     "artifactPreview": "Artifact preview (template)",
-    "renderPrompt": "Render prompt (disposition stripped)",
     "faults": {
       "in_spec": "In spec (normal)",
       "door_open": "Door open excursion",
