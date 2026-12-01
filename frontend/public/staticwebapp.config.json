@@ -8,11 +8,6 @@
       }
     },
     {
-      "route": "/simulation/",
-      "redirect": "/simulation",
-      "statusCode": 301
-    },
-    {
       "route": "/ask",
       "rewrite": "/index.html",
       "headers": {
@@ -20,21 +15,11 @@
       }
     },
     {
-      "route": "/ask/",
-      "redirect": "/ask",
-      "statusCode": 301
-    },
-    {
       "route": "/liveops",
       "rewrite": "/index.html",
       "headers": {
         "Cache-Control": "no-cache"
       }
-    },
-    {
-      "route": "/liveops/",
-      "redirect": "/liveops",
-      "statusCode": 301
     },
     {
       "route": "/cases",
@@ -45,22 +30,12 @@
       }
     },
     {
-      "route": "/cases/",
-      "redirect": "/cases",
-      "statusCode": 301
-    },
-    {
       "route": "/workspaces",
       "rewrite": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
         "Cache-Control": "no-cache"
       }
-    },
-    {
-      "route": "/workspaces/",
-      "redirect": "/workspaces",
-      "statusCode": 301
     },
     {
       "route": "/architecture",
@@ -70,22 +45,12 @@
       }
     },
     {
-      "route": "/architecture/",
-      "redirect": "/architecture",
-      "statusCode": 301
-    },
-    {
       "route": "/auth/callback",
       "rewrite": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
         "Cache-Control": "no-cache"
       }
-    },
-    {
-      "route": "/auth/callback/",
-      "redirect": "/auth/callback",
-      "statusCode": 301
     },
     {
       "route": "/index.html",

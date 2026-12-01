@@ -9,6 +9,8 @@ def test_only_known_pages_rewrite_to_the_app_shell():
     assert "navigationFallback" not in config
     assert "404" not in config.get("responseOverrides", {})
     routes = {r["route"]: r for r in config["routes"]}
+    # Azure treats trailing-slash variants as the same route at deployment.
+    assert len({route.rstrip("/") for route in routes}) == len(config["routes"])
     assert not any("*" in route for route in routes)
     for path in ("/simulation", "/ask", "/cases", "/liveops", "/workspaces", "/architecture", "/auth/callback"):
         assert routes[path]["rewrite"] == "/index.html"
