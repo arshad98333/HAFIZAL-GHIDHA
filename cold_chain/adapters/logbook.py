@@ -30,7 +30,7 @@ from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 
 from cold_chain.config import Settings
 from cold_chain.domain import catalog as cat
-from cold_chain.observability.telemetry import get_logger
+from cold_chain.observability.telemetry import get_logger, request_id_context
 
 log = get_logger(__name__)
 
@@ -371,6 +371,7 @@ class Logbook:
                 # way and reviewed the same way.
                 "kind": kind,
                 "actor": actor,
+                "request_id": request_id_context.get(),
                 "question": question,
                 "jurisdiction": jurisdiction,
                 "product": product,

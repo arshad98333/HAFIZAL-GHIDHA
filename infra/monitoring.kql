@@ -1,0 +1,59 @@
+// Run each query separately in the Container Apps environment's Log Analytics workspace.
+// Logs contain metadata, not prompts, answers, user identities or access tokens.
+
+// Request errors and duration. HTTP 200 can still contain a failed advisory stream.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "http_request"
+| summarize requests=count(), server_errors=countif(toint(e.status) >= 500),
+    incomplete=countif(e.response_complete == false),
+    failed_streams=countif(isnotempty(e.advisory_status) and e.outcome != "completed"),
+    review_required=countif(e.advisory_status == "needs_review"),
+    p50_s=percentile(todouble(e.duration_s), 50), p95_s=percentile(todouble(e.duration_s), 95),
+    p99_s=percentile(todouble(e.duration_s), 99), first_answer_p95_s=percentile(todouble(e.first_answer_s), 95)
+    by route=tostring(e.route), bin(TimeGenerated, 5m)
+| order by TimeGenerated desc
+
+// Azure provider attempts, retries and reported usage. Missing usage is not zero cost.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "provider_attempt"
+| summarize attempts=count(), failed=countif(e.outcome != "completed"), retries=countif(toint(e.attempt) > 1),
+    input_tokens=sum(tolong(e.usage.input_tokens)), output_tokens=sum(tolong(e.usage.output_tokens)),
+    total_tokens=sum(tolong(e.usage.total_tokens)), missing_usage=countif(isnull(e.usage.total_tokens)),
+    p50_s=percentile(todouble(e.duration_s), 50), p95_s=percentile(todouble(e.duration_s), 95),
+    p99_s=percentile(todouble(e.duration_s), 99)
+    by model=tostring(e.model), bin(TimeGenerated, 5m)
+
+// Audit accountability: left join keeps answers with no audit event visible.
+let events = ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s), request_id=tostring(parse_json(Log_s).request_id);
+let answers = events | where e.event == "http_request" and e.advisory_status in ("succeeded", "needs_review")
+| summarize arg_max(TimeGenerated, *) by request_id;
+let audits = events | where e.event == "audit_write"
+| summarize saved=countif(e.status == "saved"), storage_failed=countif(e.status == "failed") by request_id;
+answers | join kind=leftouter audits on request_id
+| summarize answers=count(), saved=countif(saved > 0), storage_failed=countif(storage_failed > 0),
+    unaccounted=countif(isnull(saved) and isnull(storage_failed))
+
+// Citation identifiers are a limited guard; this is not claim-grounding accuracy.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.event == "http_request" and isnotempty(e.advisory_status)
+| summarize requests=count(), identifiers_verified=countif(e.identifier_check == true),
+    identifiers_failed=countif(e.identifier_check == false), missing_check=countif(isnull(e.identifier_check)),
+    telemetry_parse_errors=countif(e.telemetry_parse_error == true)
+    by bin(TimeGenerated, 1h)
+
+// Correlate a support request across API, provider and audit events.
+// Replace the placeholder with the X-Request-ID response header; do not use it as a metric label.
+ContainerAppConsoleLogs_CL
+| where TimeGenerated > ago(24h) and ContainerAppName_s == "gcc-coldchain-api"
+| extend e = parse_json(Log_s)
+| where e.request_id == "REPLACE_WITH_REQUEST_ID"
+| project TimeGenerated, event=tostring(e.event), details=e
+| order by TimeGenerated asc

@@ -180,8 +180,25 @@ async def _run_narration(
             scenario=scenario_obj.to_dict(),
             actor=actor,
         )
+        log.info(
+            "audit_write",
+            extra={
+                "extra_fields": {"event": "audit_write", "entry_point": "api", "kind": "liveops", "status": "saved"}
+            },
+        )
     except Exception as exc:  # audit-log failure must never break the response already sent
-        log.warning("failed to write liveops qa_log", extra={"extra_fields": {"error": str(exc)}})
+        log.warning(
+            "audit_write",
+            extra={
+                "extra_fields": {
+                    "event": "audit_write",
+                    "entry_point": "api",
+                    "kind": "liveops",
+                    "status": "failed",
+                    "error_type": type(exc).__name__,
+                }
+            },
+        )
 
     yield _sse("done", {})
 

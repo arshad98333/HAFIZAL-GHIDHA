@@ -125,8 +125,23 @@ async def _run_chain(
             retry_count=total_retries,
             actor=actor,
         )
+        log.info(
+            "audit_write",
+            extra={"extra_fields": {"event": "audit_write", "entry_point": "api", "kind": "ask", "status": "saved"}},
+        )
     except Exception as exc:  # audit-log failure must never break the response the user already received
-        log.warning("failed to write qa_log", extra={"extra_fields": {"error": str(exc)}})
+        log.warning(
+            "audit_write",
+            extra={
+                "extra_fields": {
+                    "event": "audit_write",
+                    "entry_point": "api",
+                    "kind": "ask",
+                    "status": "failed",
+                    "error_type": type(exc).__name__,
+                }
+            },
+        )
 
     yield _sse("done", {})
 
