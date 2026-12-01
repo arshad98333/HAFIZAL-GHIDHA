@@ -20,12 +20,17 @@ Before changes, the live custom domain returned HTML/200 for `/robots.txt`,
 active API revisions: one receiving all traffic and two at zero traffic, each with
 one minimum replica. The reported temperature example reproduced as `[3.2,3.5,0]`.
 
-Local backend: **962 passed**. Frontend type-check and build pass. Production npm
-packages have no known audit findings. The first browser run passed 46 journeys;
-two new tests used the wrong label locator. The locator was corrected to the
-rendered Product combobox. Final CI and live deployment evidence belong in the
-pull request and deployment run linked from it; do not treat a pending check as a
-pass. Browser tests use scripted model responses, not expert judgement of advice.
+The fix passed **962 backend tests**, **50 desktop/mobile browser journeys** and
+**3 MongoDB integration tests**. Frontend type-check, production build, dependency
+audits, deterministic release checks and all 11 required GitHub checks passed in
+[PR #18](https://github.com/arshad98333/HAFIZAL-GHIDHA/pull/18).
+Browser tests use scripted model responses, not expert judgement of advice.
+
+The API deployed and retired the old revisions. Azure rejected the first website
+upload because it treats `/simulation` and `/simulation/` as duplicate routes.
+The redundant redirects were removed and a normalized-route uniqueness check was
+added. Final custom-domain and deployment evidence is recorded in the follow-up
+pull request; an unsuccessful upload does not count as a deployed website fix.
 
 ## Boundaries and follow-ups
 
